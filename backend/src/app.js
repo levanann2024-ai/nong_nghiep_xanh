@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express from 'express';
 import authRoutes from './routes/authRoutes.js';
+import challengeRoutes from './routes/challengeRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import staffRoutes from './routes/staffRoutes.js';
 
@@ -27,6 +28,7 @@ app.use(express.json({ limit: '16kb' }));
 
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
+app.use('/api/challenge', challengeRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/staff', staffRoutes);
 

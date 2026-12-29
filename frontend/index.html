@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183e32">
   <meta name="description" content="Bài học Sinh học 11 về Nông nghiệp sạch và dinh dưỡng khoáng.">
-  <title>Sinh học 11 - Bài 1: Nông nghiệp sạch & Dinh dưỡng khoáng</title>
+  <title>Sinh học 11 · Chuyên đề học tập · Bài 1: Nguyên tắc và các biện pháp kĩ thuật sử dụng dinh dưỡng khoáng trong nền nông nghiệp sạch</title>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
@@ -15,7 +15,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
   <script>
     tailwind = {
       config: {
@@ -29,9 +29,9 @@
               clay: '#bd7657'
             },
             fontFamily: {
-              sans: ['DM Sans', 'sans-serif'],
+              sans: ['Be Vietnam Pro', 'Arial', 'sans-serif'],
               display: ['Playfair Display', 'serif'],
-              mono: ['DM Mono', 'monospace']
+              mono: ['Be Vietnam Pro', 'Arial', 'sans-serif']
             }
           }
         }
@@ -100,7 +100,7 @@
       min-height: 100vh;
       background: transparent;
       color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
       font-size: 18px;
       -webkit-font-smoothing: antialiased;
       isolation: isolate;
@@ -115,7 +115,7 @@
     button, a { -webkit-tap-highlight-color: transparent; }
     ::selection { background: var(--lime); color: var(--forest-deep); }
     .serif { font-family: 'Playfair Display', Georgia, serif; }
-    .mono { font-family: 'DM Mono', monospace; }
+    .mono { font-family: 'Be Vietnam Pro', Arial, sans-serif; }
     .nav-glass {
       background: rgba(21, 128, 61, .97);
       backdrop-filter: blur(16px);
@@ -182,12 +182,15 @@
     #dinh-duong-khoang {
       background-color: #e8f2e3;
     }
-    #dinh-duong-khoang .mt-6.grid {
+    #dinh-duong-khoang .nutrient-intro {
+      display: grid;
       grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
-      align-items: start;
+      align-items: end;
       gap: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(35, 74, 52, .2);
     }
-    #dinh-duong-khoang .mt-6.grid > * {
+    #dinh-duong-khoang .nutrient-intro > * {
       min-width: 0;
     }
     #dinh-duong-khoang .overflow-x-auto {
@@ -235,29 +238,14 @@
       font-size: 10px !important;
       line-height: 1.35 !important;
     }
-    #dinh-duong-khoang .mt-6.grid h2 {
+    #dinh-duong-khoang .nutrient-intro h2 {
       max-width: 100%;
       font-size: clamp(2.15rem, 3.2vw, 3rem) !important;
       line-height: 1.02 !important;
     }
-    #dinh-duong-khoang .mt-6.grid h3 {
+    #dinh-duong-khoang .nutrient-intro h3 {
       font-size: clamp(1.35rem, 2vw, 1.75rem);
       line-height: 1.15;
-    }
-    #dinh-duong-khoang .flex.items-end.justify-between.border-b {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(105px, .42fr);
-      align-items: start;
-      gap: .75rem;
-    }
-    #dinh-duong-khoang .flex.items-end.justify-between.border-b h3 {
-      font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-      line-height: 1.18;
-    }
-    #dinh-duong-khoang .flex.items-end.justify-between.border-b > span {
-      max-width: 150px;
-      font-size: 10px !important;
-      line-height: 1.4 !important;
     }
     #dinh-duong-khoang .lesson-photo--small img {
       height: 165px;
@@ -321,13 +309,86 @@
       border-color: #c8ddbd;
       background: #f8fbf4;
     }
-    #dinh-duong-khoang .lesson-flow__step strong {
-      font-size: 12px !important;
-      line-height: 1.35;
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step {
+      min-height: 88px;
+      padding: .7rem .6rem;
+      border-color: var(--flow-border);
+      background: linear-gradient(145deg, #ffffff, var(--flow-tint));
+      box-shadow: 0 5px 14px rgba(24, 62, 50, .07);
     }
-    #dinh-duong-khoang .lesson-flow__number {
-      margin-bottom: .35rem;
-      color: #1b7a3d;
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step--soil {
+      --flow-accent: #a56e43;
+      --flow-border: #ddc6a9;
+      --flow-tint: #f6eee2;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step--minerals {
+      --flow-accent: #498298;
+      --flow-border: #c4dbe4;
+      --flow-tint: #eaf3f7;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step--root {
+      --flow-accent: #478671;
+      --flow-border: #bed8cc;
+      --flow-tint: #e9f4ef;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step--growth {
+      --flow-accent: #678646;
+      --flow-border: #ccdfbd;
+      --flow-tint: #edf4e5;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step:not(:last-child)::after {
+      display: grid;
+      width: 1.6rem;
+      height: 1.6rem;
+      place-items: center;
+      border: 1px solid var(--flow-accent);
+      border-radius: 9999px;
+      background: #ffffff;
+      color: var(--flow-accent);
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 3px 8px rgba(24, 62, 50, .12);
+    }
+    #dinh-duong-khoang .lesson-flow__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .5rem;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__number {
+      margin-bottom: 0;
+    }
+    #dinh-duong-khoang .lesson-flow__icon {
+      display: grid;
+      width: 1.8rem;
+      height: 1.8rem;
+      place-items: center;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, .72);
+      color: var(--flow-accent);
+    }
+    #dinh-duong-khoang .lesson-flow__icon svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step strong {
+      font-size: 14px !important;
+      line-height: 1.3;
+    }
+    #dinh-duong-khoang .lesson-flow--compact .lesson-flow__number {
+      display: grid;
+      width: 1.8rem;
+      height: 1.8rem;
+      margin-bottom: .5rem;
+      place-items: center;
+      border-radius: 9999px;
+      background: var(--flow-accent);
+      color: #ffffff;
       font-weight: 700;
     }
     #dinh-duong-khoang .lesson-note {
@@ -338,8 +399,8 @@
     }
     #dinh-duong-khoang .ion-exchange {
       gap: .3rem;
-      border-left: 2px solid #8caf77;
-      padding-left: .85rem;
+      border-left: 0;
+      padding-left: 0;
     }
     #dinh-duong-khoang .ion-exchange > div {
       grid-template-columns: minmax(0, 1fr);
@@ -349,6 +410,22 @@
       background: #f8fbf4;
       padding: .55rem .7rem;
       text-align: center;
+    }
+    #dinh-duong-khoang .ion-exchange > .ion-exchange__step--clay {
+      border-left: 4px solid #a98552;
+      background: linear-gradient(100deg, #f3ead9, #fbf8f0);
+    }
+    #dinh-duong-khoang .ion-exchange > .ion-exchange__step--root {
+      border-left: 4px solid #548b62;
+      background: linear-gradient(100deg, #e6f0e2, #f8fbf4);
+    }
+    #dinh-duong-khoang .ion-exchange > .ion-exchange__step--solution {
+      border-left: 4px solid #4d8da0;
+      background: linear-gradient(100deg, #e4f0f3, #f6faf8);
+    }
+    #dinh-duong-khoang .ion-exchange > .ion-exchange__step--uptake {
+      border-left: 4px solid #668843;
+      background: linear-gradient(100deg, #e8f1dc, #f7faf1);
     }
     #dinh-duong-khoang .ion-exchange__label {
       color: #526d52;
@@ -360,9 +437,19 @@
       text-align: center;
     }
     #dinh-duong-khoang .ion-exchange__arrow {
+      display: grid;
+      width: 1.6rem;
+      height: 1.6rem;
+      margin-inline: auto;
+      place-items: center;
+      border: 1px solid #c7ddbd;
+      border-radius: 9999px;
+      background: #f6faf2;
       color: #21814a;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 3px 8px rgba(24, 62, 50, .1);
     }
     @media (min-width: 1024px) {
       #dinh-duong-khoang .lesson-visual-section.mt-14.grid {
@@ -1558,6 +1645,23 @@
     html[data-theme='dark'] #dinh-duong-khoang .ion-exchange__final strong {
       color: #d8d1ec;
     }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step,
+    html[data-theme='dark'] #dinh-duong-khoang .ion-exchange > div {
+      background: #202b23;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow--compact .lesson-flow__number {
+      color: #ffffff;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow__icon {
+      background: #263b2c;
+      color: #a7d7a8;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow--compact .lesson-flow__step:not(:last-child)::after,
+    html[data-theme='dark'] #dinh-duong-khoang .ion-exchange__arrow {
+      border-color: rgba(167, 215, 168, .45);
+      background: #263b2c;
+      color: #a7d7a8;
+    }
     html[data-theme='dark'] .classroom-prompt {
       border-color: rgba(148, 163, 184, .28);
     }
@@ -2433,7 +2537,7 @@
       }
     }
     @media (min-width: 1024px) {
-      #dinh-duong-khoang .mt-6.grid {
+      #dinh-duong-khoang .nutrient-intro {
         grid-template-columns: .72fr 1.28fr;
       }
     }
@@ -2531,7 +2635,7 @@
     }
     #khai-niem .grid.gap-5.sm\:grid-cols-2 {
       align-self: start;
-      align-items: start;
+      align-items: stretch;
       grid-template-columns: repeat(2, minmax(190px, 1fr)) !important;
       justify-content: start;
       gap: 16px;
@@ -2567,6 +2671,21 @@
     }
     #khai-niem .target-icon svg {
       stroke-width: 2.5;
+    }
+    #khai-niem article.product-image-card {
+      min-height: 0;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    #khai-niem article.product-image-card > img {
+      display: block;
+      width: 100%;
+      height: 128px;
+      object-fit: cover;
+    }
+    #khai-niem article.product-image-card h3 {
+      font-size: clamp(1.15rem, 1.7vw, 1.3rem) !important;
+      line-height: 1.25 !important;
     }
 
     #khai-niem > div > .mt-16.border-t {
@@ -2663,7 +2782,7 @@
     }
 
     @media (max-width: 1023px) {
-      #dinh-duong-khoang .mt-6.grid {
+      #dinh-duong-khoang .nutrient-intro {
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 1.75rem;
       }
@@ -2705,6 +2824,730 @@
         font-size: clamp(2rem, 8vw, 2.35rem) !important;
       }
     }
+    body,
+    body * {
+      font-family: 'Be Vietnam Pro', Arial, sans-serif !important;
+    }
+    body .serif {
+      font-family: 'Playfair Display', Georgia, serif !important;
+    }
+    .mono {
+      letter-spacing: .08em;
+    }
+    main h2 {
+      font-size: clamp(2.1rem, 4vw, 3.8rem) !important;
+      line-height: 1.08 !important;
+    }
+    main h3 {
+      font-size: clamp(1.45rem, 2.2vw, 2rem) !important;
+      line-height: 1.2 !important;
+    }
+    main p:not(.section-kicker):not(.mono):not(.source-citation) {
+      font-size: clamp(17px, 1.05vw, 19px) !important;
+      line-height: 1.6 !important;
+    }
+    main li,
+    main details summary,
+    main .method-card__tag {
+      font-size: 17px !important;
+      line-height: 1.5 !important;
+    }
+    main .section-kicker,
+    main .mono {
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+      letter-spacing: .08em !important;
+    }
+    main [class*="text-[8px]"],
+    main [class*="text-[9px]"],
+    main [class*="text-[10px]"],
+    main [class*="text-[11px]"],
+    main [class*="text-[12px]"],
+    main [class*="text-[13px]"],
+    main [class*="text-[14px]"],
+    main [class*="text-[15px]"] {
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+    }
+    main p.source-citation {
+      margin-top: 1.25rem;
+      color: #536e59;
+      font-size: 15px !important;
+      line-height: 1.5 !important;
+    }
+    main .source-citation--light {
+      color: #e4edcf;
+    }
+    main section:not(#nguon-tham-khao) .source-citation {
+      padding: .7rem .85rem;
+      border-left: 3px solid #82905d;
+      border-radius: .55rem;
+      background: #edf2e4;
+    }
+    main section:not(#nguon-tham-khao) .source-citation--light {
+      color: #536e59;
+    }
+    main section#nguon-tham-khao .source-citation {
+      padding: 0;
+      border-left: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .source-citation a,
+    .source-list a {
+      color: #17643d;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: #9ab77e;
+      text-underline-offset: .2em;
+    }
+    .source-list {
+      display: grid;
+      gap: .85rem;
+      padding-left: 1.25rem;
+      color: #405c49;
+    }
+    .source-list li::marker {
+      color: #a36143;
+      font-weight: 700;
+    }
+    .nutrient-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .nutrient-card {
+      min-width: 0;
+      padding: 1.2rem;
+      border: 1px solid #d5e2ce;
+      border-top: 5px solid var(--element-accent, #5b7d48);
+      border-radius: 1rem;
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(24, 62, 50, .07);
+    }
+    .nutrient-card--n { --element-accent: #b96849; }
+    .nutrient-card--p { --element-accent: #557fa1; }
+    .nutrient-card--k { --element-accent: #698447; }
+    .nutrient-card--ca { --element-accent: #638f82; }
+    .nutrient-card--mg { --element-accent: #9b8750; }
+    .nutrient-card--fe { --element-accent: #805945; }
+    .nutrient-card--s { --element-accent: #ad7952; }
+    .nutrient-card--zn { --element-accent: #587c76; }
+    .nutrient-card--mn { --element-accent: #7a7091; }
+    .nutrient-card__element {
+      display: grid;
+      width: 4.1rem;
+      height: 4.1rem;
+      margin-bottom: .65rem;
+      grid-template-rows: .75rem 1fr;
+      justify-items: center;
+      align-items: center;
+      padding: .3rem .4rem;
+      border: 1px solid #d5e2ce;
+      border-top: 4px solid var(--element-accent, #5b7d48);
+      border-radius: .7rem;
+      background: linear-gradient(145deg, #ffffff, #edf3df);
+      box-shadow: 0 5px 12px rgba(24, 62, 50, .09);
+    }
+    .nutrient-card__atomic-number {
+      justify-self: start;
+      color: #65796a;
+      font-size: .65rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .nutrient-card__symbol {
+      color: var(--element-accent, #234a34);
+      font-family: 'Playfair Display', Georgia, serif !important;
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .nutrient-card h4 {
+      margin: 0 0 .65rem;
+      color: #234a34;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    .nutrient-card p {
+      margin: .45rem 0 0;
+      color: #4c6251;
+    }
+    .nutrient-card p strong {
+      color: #234a34;
+    }
+    #dinh-duong-khoang .nutrient-card-grid {
+      align-items: stretch;
+    }
+    #quy-tac-bon-phan .fertilizer-guide-grid,
+    #bien-phap .method-visuals {
+      display: none !important;
+    }
+    #quy-tac-bon-phan .fertilizer-principle {
+      padding-block: 1.25rem;
+    }
+    #quy-tac-bon-phan .fertilizer-principle h3 {
+      color: #f5f2e9;
+      font-size: clamp(1.45rem, 2.2vw, 2rem) !important;
+    }
+    #quy-tac-bon-phan .principle-example {
+      color: #d7e86b;
+      font-size: 16px !important;
+      line-height: 1.55 !important;
+    }
+    .practice-photo__quote {
+      font-family: 'Be Vietnam Pro', Arial, sans-serif !important;
+      font-size: clamp(1.4rem, 2.5vw, 2rem) !important;
+      font-style: normal !important;
+      font-weight: 700;
+      line-height: 1.35 !important;
+    }
+    header .nav-link,
+    header #mobile-menu a,
+    footer a,
+    footer p {
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+    }
+    #hoi-dap .text-stone-500 {
+      font-size: 15px !important;
+      line-height: 1.5 !important;
+    }
+    .field-challenge {
+      --challenge-ink: #203d2d;
+      --challenge-green: #315d3d;
+      --challenge-bright: #d7e86b;
+      --challenge-muted: #657365;
+      --challenge-line: #d9e2d2;
+      max-width: 1180px;
+      margin-inline: auto;
+      color: var(--challenge-ink);
+      font-family: 'Be Vietnam Pro', Arial, sans-serif;
+    }
+    .field-challenge * { box-sizing: border-box; }
+    .field-challenge__hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1rem 0 2.8rem;
+    }
+    .field-challenge__eyebrow {
+      margin: 0;
+      color: #63814f;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      line-height: 1.45;
+    }
+    .field-challenge__hero .field-challenge__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+    .field-challenge__hero .field-challenge__eyebrow span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d0a444;
+      box-shadow: 0 0 0 4px #d0a44426;
+    }
+    .field-challenge__hero h2 {
+      margin: 1rem 0 .85rem;
+      color: #254c34;
+      font-size: clamp(2.6rem, 5vw, 4.65rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      line-height: 1.05;
+    }
+    .field-challenge__hero h2 em {
+      color: #6d8b3c;
+      font-style: normal;
+    }
+    .field-challenge__hero > div:first-child > p:last-of-type {
+      max-width: 680px;
+      margin: 0;
+      color: #526455;
+      font-size: clamp(1rem, 1.45vw, 1.18rem);
+      line-height: 1.7;
+    }
+    .field-challenge__principles {
+      margin-top: 1.2rem;
+      color: #315d3d;
+      font-size: .93rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+    }
+    .field-challenge__principles i { padding: 0 .3rem; color: #b48b39; font-style: normal; }
+    .field-challenge__stamp {
+      display: grid;
+      flex: 0 0 auto;
+      width: 118px;
+      height: 118px;
+      place-content: center;
+      justify-items: center;
+      gap: .25rem;
+      border: 1px solid #9db18d;
+      border-radius: 50%;
+      color: #587845;
+      transform: rotate(9deg);
+    }
+    .field-challenge__stamp svg { width: 38px; height: 38px; }
+    .field-challenge__stamp span { font-size: .62rem; font-weight: 800; letter-spacing: .12em; line-height: 1.35; text-align: center; }
+    .field-challenge__body {
+      padding: clamp(1.2rem, 3.2vw, 2.5rem);
+      border: 1px solid #d5dfcf;
+      border-radius: 24px;
+      background: #fbfcf7;
+      box-shadow: 0 14px 45px #29482b0c;
+    }
+    .field-challenge__section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .field-challenge__section-head h3 {
+      margin: .35rem 0 0;
+      color: #294733;
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+    }
+    .field-challenge__counter {
+      padding: .5rem .75rem;
+      border-radius: 999px;
+      background: #eaf0e4;
+      color: #486641;
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .field-challenge__tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .7rem;
+      margin: 1.35rem 0 1.1rem;
+    }
+    .field-challenge__tab {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      min-height: 52px;
+      padding: .65rem .9rem;
+      border: 1px solid #d9e2d2;
+      border-radius: 12px;
+      background: #fff;
+      color: #5c6e5d;
+      cursor: pointer;
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-align: left;
+      transition: border-color .2s, background .2s, color .2s, transform .2s;
+    }
+    .field-challenge__tab:hover { border-color: #9aad8a; transform: translateY(-1px); }
+    .field-challenge__tab > span {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 9px;
+      background: #eef2e9;
+      color: #647d4d;
+      font-size: .72rem;
+    }
+    .field-challenge__tab.is-active {
+      border-color: #315d3d;
+      background: #315d3d;
+      color: #fff;
+    }
+    .field-challenge__tab.is-active > span { background: #ffffff20; color: #e3edbd; }
+    .field-challenge__tab:focus-visible,
+    .field-challenge__option:focus-visible,
+    .field-challenge button:focus-visible { outline: 3px solid #c3a849; outline-offset: 3px; }
+    .field-challenge__workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      align-items: start;
+      gap: clamp(1.4rem, 3vw, 2.5rem);
+    }
+    .field-challenge__decision { min-width: 0; padding: .5rem 0; }
+    .field-challenge__case-head { display: flex; align-items: center; gap: .9rem; }
+    .field-challenge__number {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 15px;
+      background: #eff2df;
+      color: #6e843f;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+    .field-challenge__case-head h4 {
+      margin: .28rem 0 0;
+      color: #2b4431;
+      font-size: clamp(1.24rem, 2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.3;
+    }
+    .field-challenge__story {
+      margin: 1rem 0 .85rem;
+      color: #475b4a;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    .field-challenge__clues { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .field-challenge__clue {
+      padding: .42rem .68rem;
+      border: 1px solid #dce5d2;
+      border-radius: 999px;
+      background: #f5f7f0;
+      color: #536c48;
+      font-size: .78rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .field-challenge__question {
+      margin: 1.35rem 0 .7rem;
+      color: #304b35;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .field-challenge__options { display: grid; gap: .58rem; }
+    .field-challenge__option {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      align-items: start;
+      gap: .7rem;
+      width: 100%;
+      padding: .78rem .85rem;
+      border: 1px solid #dce4d8;
+      border-radius: 12px;
+      background: #fff;
+      color: #35493a;
+      cursor: pointer;
+      font: inherit;
+      font-size: .91rem;
+      line-height: 1.55;
+      text-align: left;
+      transition: border-color .18s, background .18s, box-shadow .18s;
+    }
+    .field-challenge__option:hover { border-color: #a9bc99; }
+    .field-challenge__option[aria-pressed="true"] {
+      border-color: #577b4b;
+      background: #f0f5e9;
+      box-shadow: 0 0 0 2px #577b4b12;
+    }
+    .field-challenge__radio {
+      display: grid;
+      width: 21px;
+      height: 21px;
+      margin-top: 1px;
+      place-items: center;
+      border: 1.5px solid #aebba7;
+      border-radius: 50%;
+      color: transparent;
+      font-size: .7rem;
+      font-weight: 900;
+    }
+    .field-challenge__option[aria-pressed="true"] .field-challenge__radio {
+      border-color: #47734a;
+      background: #47734a;
+      color: white;
+    }
+    .field-challenge__actions { display: flex; align-items: center; gap: .8rem; margin-top: 1rem; }
+    .field-challenge__submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .62rem;
+      min-height: 48px;
+      padding: .75rem 1rem;
+      border: 0;
+      border-radius: 12px;
+      background: #315d3d;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: .91rem;
+      font-weight: 800;
+      transition: background .2s, transform .2s;
+    }
+    .field-challenge__submit:not(:disabled):hover { background: #254a30; transform: translateY(-1px); }
+    .field-challenge__submit:disabled { cursor: not-allowed; opacity: .48; }
+    .field-challenge__sparkle { color: #dfec9c; }
+    .field-challenge__reset {
+      padding: .65rem .8rem;
+      border: 0;
+      background: transparent;
+      color: #567247;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+    }
+    .field-challenge__error { margin: .8rem 0 0; color: #a43d30; font-size: .9rem; line-height: 1.5; }
+    .field-challenge__feedback {
+      margin-top: 1.1rem;
+      padding: 1rem;
+      border: 1px solid #dce5ce;
+      border-radius: 15px;
+      background: #f4f7ed;
+    }
+    .field-challenge__feedback-head { display: flex; align-items: center; gap: .7rem; }
+    .field-challenge__ai-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      background: #e2ebcc;
+      color: #587343;
+      font-size: 1.2rem;
+    }
+    .field-challenge__feedback-head > div { min-width: 0; }
+    .field-challenge__feedback-head h5 { margin: .2rem 0 0; color: #294733; font-size: 1rem; font-weight: 800; }
+    .field-challenge__verdict {
+      margin-left: auto;
+      padding: .35rem .55rem;
+      border-radius: 999px;
+      background: #e4ecd8;
+      color: #47663e;
+      font-size: .7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .field-challenge__verdict.is-review { background: #f4e9d2; color: #855b25; }
+    .field-challenge__feedback-copy { margin-top: .75rem; color: #415342; font-size: .94rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .field-challenge__feedback-copy p { margin: .35rem 0; }
+    .field-challenge__feedback-copy ul,
+    .field-challenge__feedback-copy ol { margin: .4rem 0; padding-left: 1.3rem; }
+    .field-challenge__feedback-copy ul { list-style: disc; }
+    .field-challenge__feedback-copy ol { list-style: decimal; }
+    .field-challenge__feedback-copy .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+    .field-challenge__source { margin: .8rem 0 0; color: #63715e; font-size: .77rem; line-height: 1.5; }
+    .field-challenge__garden {
+      overflow: hidden;
+      border: 1px solid #dce5d5;
+      border-radius: 20px;
+      background: #f6f8ee;
+    }
+    .field-challenge__garden-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: 1rem 1.05rem .35rem;
+    }
+    .field-challenge__garden-head h4 { margin: .28rem 0 0; color: #345239; font-size: 1.05rem; font-weight: 800; letter-spacing: .08em; }
+    .field-challenge__wind { display: flex; align-items: center; gap: .4rem; color: #799064; font-size: .65rem; font-weight: 800; letter-spacing: .1em; }
+    .field-challenge__wind i { width: 7px; height: 7px; border-radius: 50%; background: #91aa70; box-shadow: 0 0 0 4px #91aa7024; }
+    .field-challenge__plant { padding: 0 .6rem; }
+    .field-challenge__plant > svg { display: block; width: 100%; max-height: 330px; }
+    .field-challenge__crop-art { display: none; }
+    .field-challenge__plant[data-case="0"] .field-challenge__crop-art--greens,
+    .field-challenge__plant[data-case="1"] .field-challenge__crop-art--tomato,
+    .field-challenge__plant[data-case="2"] .field-challenge__crop-art--rotation { display: initial; }
+    .field-challenge__weather-rain { display: none; }
+    .field-challenge__plant[data-case="0"][data-mood="waiting"] .field-challenge__weather-sun,
+    .field-challenge__plant[data-case="0"][data-mood="wrong"] .field-challenge__weather-sun { display: none; }
+    .field-challenge__plant[data-case="0"][data-mood="waiting"] .field-challenge__weather-rain,
+    .field-challenge__plant[data-case="0"][data-mood="wrong"] .field-challenge__weather-rain { display: initial; }
+    .field-challenge__rain-drops { transform-box: fill-box; transform-origin: center; animation: challenge-rain-fall 1.2s linear infinite; }
+    .field-challenge__rain-drops--two { animation-delay: -.42s; animation-duration: 1.35s; }
+    .field-challenge__rain-drops--three { animation-delay: -.78s; animation-duration: 1.05s; }
+    .field-challenge__crop-motion { transform-box: fill-box; transform-origin: 50% 100%; animation: challenge-breeze 4.5s ease-in-out infinite; transition: filter .7s ease; }
+    .field-challenge__crop-neighbor { transform-box: fill-box; transform-origin: 50% 100%; }
+    .field-challenge__crop-target { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.72); transition: transform 4s ease, filter 4s ease; }
+    .field-challenge__crop-leaf { transform-box: fill-box; transform-origin: 50% 85%; transition: transform .7s ease, filter .7s ease; }
+    .field-challenge__tomato-extra-flowers { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.35); transition: opacity 4s ease, transform 4s ease; }
+    .field-challenge__plant[data-case="1"][data-mood="good"] .field-challenge__tomato-extra-flowers { opacity: 1; transform: scale(1); }
+    .field-challenge__tomato-stems--soft,
+    .field-challenge__tomato-stems--firm { transition: opacity 4s ease; }
+    .field-challenge__tomato-stems--firm { opacity: 0; }
+    .field-challenge__plant[data-case="1"][data-mood="good"] .field-challenge__tomato-stems--soft { opacity: 0; }
+    .field-challenge__plant[data-case="1"][data-mood="good"] .field-challenge__tomato-stems--firm { opacity: 1; }
+    .field-challenge__tomato-fruits { transform-box: fill-box; transform-origin: 50% 65%; transition: transform 4s ease, filter 4s ease; }
+    .field-challenge__tomato-leaf { transform-box: fill-box; transform-origin: 50% 75%; transition: transform 4s ease, filter 4s ease; }
+    .field-challenge__rotation-benefit { opacity: 0; transition: opacity 4s ease; }
+    .field-challenge__rotation-repeat-label,
+    .field-challenge__rotation-legume-label { transition: opacity 4s ease; }
+    .field-challenge__rotation-legume-label { opacity: 0; }
+    .field-challenge__rotation-soil { transition: fill 5s ease; }
+    .field-challenge__rotation-soil-cracks { opacity: 0; transition: opacity 4s ease; }
+    .field-challenge__rotation-stress-leaves { opacity: 0; transition: opacity 4s ease; }
+    .field-challenge__crop-motion--corn,
+    .field-challenge__crop-motion--corn-repeat { transition: filter 4s ease; }
+    .field-challenge__plant[data-case="1"][data-mood="good"] .field-challenge__tomato-fruits { transform: scale(1.08); filter: saturate(1.2); }
+    .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="more-n"] .field-challenge__tomato-fruits { transform: scale(.78); filter: sepia(.28) saturate(.8); }
+    .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="more-n"] .field-challenge__tomato-leaf { transform: translateY(3px) rotate(4deg); }
+    .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="spray"] .field-challenge__tomato-leaf { transform: translateY(6px) rotate(8deg) scale(.93); filter: sepia(.55) saturate(.65); }
+    .field-challenge__plant[data-case="2"][data-mood="good"] .field-challenge__rotation-benefit,
+    .field-challenge__plant[data-case="2"][data-mood="good"] .field-challenge__rotation-legume-label { opacity: 1; }
+    .field-challenge__plant[data-case="2"][data-mood="good"] .field-challenge__rotation-repeat-label,
+    .field-challenge__plant[data-case="2"][data-mood="good"] .field-challenge__crop-motion--corn-repeat { opacity: 0; }
+    .field-challenge__plant[data-case="2"][data-mood="good"] .field-challenge__rotation-soil { fill: #8fab68; }
+    .field-challenge__plant[data-case="2"][data-outcome="same-crop"] .field-challenge__rotation-soil { fill: #ad9366; }
+    .field-challenge__plant[data-case="2"][data-outcome="same-crop"] .field-challenge__rotation-soil-cracks { opacity: .8; }
+    .field-challenge__plant[data-case="2"][data-outcome="same-crop"] .field-challenge__crop-motion--corn,
+    .field-challenge__plant[data-case="2"][data-outcome="same-crop"] .field-challenge__crop-motion--corn-repeat { filter: saturate(.82); }
+    .field-challenge__plant[data-case="2"][data-outcome="stop-fertilizer"] .field-challenge__rotation-soil { fill: #9d8259; }
+    .field-challenge__plant[data-case="2"][data-outcome="stop-fertilizer"] .field-challenge__rotation-soil-cracks,
+    .field-challenge__plant[data-case="2"][data-outcome="stop-fertilizer"] .field-challenge__rotation-stress-leaves { opacity: 1; }
+    .field-challenge__plant[data-case="2"][data-outcome="stop-fertilizer"] .field-challenge__crop-motion--corn,
+    .field-challenge__plant[data-case="2"][data-outcome="stop-fertilizer"] .field-challenge__crop-motion--corn-repeat { filter: sepia(.35) saturate(.72); }
+    .field-challenge__plant[data-case="1"][data-mood="waiting"] .field-challenge__crop-motion { animation: challenge-tomato-soft 4.2s ease-in-out infinite; }
+    .field-challenge__plant[data-case="1"][data-mood="good"] .field-challenge__crop-motion { animation: challenge-breeze 3.2s ease-in-out infinite; }
+    .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="more-n"] .field-challenge__crop-motion { animation: challenge-tomato-softened 3.8s ease-in-out infinite; }
+    .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="spray"] .field-challenge__crop-motion { animation: challenge-tomato-soft 4.2s ease-in-out infinite; }
+    .field-challenge__plant[data-case="2"] .field-challenge__crop-motion--corn { animation: challenge-breeze 3.4s ease-in-out infinite; }
+    .field-challenge__plant[data-case="2"] .field-challenge__crop-motion--corn-repeat { animation: challenge-breeze-reverse 4.1s ease-in-out -1.1s infinite; }
+    .field-challenge__plant[data-case="2"] .field-challenge__crop-motion--legume { animation: challenge-breeze-reverse 4.1s ease-in-out -1.1s infinite; }
+    .field-challenge__n-burn { opacity: 0; transition: opacity 4s ease; }
+    .field-challenge__plant[data-case="0"][data-outcome="add-n"] .field-challenge__n-burn { opacity: 1; }
+    .field-challenge__plant[data-case="0"][data-outcome="add-n"] .field-challenge__crop-target {
+      transform: scale(.66) rotate(-5deg);
+      filter: saturate(.55) sepia(.35);
+    }
+    .field-challenge__plant[data-case="0"][data-outcome="add-n"] .field-challenge__crop-motion { animation: challenge-droop 3s ease forwards; }
+    .field-challenge__plant[data-case="0"][data-outcome="add-k"][data-mood="wrong"] .field-challenge__crop-motion {
+      animation: none;
+      filter: none;
+    }
+    .field-challenge__plant[data-case="0"][data-outcome="add-k"][data-mood="wrong"] .field-challenge__crop-leaf { transform: none; }
+    .field-challenge__plant[data-case="0"][data-mood="good"] .field-challenge__crop-leaf--new { fill: #9ac86d; }
+    .field-challenge__plant[data-case="0"][data-mood="wrong"][data-outcome="add-n"] .field-challenge__crop-leaf { transform: translateY(5px) rotate(8deg) scale(.94); }
+    .field-challenge[data-motion="always"] .field-challenge__crop-motion { animation: challenge-breeze 3.2s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__crop-leaf { transition: transform 4s ease, filter 4s ease !important; }
+    .field-challenge[data-motion="always"] .field-challenge__crop-neighbor--left { animation: challenge-breeze 3.4s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__crop-neighbor--right { animation: challenge-breeze-reverse 4.1s ease-in-out -1.1s infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="0"][data-mood="wrong"][data-outcome="add-n"] .field-challenge__crop-motion { animation: challenge-droop 3s ease forwards !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="0"][data-mood="wrong"][data-outcome="add-k"] .field-challenge__crop-motion { animation: challenge-breeze 3.2s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="1"][data-mood="waiting"] .field-challenge__crop-motion { animation: challenge-tomato-soft 4.2s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="1"][data-mood="good"] .field-challenge__crop-motion { animation: challenge-breeze 3.2s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="more-n"] .field-challenge__crop-motion { animation: challenge-tomato-softened 3.8s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="1"][data-mood="wrong"][data-outcome="spray"] .field-challenge__crop-motion { animation: challenge-tomato-soft 4.2s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="2"] .field-challenge__crop-motion--corn { animation: challenge-breeze 3.4s ease-in-out infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="2"] .field-challenge__crop-motion--corn-repeat { animation: challenge-breeze-reverse 4.1s ease-in-out -1.1s infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="2"] .field-challenge__crop-motion--legume { animation: challenge-breeze-reverse 4.1s ease-in-out -1.1s infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__rain-drops { animation: challenge-rain-fall 1.2s linear infinite !important; }
+    .field-challenge[data-motion="always"] .field-challenge__rain-drops--two { animation-delay: -.42s !important; animation-duration: 1.35s !important; }
+    .field-challenge[data-motion="always"] .field-challenge__rain-drops--three { animation-delay: -.78s !important; animation-duration: 1.05s !important; }
+    .field-challenge[data-motion="always"] .field-challenge__plant[data-case="0"][data-outcome="add-k"][data-mood="wrong"] .field-challenge__crop-motion {
+      animation: challenge-breeze 3.2s ease-in-out infinite !important;
+      filter: none;
+    }
+    .field-challenge__plant-caption { display: flex; align-items: flex-start; gap: .65rem; padding: .1rem .75rem .9rem; color: #597348; }
+    .field-challenge__plant-caption > span { color: #c19b3f; font-size: 1.2rem; }
+    .field-challenge__plant-caption strong { display: block; color: #3a523b; font-size: .88rem; line-height: 1.45; }
+    .field-challenge__plant-caption small { display: block; margin-top: .2rem; color: #768370; font-size: .75rem; line-height: 1.4; }
+    .field-challenge__garden-note {
+      margin: 0;
+      padding: .85rem 1.05rem 1rem;
+      border-top: 1px solid #e0e7d9;
+      color: #697664;
+      font-size: .78rem;
+      line-height: 1.55;
+    }
+    .field-challenge__next {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 44px;
+      margin: 1.2rem auto 0;
+      padding: .65rem 1rem;
+      border: 1px solid #aab99d;
+      border-radius: 999px;
+      background: transparent;
+      color: #315d3d;
+      cursor: pointer;
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 800;
+    }
+    .field-challenge__next:hover { background: #eff3e9; }
+    .field-challenge__disclaimer {
+      margin: 1.1rem 0 0;
+      color: #6d7a68;
+      font-size: .78rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+    @keyframes challenge-breeze {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes challenge-breeze-reverse {
+      0%, 100% { transform: rotate(7deg); }
+      50% { transform: rotate(-7deg); }
+    }
+    @keyframes challenge-tomato-soft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    @keyframes challenge-tomato-softened {
+      0%, 100% { transform: rotate(1deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes challenge-rain-fall {
+      0% { transform: translateY(-8px); opacity: .55; }
+      18% { opacity: 1; }
+      100% { transform: translateY(19px); opacity: .55; }
+    }
+    @keyframes challenge-droop {
+      to { transform: rotate(-6deg) translateY(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .field-challenge__crop-leaf { transition: none; }
+      .field-challenge__tab,
+      .field-challenge__submit { transition: none; }
+    }
+    @media (max-width: 760px) {
+      .field-challenge__hero { align-items: flex-start; padding-top: 0; }
+      .field-challenge__stamp { width: 82px; height: 82px; }
+      .field-challenge__stamp svg { width: 28px; height: 28px; }
+      .field-challenge__stamp span { font-size: .52rem; }
+      .field-challenge__workbench { grid-template-columns: minmax(0, 1fr); }
+      .field-challenge__garden { max-width: 520px; width: 100%; margin-inline: auto; }
+      .field-challenge__plant > svg { max-height: 300px; }
+      .nutrient-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #khai-niem,
+      #dinh-duong-khoang,
+      #quy-tac-bon-phan,
+      #bien-phap,
+      #van-dung {
+        padding-block: 3rem !important;
+      }
+      main h2 {
+        font-size: clamp(2rem, 8vw, 2.8rem) !important;
+      }
+    }
+    @media (max-width: 480px) {
+      .field-challenge__hero { gap: .5rem; }
+      .field-challenge__hero h2 { font-size: 2.45rem; }
+      .field-challenge__stamp { width: 66px; height: 66px; }
+      .field-challenge__stamp svg { width: 23px; height: 23px; }
+      .field-challenge__stamp span { font-size: .43rem; }
+      .field-challenge__body { padding: 1rem; border-radius: 18px; }
+      .field-challenge__tabs { gap: .4rem; }
+      .field-challenge__tab { min-height: 48px; justify-content: center; gap: .35rem; padding: .45rem .3rem; font-size: .68rem; }
+      .field-challenge__tab > span { width: 24px; height: 24px; font-size: .64rem; }
+      .field-challenge__counter { padding: .4rem .55rem; font-size: .66rem; }
+      .field-challenge__verdict { max-width: 90px; white-space: normal; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -2719,7 +3562,7 @@
       </span>
       <span class="leading-tight">
         <span class="block text-[11px] font-bold uppercase tracking-[.18em] text-forest">Sinh học 11</span>
-        <span class="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-[.19em] text-stone-500">Bài 1 · Nông nghiệp sạch</span>
+        <span class="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-[.12em] text-stone-500">Bài 1 · Dinh dưỡng khoáng</span>
       </span>
     </a>
 
@@ -2731,7 +3574,7 @@
       <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest" href="#quy-tac-bon-phan">Bón phân có trách nhiệm</a>
       <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest" href="#bien-phap">Kỹ thuật canh tác</a>
       <a class="nav-link shrink-0 rounded-full bg-forest/10 px-3 py-1 text-xs font-semibold text-forest transition hover:bg-forest hover:text-lime" href="#van-dung">
-        ✨ Hỏi đáp AI
+        Vận dụng
       </a>
     </div>
 
@@ -2776,7 +3619,7 @@
     <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#dinh-duong-khoang">Dinh dưỡng khoáng</a>
     <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#quy-tac-bon-phan">Bón phân có trách nhiệm</a>
     <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#bien-phap">Kỹ thuật canh tác</a>
-    <a class="rounded-lg px-3 py-2.5 text-sm font-semibold text-forest bg-forest/5" href="#van-dung">Hỏi đáp AI</a>
+    <a class="rounded-lg px-3 py-2.5 text-sm font-semibold text-forest bg-forest/5" href="#van-dung">Vận dụng</a>
     <button id="mobile-auth-action" type="button" class="mt-2 rounded-lg border border-white/30 px-3 py-2.5 text-left text-sm font-semibold text-white">Đăng nhập</button>
   </div>
 </header>
@@ -2828,23 +3671,23 @@
       <div class="mx-auto grid max-w-[1440px] lg:min-h-[700px] lg:grid-cols-[.93fr_1.07fr]">
         <div class="relative z-10 flex flex-col justify-center px-6 pb-12 pt-16 sm:px-10 lg:px-14 lg:py-20">
           <div class="reveal">
-            <p class="section-kicker mono text-[10px] uppercase tracking-[.19em] text-forest/70">SINH HỌC 11 <span class="px-2 text-forest/30">/</span> BÀI 1</p>
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.19em] text-forest/70">CHUYÊN ĐỀ HỌC TẬP SINH HỌC 11 · BÀI 1</p>
             <h1 class="serif mt-7 max-w-[690px] text-[clamp(3.2rem,7vw,6.7rem)] leading-[.99] tracking-[-.055em] text-forest">
-              Nông nghiệp sạch<br>
-              <span class="italic text-[#71814c]">&amp; Dinh dưỡng khoáng.</span>
+              Dinh dưỡng<br>
+              <span class="italic text-[#71814c]">khoáng.</span>
             </h1>
-            <p class="mt-8 max-w-[440px] text-[15px] leading-7 text-stone-600 sm:text-base">
-              Tìm hiểu sản phẩm hữu cơ và an toàn, nhu cầu khoáng của cây, nguyên tắc bón phân và các kỹ thuật canh tác phù hợp.
+            <p class="mt-8 max-w-[440px] rounded-r-xl border-l-4 border-[#8ba05d] bg-[#edf2d7] px-5 py-4 text-[17px] font-medium leading-8 text-forest shadow-sm sm:text-lg">
+              Bài học tập trung vào 5 nguyên tắc sử dụng khoáng và 3 biện pháp: tưới nhỏ giọt, xen canh – luân canh, thủy canh.
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-5">
               <a href="#khai-niem" class="inline-flex items-center gap-3 rounded-full bg-forest px-6 py-3.5 text-[12px] font-semibold text-cream transition hover:bg-forest-deep">
-                Khám phá bài học <span class="text-lime" aria-hidden="true">↘</span>
+                Bắt đầu bài học <span class="text-lime" aria-hidden="true">↘</span>
               </a>
             </div>
           </div>
           <div class="mt-14 flex items-center gap-4 border-t border-forest/15 pt-5 lg:mt-16">
             <span class="grid h-9 w-9 place-items-center rounded-full border border-forest/20 text-forest" aria-hidden="true">✳</span>
-            <p class="max-w-[340px] text-[11px] leading-5 text-stone-500">Dinh dưỡng đúng nhu cầu — nền tảng cho cây trồng khỏe mạnh.</p>
+            <p class="max-w-[340px] text-[11px] leading-5 text-stone-500">Quan sát nhu cầu cây · Chọn phân phù hợp · Theo dõi kết quả</p>
           </div>
         </div>
         <div class="hero-photo relative min-h-[440px] overflow-hidden lg:min-h-full">
@@ -2857,7 +3700,7 @@
       </div>
     </section>
 
-    <div class="ecosystem-strip overflow-hidden border-y">
+    <div class="ecosystem-strip hidden overflow-hidden border-y">
       <div class="ecosystem-strip__content overflow-hidden py-4" role="group" aria-label="Các nội dung chính của bài học">
         <div class="ecosystem-strip__track flex items-center gap-x-8 whitespace-nowrap text-[11px] font-medium">
           <div class="flex shrink-0 items-center gap-x-6 px-6" aria-hidden="true">
@@ -2872,7 +3715,7 @@
   <div class="mx-auto max-w-[1280px]">
     
     <!-- Header Section -->
-    <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">01 / Khái niệm lõi</p>
+    <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">01 / KHÁI NIỆM NÔNG NGHIỆP SẠCH</p>
     
     <!-- Khối trên: Khái niệm chính & 2 Hướng sản phẩm -->
     <div class="mt-6 grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
@@ -2883,52 +3726,59 @@
           Nông nghiệp sạch<br><span class="italic text-[#82905d]">là gì?</span>
         </h2>
         <p id="concept-definition" class="mt-6 max-w-sm text-sm leading-7 text-stone-600">
-          Nông nghiệp sạch là nền nông nghiệp tạo ra sản phẩm không chứa dư lượng chất độc hại hoặc sinh vật gây hại cho sức khỏe con người và vật nuôi, đồng thời không ảnh hưởng xấu tới môi trường đất, nước và không khí.
+          Nông nghiệp sạch tạo ra sản phẩm không chứa dư lượng chất gây hại hoặc sinh vật gây hại; đồng thời không ảnh hưởng xấu đến đất, nước và không khí.
         </p>
-        <div class="mt-8 border-l-2 border-forest/30 pl-4">
-          <p id="concept-quote" class="serif text-lg italic leading-7 text-forest">
-            Sản xuất an toàn cần được bảo đảm xuyên suốt từ đồng ruộng đến người tiêu dùng.
-          </p>
-        </div>
+        <p class="source-citation mt-5">Nguồn: Chuyên đề học tập Sinh học 11 – Kết nối tri thức, Bài 1, tr. 5–6. <a href="#nguon-tham-khao">Xem tài liệu</a></p>
       </div>
 
       <!-- Cột phải: 2 Hướng sản phẩm -->
       <div class="grid gap-5 sm:grid-cols-2">
-        <article class="reveal rounded-2xl border border-forest/15 bg-white p-6 shadow-sm">
-          <div class="product-card-heading">
-            <span class="target-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5C12 4.1 6.2 8.2 5.2 14.4c-.5 3.1 1.4 5.6 4.5 5.9 6.3.6 10.2-5.2 10.8-16.8Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.2 14.4c3.1-.2 7.4-1.7 10.8-5.6"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.7 20.3c1.2-4 3.1-6.7 6.3-11.5"/></svg>
-            </span>
+        <article class="product-image-card reveal h-full overflow-hidden rounded-2xl border border-forest/15 bg-white p-0 shadow-sm">
+          <img class="h-32 w-full object-cover" src="https://images.pexels.com/photos/36866800/pexels-photo-36866800.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Nông dân thu hoạch rau tại trang trại rau hữu cơ ở Đà Nẵng" loading="lazy" decoding="async">
+          <div class="p-5 sm:p-6">
             <div>
-              <p class="mono text-[9px] font-semibold uppercase tracking-[.18em] text-forest/60">Hướng sản phẩm 01</p>
-              <h3 class="serif mt-2 text-2xl text-forest">Sản phẩm hữu cơ</h3>
+              <div class="product-card-heading">
+                <span class="target-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5C12 4.1 6.2 8.2 5.2 14.4c-.5 3.1 1.4 5.6 4.5 5.9 6.3.6 10.2-5.2 10.8-16.8Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.2 14.4c3.1-.2 7.4-1.7 10.8-5.6"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.7 20.3c1.2-4 3.1-6.7 6.3-11.5"/></svg>
+                </span>
+                <p class="mono self-center text-[9px] font-semibold uppercase tracking-[.18em] text-forest/60">Hướng sản phẩm 01</p>
+              </div>
+              <h3 class="serif mt-2 text-lg tracking-tight text-forest">Sản phẩm hữu cơ</h3>
             </div>
+            <p class="mt-3 text-xs leading-6 text-stone-600">
+              Theo bài học, sản xuất hữu cơ không dùng phân hóa học, chất kích thích sinh trưởng và chỉ dùng thuốc bảo vệ thực vật trong trường hợp ngoại lệ cho phép.
+            </p>
           </div>
-          <p class="mt-3 text-xs leading-6 text-stone-600">
-            Được sản xuất theo tiêu chuẩn hữu cơ, hạn chế hoặc không sử dụng các chất độc hại, thuốc bảo vệ thực vật tổng hợp và chất kích thích sinh trưởng.
-          </p>
         </article>
 
-        <article class="reveal rounded-2xl border border-forest/15 bg-white p-6 shadow-sm">
-          <div class="product-card-heading">
-            <span class="target-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.8 2.9 8.1 7 10 4.1-1.9 7-5.2 7-10V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
-            </span>
+        <article class="product-image-card reveal h-full overflow-hidden rounded-2xl border border-forest/15 bg-white p-0 shadow-sm">
+          <img class="h-32 w-full object-cover" src="https://images.pexels.com/photos/3889959/pexels-photo-3889959.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Rửa cà rốt vừa thu hoạch tại trang trại" loading="lazy" decoding="async">
+          <div class="p-5 sm:p-6">
             <div>
-              <p class="mono text-[9px] font-semibold uppercase tracking-[.18em] text-forest/60">Hướng sản phẩm 02</p>
-              <h3 class="serif mt-2 text-2xl text-forest">Sản phẩm an toàn</h3>
+              <div class="product-card-heading">
+                <span class="target-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.8 2.9 8.1 7 10 4.1-1.9 7-5.2 7-10V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <p class="mono self-center text-[9px] font-semibold uppercase tracking-[.18em] text-forest/60">Hướng sản phẩm 02</p>
+              </div>
+              <h3 class="serif mt-2 text-lg tracking-tight text-forest">Sản phẩm an toàn</h3>
             </div>
+            <p class="mt-3 text-xs leading-6 text-stone-600">
+              Dùng phân bón hợp lí, hạn chế thuốc bảo vệ thực vật; kiểm soát nước tưới và dư lượng chất gây hại trong nông sản.
+            </p>
           </div>
-          <p class="mt-3 text-xs leading-6 text-stone-600">
-            Được sản xuất, sử dụng phân bón và thuốc bảo vệ thực vật theo hướng dẫn, bảo đảm dư lượng an toàn và thời gian cách ly quy định.
-          </p>
         </article>
       </div>
 
     </div>
 
+    <figure class="lesson-photo mt-10 grid gap-4 rounded-2xl border border-forest/15 bg-white p-3 shadow-sm sm:grid-cols-[1.45fr_.55fr] sm:items-center">
+      <img class="h-52 rounded-xl" src="https://images.pexels.com/photos/7299963/pexels-photo-7299963.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Người trồng chăm sóc cây trong nhà kính" loading="lazy" decoding="async">
+      <figcaption class="mt-0 px-3 text-sm font-medium leading-6 text-forest">Người trồng chăm sóc cây trong nhà kính.</figcaption>
+    </figure>
+
     <!-- KHỐI CHUỖI KIỂM SOÁT (Không dùng block bao quanh, thêm mũi tên giữa các bước) -->
-    <div class="mt-16 border-t border-forest/15 pt-8">
+    <div class="hidden mt-16 border-t border-forest/15 pt-8">
       
       <!-- Tiêu đề & Mô tả -->
       <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -3011,11 +3861,11 @@
 
     </div>
 
-    <div class="mt-20 border-t border-forest/15 pt-9">
+    <div class="hidden mt-20 border-t border-forest/15 pt-9">
       <div class="grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
         <div>
           <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Vì sao cần nông nghiệp sạch?</p>
-          <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Một lựa chọn bắt đầu từ mối liên hệ.</h3>
+          <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Từ canh tác đến sức khỏe và môi trường.</h3>
           <div class="lesson-flow mt-7" aria-label="Canh tác không hợp lý có thể gây dư lượng và ô nhiễm, ảnh hưởng sức khỏe, đất, nước và hệ sinh thái; vì vậy cần sản xuất sạch, bền vững">
             <div class="lesson-flow__step"><div class="lesson-flow__step-head"><span class="lesson-flow__number">01</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg></span></div><strong>Canh tác<br>không hợp lý</strong></div>
             <div class="lesson-flow__step"><div class="lesson-flow__step-head"><span class="lesson-flow__number">02</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 20l2-8h6l2 8M9 12V8h6v4"/></svg></span></div><strong>Dư lượng<br>và ô nhiễm</strong></div>
@@ -3024,10 +3874,6 @@
             <div class="lesson-flow__step lesson-flow__step--accent"><div class="lesson-flow__step-head"><span class="lesson-flow__number">05</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16c4 0 7-3 7-7 4 0 7 3 7 7M7 20h10M12 9V4"/></svg></span></div><strong>Sản xuất sạch<br>và bền vững</strong></div>
           </div>
         </div>
-        <figure class="lesson-photo lesson-photo--small">
-          <img src="https://images.pexels.com/photos/7299963/pexels-photo-7299963.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Nông sản tươi sau thu hoạch">
-          <figcaption>Thực phẩm an toàn bắt đầu từ quy trình được kiểm soát.</figcaption>
-        </figure>
       </div>
       <div class="lesson-outcomes mt-8 grid gap-4 border-t border-forest/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">
         <p><span>01</span>Cung cấp thực phẩm an toàn<span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg></span></p>
@@ -3043,36 +3889,20 @@
     <section id="dinh-duong-khoang" class="scroll-mt-24 bg-[#f1f0e8] px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
       <div class="mx-auto max-w-[1280px]">
         <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">02 / Dinh dưỡng khoáng</p>
-        <div class="mt-6 grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+        <div class="nutrient-intro mt-6">
           <div class="reveal">
-            <h2 class="serif text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">Cây cần khoáng<br><span class="italic text-[#82905d]">để sinh trưởng.</span></h2>
-            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Nguyên tố khoáng thiết yếu tham gia cấu tạo cơ thể và các quá trình sống của cây. Nhu cầu khác nhau theo loài và giai đoạn sinh trưởng.</p>
-            <div class="mt-8 border-l border-forest/25 pl-4">
-              <p class="serif text-lg italic leading-7 text-forest">Dấu hiệu thiếu khoáng cần được xem xét cùng tuổi lá, vị trí triệu chứng và điều kiện đất.</p>
-            </div>
-            <figure class="lesson-photo lesson-photo--small mt-8">
-              <img src="https://images.pexels.com/photos/4199762/pexels-photo-4199762.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Cây trồng xanh trong môi trường nhà kính">
-              <figcaption>Màu sắc và vị trí triệu chứng là manh mối, không phải kết luận.</figcaption>
-            </figure>
+            <h2 class="serif text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">Cây cần<br><span class="italic text-[#82905d]">nguyên tố gì?</span></h2>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Chín nguyên tố tiêu biểu; cây cần chúng với lượng khác nhau. Dấu hiệu thiếu còn tùy loài cây và điều kiện trồng.</p>
+            <p class="source-citation mt-5">Nguồn: SGK Sinh học 11, Bài 1, tr. 7–9; S, Zn, Mn: Montana State University Extension. <a href="#nguon-tham-khao">Xem tài liệu</a></p>
           </div>
           <div class="reveal">
-            <div class="flex items-end justify-between border-b border-forest pb-4">
-              <div>
-                <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Bảng nhận diện</p>
-                <h3 class="serif mt-2 text-2xl text-forest">Một số biểu hiện thiếu khoáng thường gặp</h3>
-              </div>
-              <span class="hidden text-right text-[10px] leading-4 text-stone-500 sm:block">Triệu chứng có thể khác<br>theo loài và điều kiện trồng</span>
-            </div>
-            <div class="overflow-x-auto">
-              <div class="grid min-w-0 grid-cols-[.85fr_1.15fr_1fr] gap-4 border-b border-forest/15 py-3 text-[9px] uppercase tracking-[.14em] text-stone-500">
-                <span>Nguyên tố</span><span>Vai trò chính</span><span>Biểu hiện thiếu</span>
-              </div>
-              <div id="symptom-rows"></div>
-            </div>
-            <p class="mt-4 text-[10px] leading-5 text-stone-500">* Một triệu chứng riêng lẻ chưa đủ để kết luận thiếu nguyên tố nào; cần cân nhắc loài cây, đất và chăm sóc.</p>
+            <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">09 THẺ NGUYÊN TỐ</p>
+            <h3 class="serif mt-2 text-2xl text-forest">Vai trò và dấu hiệu thiếu</h3>
           </div>
         </div>
-        <div class="mt-16 grid gap-6 border-t border-forest/15 pt-8 sm:grid-cols-3 sm:gap-10">
+        <div id="symptom-rows" class="nutrient-card-grid"></div>
+        <p class="lesson-note mt-5">Dấu hiệu chỉ gợi ý; cần xét thêm tuổi lá, đất, nước và cách chăm sóc trước khi kết luận cây thiếu khoáng nào.</p>
+        <div class="hidden mt-16 grid gap-6 border-t border-forest/15 pt-8 sm:grid-cols-3 sm:gap-10">
           <div class="reveal">
             <span class="mono text-[10px] text-stone-400">01 — ĐA LƯỢNG</span>
             <p class="serif mt-3 text-xl text-forest">N, P, K</p>
@@ -3089,7 +3919,7 @@
             <p class="mt-2 text-xs leading-6 text-stone-600">Cây cần với lượng nhỏ nhưng vẫn thiết yếu; thiếu hoặc thừa đều có thể ảnh hưởng sinh trưởng.</p>
           </div>
         </div>
-        <div class="lesson-visual-section mt-14 border-t border-forest/15 pt-8">
+        <div class="hidden lesson-visual-section mt-14 border-t border-forest/15 pt-8">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Đọc tín hiệu từ cây</p>
@@ -3110,31 +3940,50 @@
         <div class="lesson-visual-section mt-14 grid gap-10 border-t border-forest/15 pt-8 lg:grid-cols-2">
           <div>
             <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">02.1 / pH ĐẤT</p>
-            <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">pH đất — chiếc cửa ngõ của dinh dưỡng</h3>
-            <p class="mt-3 max-w-xl text-xs leading-6 text-stone-600">Khoảng pH phù hợp thay đổi tùy loại cây và đặc tính đất; không có một giá trị duy nhất thích hợp cho mọi cây trồng.</p>
+            <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">pH đất ảnh hưởng hấp thu khoáng</h3>
+            <p class="mt-3 max-w-xl text-xs leading-6 text-stone-600">pH ảnh hưởng đến trạng thái khoáng và khả năng rễ hấp thụ. Mức phù hợp tùy cây trồng; không có một con số chung cho mọi loại cây.</p>
             <div class="lesson-flow lesson-flow--compact mt-6" aria-label="pH đất ảnh hưởng trạng thái khoáng, khả năng rễ hấp thụ và sinh trưởng của cây">
-              <div class="lesson-flow__step"><span class="lesson-flow__number">01</span><strong>pH đất</strong></div>
-              <div class="lesson-flow__step"><span class="lesson-flow__number">02</span><strong>Trạng thái<br>chất khoáng</strong></div>
-              <div class="lesson-flow__step"><span class="lesson-flow__number">03</span><strong>Rễ hấp thụ</strong></div>
-              <div class="lesson-flow__step lesson-flow__step--accent"><span class="lesson-flow__number">04</span><strong>Sinh trưởng<br>của cây</strong></div>
+              <div class="lesson-flow__step lesson-flow__step--soil">
+                <div class="lesson-flow__meta"><span class="lesson-flow__number">01</span><span class="lesson-flow__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C10 6 6 10 6 14a6 6 0 0 0 12 0c0-4-4-8-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span></div>
+                <strong>pH đất</strong>
+              </div>
+              <div class="lesson-flow__step lesson-flow__step--minerals">
+                <div class="lesson-flow__meta"><span class="lesson-flow__number">02</span><span class="lesson-flow__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-35 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(35 12 12)"/></svg></span></div>
+                <strong>Trạng thái<br>chất khoáng</strong>
+              </div>
+              <div class="lesson-flow__step lesson-flow__step--root">
+                <div class="lesson-flow__meta"><span class="lesson-flow__number">03</span><span class="lesson-flow__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v8m0-4C9 7 7 5 7 3m5 7c3 0 5-2 5-4m-5 5-4 4m4-4 4 4m-4-4v10"/></svg></span></div>
+                <strong>Rễ hấp thụ</strong>
+              </div>
+              <div class="lesson-flow__step lesson-flow__step--accent lesson-flow__step--growth">
+                <div class="lesson-flow__meta"><span class="lesson-flow__number">04</span><span class="lesson-flow__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 4c-7 0-13 3-13 9a5 5 0 0 0 5 5c6 0 9-6 8-14Z"/><path d="M5 21c3-5 7-8 12-11"/></svg></span></div>
+                <strong>Sinh trưởng<br>của cây</strong>
+              </div>
             </div>
-            <p class="lesson-note mt-5">Đất quá chua có thể được cải tạo bằng vật liệu chứa calcium như vôi, tùy đặc tính đất.</p>
+            <p class="lesson-note mt-5">Đất chua có thể cần bón vôi; cần căn cứ đặc tính đất và hướng dẫn canh tác.</p>
           </div>
           <div>
             <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">02.2 / TRAO ĐỔI ION</p>
             <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Khoáng rời keo đất, đến lông hút</h3>
             <div class="ion-exchange mt-6" aria-label="Hạt keo đất giữ kali, ion hydro từ vùng rễ tham gia trao đổi, kali được giải phóng rồi lông hút hấp thụ">
-              <div><span class="ion-exchange__label">Keo đất</span><strong>Giữ K<sup>+</sup></strong></div>
+              <div class="ion-exchange__step--clay"><span class="ion-exchange__label">Keo đất</span><strong>Giữ K<sup>+</sup></strong></div>
               <b class="ion-exchange__arrow" aria-hidden="true">↓</b>
-              <div><span class="ion-exchange__label">Vùng rễ</span><strong>H<sup>+</sup> tham gia trao đổi</strong></div>
+              <div class="ion-exchange__step--root"><span class="ion-exchange__label">Vùng rễ</span><strong>H<sup>+</sup> tham gia trao đổi</strong></div>
               <b class="ion-exchange__arrow" aria-hidden="true">↓</b>
-              <div><span class="ion-exchange__label">Dung dịch đất</span><strong>K<sup>+</sup> được giải phóng</strong></div>
+              <div class="ion-exchange__step--solution"><span class="ion-exchange__label">Dung dịch đất</span><strong>K<sup>+</sup> được giải phóng</strong></div>
               <b class="ion-exchange__arrow" aria-hidden="true">↓</b>
-              <div class="ion-exchange__final"><span class="ion-exchange__label">Lông hút</span><strong>Hấp thụ K<sup>+</sup></strong></div>
+              <div class="ion-exchange__step--uptake ion-exchange__final"><span class="ion-exchange__label">Lông hút</span><strong>Hấp thụ K<sup>+</sup></strong></div>
             </div>
           </div>
         </div>
-        <div class="mt-10 grid gap-4 border-t border-forest/15 pt-8 sm:grid-cols-3">
+        <figure class="lesson-photo mt-10 grid gap-4 border-t border-forest/15 pt-8 sm:grid-cols-[.8fr_1.2fr] sm:items-center">
+          <img class="h-52 rounded-2xl" src="https://images.pexels.com/photos/4741838/pexels-photo-4741838.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Người làm vườn vun đất trong khu canh tác" loading="lazy" decoding="async">
+          <figcaption class="mt-0 text-sm leading-6 text-stone-700">
+            Làm đất phù hợp giúp duy trì điều kiện tốt cho rễ hấp thu khoáng.
+            <span class="mt-2 block text-xs text-stone-500">Ảnh: Vazha Despotashvili / Pexels</span>
+          </figcaption>
+        </figure>
+        <div class="hidden mt-10 grid gap-4 border-t border-forest/15 pt-8 sm:grid-cols-3">
           <div class="reveal">
             <span class="nutrition-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 15c-4 0-6-2.5-6-6 4 0 6 2.5 6 6Z"/><path d="M12 12c0-4 2.5-6 6-6 0 3.5-2 6-6 6Z"/></svg></span>
             <div class="nutrition-balance-copy"><p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Thiếu</p><p class="text-xs leading-6 text-stone-600">Sinh trưởng có thể bị hạn chế và xuất hiện triệu chứng đặc trưng.</p></div>
@@ -3160,15 +4009,16 @@
         <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-lime/80">03 / Bón phân có trách nhiệm</p>
         <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <div class="reveal">
-            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] sm:text-5xl">Bốn nguyên tắc<br><span class="italic text-lime">vàng.</span></h2>
+            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] sm:text-5xl">Năm nguyên tắc<br><span class="italic text-lime">cốt lõi.</span></h2>
             <p class="mt-6 max-w-sm text-sm leading-7 text-cream/70">Bón phân cần dựa trên nhu cầu của cây, đặc tính đất và hướng dẫn sử dụng; nhiều phân hơn không đồng nghĩa với sinh trưởng tốt hơn.</p>
             <div class="mt-9 inline-flex items-center gap-3 rounded-full border border-cream/20 px-4 py-2.5">
               <span class="grid h-6 w-6 place-items-center rounded-full bg-lime text-[10px] font-bold text-forest">✓</span>
-              <span class="text-[10px] tracking-wide text-cream/80">Đúng loại → Đúng liều lượng → Đúng thời điểm → Phối hợp và cân đối</span>
+              <span class="text-[10px] tracking-wide text-cream/80">Đúng loại · Đúng liều · Đúng lúc · Cân đối · Đúng cách</span>
             </div>
           </div>
           <div id="principle-list" class="reveal"></div>
         </div>
+        <p class="source-citation source-citation--light mt-6">Nguồn: Chuyên đề học tập Sinh học 11 – Kết nối tri thức, Bài 1, tr. 7–9, 11. <a href="#nguon-tham-khao">Xem tài liệu</a></p>
           <div class="lesson-dark-visual mt-16 border-t border-cream/20 pt-8">
             <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-lime/80">Bắt đầu từ nhu cầu, không bắt đầu từ bao phân</p>
             <h3 class="serif mt-3 text-2xl text-cream sm:text-3xl">Một dòng quyết định trước khi bón</h3>
@@ -3198,9 +4048,9 @@
         <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <div class="reveal">
             <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">04 / Biện pháp canh tác</p>
-            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] text-forest sm:text-4xl lg:text-5xl">Kỹ thuật canh tác<br><span class="italic text-[#82905d]">phù hợp.</span></h2>
+            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] text-forest sm:text-4xl lg:text-5xl">Ba kỹ thuật<br><span class="italic text-[#82905d]">sử dụng khoáng.</span></h2>
           </div>
-          <p class="max-w-sm text-sm leading-7 text-stone-600 reveal">Lựa chọn biện pháp theo cây trồng, đất, nguồn nước và điều kiện sản xuất cụ thể.</p>
+          <p class="max-w-sm text-sm leading-7 text-stone-600 reveal">Tưới nhỏ giọt, xen canh – luân canh và thủy canh giúp điều chỉnh việc cung cấp khoáng theo cây trồng.</p>
         </div>
 
         <div class="mt-10 grid gap-5 md:grid-cols-[.85fr_1.15fr]">
@@ -3208,13 +4058,13 @@
             <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=85" alt="Luống rau xanh được chăm sóc theo hướng canh tác bền vững" class="absolute inset-0 h-full w-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-forest/5"></div>
             <div class="absolute bottom-7 left-7 right-7 flex items-end justify-between text-white sm:bottom-9 sm:left-9 sm:right-9">
-              <p class="serif max-w-[250px] text-2xl leading-tight">Chọn đúng kỹ thuật.<br>Chăm đúng nhu cầu.</p>
+              <p class="serif max-w-[250px] text-2xl leading-tight">Cung cấp khoáng<br>đúng nhu cầu cây.</p>
               <span class="mono text-[9px] uppercase tracking-[.14em] text-white/80">Canh tác · 04</span>
             </div>
           </div>
           <div id="method-list" class="lg:px-8"></div>
         </div>
-        <div class="method-visuals mt-12 grid gap-9 border-t border-forest/15 pt-8 md:grid-cols-3">
+        <div class="hidden method-visuals mt-12 grid gap-9 border-t border-forest/15 pt-8 md:grid-cols-3">
           <div>
             <p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Dòng chảy tưới nhỏ giọt</p>
             <div class="method-flow mt-5" aria-label="Nước và dinh dưỡng từ bồn qua ống dẫn đến đầu nhỏ giọt rồi tới vùng rễ">
@@ -3236,6 +4086,7 @@
           </div>
         </div>
 
+        <p class="source-citation mt-6">Nguồn: Chuyên đề học tập Sinh học 11 – Kết nối tri thức, Bài 1, tr. 9–11. <a href="#nguon-tham-khao">Xem tài liệu</a></p>
       </div>
     </section>
 
@@ -3250,9 +4101,10 @@
           <div class="practice-content mx-auto max-w-[1280px] px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
             <div class="grid gap-8 md:grid-cols-[.7fr_1.3fr]">
               <div class="reveal">
-                <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">05 / Vận dụng &amp; tương tác</p>
-                <h2 class="serif mt-5 text-3xl leading-tight text-forest sm:text-4xl">Liên hệ bài học<br><span class="italic text-[#82905d]">với thực tế.</span></h2>
-                <p class="mt-5 max-w-xs text-sm leading-6 text-stone-600">Phân tích tình huống dựa trên kiến thức dinh dưỡng khoáng và điều kiện canh tác; mở câu hỏi để xem gợi ý giải thích.</p>
+                <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">05 / VẬN DỤNG</p>
+                <h2 class="serif mt-5 text-3xl leading-tight text-forest sm:text-4xl">Thử giải thích<br><span class="italic text-[#82905d]">tình huống.</span></h2>
+                <p class="mt-5 max-w-xs text-sm leading-6 text-stone-600">Vận dụng nguyên tắc bón phân để giải thích tình huống thực tế.</p>
+                <p class="source-citation mt-4">Nguồn bài tập: Chuyên đề học tập Sinh học 11, Bài 1, tr. 11.</p>
               </div>
               <div id="case-list" class="reveal"></div>
             </div>
@@ -3262,11 +4114,9 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-8 .4-13.2 4.2-13.8 9.7-.3 2.8 1.4 4.7 4.1 4.7C16 18.4 19.5 13.9 20 4Z"/><path d="M6.2 13.7c2.8-.2 6.6-1.6 9.5-5"/></svg>
                   Thảo luận trước lớp
                 </p>
-                <h3 class="serif mt-3">Từ kiến thức đến tình huống</h3>
+                <h3 class="serif mt-3">Bón đạm cho lúa: đủ hay thừa?</h3>
                 <div class="classroom-prompts divide-y divide-forest/15">
-                  <details class="classroom-prompt" open><summary>Một ruộng lúa được bón rất nhiều phân đạm nhưng năng suất không tăng tương ứng. Vì sao?</summary><p>Cây chỉ hấp thụ theo nhu cầu và còn phụ thuộc giống, nước, ánh sáng, đất cùng các yếu tố khác. Phần dư có thể thất thoát hoặc làm mất cân đối dinh dưỡng.</p></details>
-                  <details class="classroom-prompt" open><summary>Hai luống rau được tưới như nhau nhưng cây phát triển khác nhau. Em sẽ kiểm tra điều gì trước?</summary><p>Có thể so sánh độ ẩm và pH đất, tình trạng rễ, dinh dưỡng sẵn có, ánh sáng và sâu bệnh; không nên kết luận chỉ từ một biểu hiện.</p></details>
-                  <details class="classroom-prompt" open><summary>Vì sao luân canh cây họ Đậu có thể hữu ích cho ruộng trồng?</summary><p>Một số cây họ Đậu cộng sinh với vi khuẩn cố định nitơ; luân canh cũng giúp đa dạng hóa cây trồng. Lợi ích cụ thể tùy loài và cách quản lý đất.</p></details>
+                  <details class="classroom-prompt"><summary>Ruộng lúa bón nhiều đạm nhưng năng suất không tăng. Vì sao?</summary><p>Bón thừa có thể làm lúa lốp, dễ đổ và tăng nguy cơ sâu bệnh; cây cũng không hấp thụ hết lượng phân dư.</p></details>
                 </div>
               </div>
               <aside class="practice-guidance">
@@ -3286,7 +4136,7 @@
             <figure class="lesson-photo lesson-photo--wide practice-photo">
               <img src="https://images.pexels.com/photos/27177893/pexels-photo-27177893.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=1400" alt="Cây trồng xanh trong khu vườn">
               <figcaption class="practice-photo__overlay">
-                <span class="practice-photo__quote">Chăm đất hôm nay,<br>giữ màu xanh ngày mai.</span>
+                <span class="practice-photo__quote">Quan sát cây.<br>Kiểm tra đất.<br>Bón theo nhu cầu.</span>
                 <span class="practice-photo__caption">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5C12 4.1 6.2 8.2 5.2 14.4c-.5 3.1 1.4 5.6 4.5 5.9 6.3.6 10.2-5.2 10.8-16.8Z"/><path d="M5.2 14.4c3.1-.2 7.4-1.7 10.8-5.6"/></svg>
                   Từ luống trồng đến bữa ăn an toàn
@@ -3296,19 +4146,233 @@
           </div>
         </div>
       </div>
-      <div id="hoi-dap" class="scroll-mt-24 mt-20 bg-[#e8eadc] px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
+      <section id="nguon-tham-khao" class="border-y border-forest/15 bg-[#f4f3ec] px-6 py-10 sm:px-10 lg:px-14">
         <div class="mx-auto max-w-[1280px]">
-        <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
-          <div class="reveal">
-            <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-forest/60">Trợ lý học tập</p>
-            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">Cùng ôn tập<br><span class="italic text-[#71814c]">bài học.</span></h2>
-            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Trợ lý hỗ trợ Sinh học 11 về nông nghiệp sạch và dinh dưỡng khoáng. Hãy hỏi về khái niệm, dấu hiệu thiếu khoáng, pH đất, bón phân hoặc kỹ thuật canh tác.</p>
-            <div class="mt-8 border-l-2 border-forest/30 pl-4">
-              <p class="text-[11px] leading-5 text-stone-600">Câu trả lời do AI tạo ra có thể chưa hoàn toàn chính xác. Hãy đối chiếu với sách giáo khoa và hướng dẫn của giáo viên.</p>
+          <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-forest/70">TÀI LIỆU THAM KHẢO</p>
+          <h2 class="serif mt-3 text-3xl text-forest">Nguồn kiến thức</h2>
+          <p class="source-citation mt-3">Nội dung bài được tóm tắt và diễn giải; không trích nguyên văn dài từ tài liệu.</p>
+          <ul class="source-list mt-5">
+            <li><a href="https://www.sgkvn.com/lop-11-14/ket-noi-tri-thuc-voi-cuoc-song-3/chuyen-de-1-dinh-duong-khoang-tang-nang-suat-cay-trong-va-nong-nghiep-sach-3707/bai-1-nguyen-tac-va-cac-bien-phap-ki-thuat-su-dung-dinh-duong-khoang-trong-nen-nong-nghiep-sach-13580.html" target="_blank" rel="noopener noreferrer">Chuyên đề học tập Sinh học 11 – Kết nối tri thức, Chủ đề 1, Bài 1, tr. 5–11</a><span> Nguồn chính; liên kết tới bản đọc tham khảo trên SGKVN.</span></li>
+            <li><a href="https://landresources.montana.edu/soilfertility/html/modules/4449-9/index.html" target="_blank" rel="noopener noreferrer">Montana State University Extension: Module 9, Plant Nutrient Functions and Deficiency and Toxicity Symptoms</a><span> Tài liệu bổ sung tiếng Anh, tham khảo cho S, Zn và Mn.</span></li>
+            <li><a href="https://vi.wikipedia.org/wiki/N%C3%B4ng_nghi%E1%BB%87p_h%E1%BB%AFu_c%C6%A1" target="_blank" rel="noopener noreferrer">Wikipedia tiếng Việt: Nông nghiệp hữu cơ</a><span> Tài liệu đọc thêm, không thay thế nội dung sách giáo khoa.</span></li>
+            <li><a href="https://vi.wikipedia.org/wiki/Ph%C3%A2n_b%C3%B3n" target="_blank" rel="noopener noreferrer">Wikipedia tiếng Việt: Phân bón</a><span> Tài liệu đọc thêm về khái niệm và nhóm phân bón.</span></li>
+          </ul>
+        </div>
+      </section>
+      <div id="hoi-dap" class="scroll-mt-24 mt-12 bg-[#e8eadc] px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
+        <div class="mx-auto max-w-[1280px]">
+        <section class="field-challenge" data-motion="always" aria-labelledby="challenge-heading">
+          <header class="field-challenge__hero">
+            <div>
+              <p class="field-challenge__eyebrow"><span></span> THỬ THÁCH TẠI NÔNG TRẠI · SINH HỌC 11</p>
+              <h2 id="challenge-heading">Cứu cây,<br><em>chọn đúng cách.</em></h2>
+              <p>Đọc dấu hiệu, chọn phương án chăm cây rồi để AI phản biện theo kiến thức bài học.</p>
+              <div class="field-challenge__principles">Đúng loại <i>·</i> Đúng liều <i>·</i> Đúng lúc <i>·</i> Cân đối <i>·</i> Đúng cách</div>
             </div>
-            <div class="mt-8 flex items-center gap-3 text-[10px] text-stone-500">
-              <span class="h-2 w-2 rounded-full bg-[#82905d]"></span>
-              <span>Kết nối Gemini API bảo mật từ máy chủ</span>
+            <div class="field-challenge__stamp" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 39V19m0 11c-8 0-13-5-13-13 8 0 13 5 13 13Zm0-7c0-8 5-13 13-13 0 8-5 13-13 13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>VƯỜN<br>THỰC HÀNH</span>
+            </div>
+          </header>
+
+          <div class="field-challenge__body">
+            <div class="field-challenge__section-head">
+              <div>
+                <p class="field-challenge__eyebrow">CHỌN MỘT CA ĐỂ BẮT ĐẦU</p>
+                <h3>Vườn đang cần đội mình.</h3>
+              </div>
+              <span id="challenge-counter" class="field-challenge__counter">CA 01 / 03</span>
+            </div>
+
+            <div id="challenge-tabs" class="field-challenge__tabs" role="tablist" aria-label="Các tình huống trong thử thách">
+              <button type="button" class="field-challenge__tab is-active" role="tab" aria-selected="true" data-challenge-tab="0"><span>01</span>CẢI XANH</button>
+              <button type="button" class="field-challenge__tab" role="tab" aria-selected="false" data-challenge-tab="1"><span>02</span>CÀ CHUA</button>
+              <button type="button" class="field-challenge__tab" role="tab" aria-selected="false" data-challenge-tab="2"><span>03</span>LUÂN CANH</button>
+            </div>
+
+            <div class="field-challenge__workbench">
+              <div class="field-challenge__decision">
+                <div class="field-challenge__case-head">
+                  <span id="challenge-number" class="field-challenge__number">01</span>
+                  <div>
+                    <p id="challenge-label" class="field-challenge__eyebrow">NHẬN DIỆN DINH DƯỠNG</p>
+                    <h4 id="challenge-title">Lá già vàng, cây chậm lớn</h4>
+                  </div>
+                </div>
+                <p id="challenge-story" class="field-challenge__story">Luống cải vừa trải qua nhiều ngày mưa. Lá già ngả vàng, cây nhỏ hơn những luống bên cạnh.</p>
+                <div id="challenge-clues" class="field-challenge__clues" aria-label="Dữ kiện quan sát"></div>
+                <h5 id="challenge-question" class="field-challenge__question">Đội em nên làm gì trước khi quyết định bón?</h5>
+                <div id="challenge-options" class="field-challenge__options" role="group" aria-label="Chọn phương án xử lí"></div>
+                <div class="field-challenge__actions">
+                  <button id="challenge-submit" type="button" class="field-challenge__submit" disabled>
+                    <span class="field-challenge__sparkle" aria-hidden="true">✦</span>
+                    <span id="challenge-submit-label">Để AI phản biện</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <button id="challenge-reset" type="button" class="field-challenge__reset hidden">Chọn lại</button>
+                </div>
+                <p id="challenge-error" class="field-challenge__error hidden" role="alert"></p>
+                <section id="challenge-feedback" class="field-challenge__feedback hidden" aria-live="polite" aria-labelledby="challenge-feedback-title">
+                  <div class="field-challenge__feedback-head">
+                    <span class="field-challenge__ai-mark" aria-hidden="true">✦</span>
+                    <div><p class="field-challenge__eyebrow">GÓC NHÌN CỦA TRỢ LÝ AI</p><h5 id="challenge-feedback-title">Cùng xem lại quyết định</h5></div>
+                    <span id="challenge-verdict" class="field-challenge__verdict"></span>
+                  </div>
+                  <div id="challenge-feedback-copy" class="field-challenge__feedback-copy"></div>
+                  <p class="field-challenge__source">Đối chiếu: Chuyên đề học tập Sinh học 11 – Kết nối tri thức, Bài 1.</p>
+                </section>
+              </div>
+
+              <aside class="field-challenge__garden">
+                <div class="field-challenge__garden-head">
+                  <div><p class="field-challenge__eyebrow">GÓC VƯỜN MÔ PHỎNG</p><h4 id="challenge-crop">CẢI XANH</h4></div>
+                  <span class="field-challenge__wind"><i></i> GIÓ NHẸ</span>
+                </div>
+                <div id="challenge-plant" class="field-challenge__plant" data-case="0" data-mood="waiting">
+                  <svg viewBox="0 0 420 340" role="img" aria-label="Minh họa vui một cây cải đang chờ bạn chọn cách chăm sóc">
+                    <defs>
+                      <linearGradient id="challenge-sky" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f8f6df"/><stop offset="1" stop-color="#e4efd7"/></linearGradient>
+                      <marker id="challenge-rotation-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#b4863d"/></marker>
+                    </defs>
+                    <rect x="14" y="12" width="392" height="310" rx="28" fill="url(#challenge-sky)"/>
+                    <g class="field-challenge__weather-sun">
+                      <circle cx="334" cy="72" r="27" fill="#f3ce68" opacity=".9"/>
+                      <path d="M334 34v-9m0 94v-9m38-38h9m-94 0h9m65-27 7-7m-66 66 7-7m52 0 7 7m-66-66 7 7" stroke="#e1ae48" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <g class="field-challenge__weather-rain">
+                      <g class="field-challenge__storm-clouds">
+                        <path d="M48 77c0-9 7-16 16-16 5-12 21-15 30-7 11-3 22 5 22 15 9 2 12 13 3 18H60c-8 0-13-5-12-10Z" fill="#9aabad"/>
+                        <path d="M245 78c0-10 8-18 18-18 5-15 25-18 36-7 13-4 27 5 27 19 11 2 14 16 3 22h-71c-9 0-15-7-13-16Z" fill="#71888b"/>
+                      </g>
+                      <g class="field-challenge__rain-drops field-challenge__rain-drops--one" fill="none" stroke="#508ba2" stroke-width="4.5" stroke-linecap="round">
+                        <path d="M60 99l-6 16m32-16-6 16m32-16-6 16m32-16-6 16"/>
+                      </g>
+                      <g class="field-challenge__rain-drops field-challenge__rain-drops--two" fill="none" stroke="#508ba2" stroke-width="4.5" stroke-linecap="round">
+                        <path d="M258 105l-6 16m32-16-6 16m32-16-6 16m32-16-6 16"/>
+                      </g>
+                      <g class="field-challenge__rain-drops field-challenge__rain-drops--three" fill="none" stroke="#6597a8" stroke-width="4" stroke-linecap="round">
+                        <path d="M78 132l-6 16m32-16-6 16m181-8-6 16m32-16-6 16"/>
+                      </g>
+                    </g>
+                    <path d="M22 238c54-21 98-18 143-4 58 18 105 13 145-4 33-14 62-14 96-3v95H22Z" fill="#d0dfb8"/>
+                    <path d="M18 275c60-22 115-14 165 0s113 13 151-2 53-18 76-11v59H18Z" fill="#a5bd83"/>
+                    <path d="M28 277c74-14 141-11 202 0s111 8 162-4" fill="none" stroke="#819b61" stroke-width="3" opacity=".42"/>
+                    <g class="field-challenge__crop-art field-challenge__crop-art--greens">
+                      <ellipse cx="210" cy="278" rx="125" ry="12" fill="#476747" opacity=".16"/>
+                      <g class="field-challenge__crop-neighbor field-challenge__crop-neighbor--left" fill="#568b48" stroke="#477a48" stroke-width="4" stroke-linejoin="round">
+                        <path d="M97 263c-29-24-49-51-45-79 22-4 44 18 54 51 3-37 18-59 40-57 12 27-4 57-49 85Z"/>
+                        <path d="M96 262 56 190m42 71 42-78" fill="none" stroke="#c6dfa0" stroke-linecap="round" stroke-width="3"/>
+                      </g>
+                      <g class="field-challenge__crop-neighbor field-challenge__crop-neighbor--right" fill="#568b48" stroke="#477a48" stroke-width="4" stroke-linejoin="round">
+                        <path d="M323 263c29-24 49-51 45-79-22-4-44 18-54 51-3-37-18-59-40-57-12 27 4 57 49 85Z"/>
+                        <path d="M323 262 363 190m-42 71-42-78" fill="none" stroke="#c6dfa0" stroke-linecap="round" stroke-width="3"/>
+                      </g>
+                      <g class="field-challenge__crop-motion">
+                        <g class="field-challenge__crop-target">
+                          <path class="field-challenge__crop-leaf field-challenge__crop-leaf--old" d="M210 265c-24-25-47-37-78-47 4-19 23-24 41-13 21 13 34 31 37 60Z" fill="#c7b84f" stroke="#7e8542" stroke-width="4"/>
+                          <path class="field-challenge__crop-leaf" d="M210 265c-18-34-31-63-31-99 18-10 33 2 39 23 7 27 1 54-8 76Z" fill="#78b65b" stroke="#477a48" stroke-width="4"/>
+                          <path class="field-challenge__crop-leaf field-challenge__crop-leaf--new" d="M210 265c-5-39-5-72 8-106 18-4 29 10 28 30 0 26-16 54-36 76Z" fill="#8bc46a" stroke="#477a48" stroke-width="4"/>
+                          <path class="field-challenge__crop-leaf" d="M211 265c8-34 19-64 42-88 18 5 22 21 12 38-13 23-35 40-54 50Z" fill="#72ae55" stroke="#477a48" stroke-width="4"/>
+                          <path class="field-challenge__crop-leaf field-challenge__crop-leaf--old" d="M211 265c25-25 46-40 77-51 11 16 3 31-16 39-21 10-44 12-61 12Z" fill="#c7b84f" stroke="#7e8542" stroke-width="4"/>
+                          <path d="M210 262 142 218m69 43-33-93m33 94 13-102m-12 102 42-84m-42 84 73-47" fill="none" stroke="#d7e8a7" stroke-linecap="round" stroke-width="3" opacity=".9"/>
+                          <path class="field-challenge__n-burn" d="M130 218c8-1 15 1 21 5-7 5-14 4-21-5Zm144 1c7-5 14-7 21-6-4 8-11 11-21 6Z" fill="#8f5840"/>
+                        </g>
+                      </g>
+                    </g>
+                    <g class="field-challenge__crop-art field-challenge__crop-art--tomato">
+                      <ellipse cx="210" cy="278" rx="105" ry="13" fill="#476747" opacity=".16"/>
+                      <path d="M83 268h254" stroke="#8f6747" stroke-width="10" stroke-linecap="round"/>
+                      <path d="M119 263V131m181 132V131" stroke="#a47a51" stroke-width="5" stroke-linecap="round"/>
+                      <g class="field-challenge__crop-motion" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <g class="field-challenge__tomato-stems--soft" stroke="#477a48">
+                          <path d="M207 263c-9-42 16-58-1-89-17-29 9-52 2-82 20-19 22-31 20-43" stroke-width="8"/>
+                          <path d="M207 202c-22-20-40-26-58-31m62 28c21-21 41-27 62-29m-65-26c-20-14-31-28-39-45m43 43c22-14 36-30 42-49" stroke-width="5"/>
+                        </g>
+                        <g class="field-challenge__tomato-stems--firm" stroke="#3f7044">
+                          <path d="M207 263c0-33 1-59 1-85 0-31 6-61 13-90 4-15 7-29 7-39" stroke-width="9"/>
+                          <path d="M208 202c-22-20-41-26-59-31m61 28c21-21 41-27 62-29m-62-25c-20-14-32-28-40-45m42 43c22-14 36-30 42-49" stroke-width="5"/>
+                        </g>
+                        <path class="field-challenge__crop-leaf field-challenge__tomato-leaf" d="M151 171c-12-18-34-19-44-8 7 15 23 22 44 8Zm-8-2c-3-21 10-37 25-34 6 17-3 29-25 34Zm69-10c13-19 34-21 45-10-6 16-22 23-45 10Zm19-6c2-21 18-32 32-25 1 17-10 28-32 25Zm-74-37c-18-14-18-34-5-43 15 10 18 25 5 43Zm5-1c9-19 28-25 40-14-3 18-18 25-40 14Zm48-21c9-19 28-25 40-14-3 18-18 25-40 14Zm-4 2c-8-19-1-37 14-41 12 14 8 30-14 41Z" fill="#78a955" stroke="#477a48" stroke-width="3"/>
+                        <g class="field-challenge__tomato-fruits">
+                          <path class="field-challenge__tomato-fruit" d="M153 207c-17 0-25 20-19 34 5 12 28 12 35 0 7-14 0-34-16-34Zm59-21c-16 0-24 19-18 32 5 12 27 12 34 0 7-13 0-32-16-32Zm59 38c-16 0-24 18-18 31 5 12 27 12 34 0 7-13 0-31-16-31Z" fill="#dc6245"/>
+                          <path d="m144 209 9-8 8 8-7-2-2 7-3-7Zm59-21 9-8 8 8-7-2-2 7-3-7Zm59 38 9-8 8 8-7-2-2 7-3-7Z" fill="#477a48" stroke="none"/>
+                        </g>
+                        <g class="field-challenge__tomato-flowers">
+                          <g transform="translate(149 170)" fill="#fffdf3" stroke="#d6b85f" stroke-width="1">
+                            <circle cx="0" cy="-4" r="3"/><circle cx="4" cy="-1" r="3"/><circle cx="2" cy="4" r="3"/><circle cx="-3" cy="3" r="3"/><circle cx="-4" cy="-1" r="3"/><circle cx="0" cy="0" r="2" fill="#e6bf55" stroke="none"/>
+                          </g>
+                          <g transform="translate(271 171)" fill="#fffdf3" stroke="#d6b85f" stroke-width="1">
+                            <circle cx="0" cy="-4" r="3"/><circle cx="4" cy="-1" r="3"/><circle cx="2" cy="4" r="3"/><circle cx="-3" cy="3" r="3"/><circle cx="-4" cy="-1" r="3"/><circle cx="0" cy="0" r="2" fill="#e6bf55" stroke="none"/>
+                          </g>
+                        </g>
+                        <g class="field-challenge__tomato-extra-flowers" fill="#fffdf3" stroke="#d6b85f" stroke-width="1">
+                          <g transform="translate(168 100)"><circle cy="-4" r="3"/><circle cx="4" cy="-1" r="3"/><circle cx="2" cy="4" r="3"/><circle cx="-3" cy="3" r="3"/><circle cx="-4" cy="-1" r="3"/><circle r="2" fill="#e6bf55" stroke="none"/></g>
+                          <g transform="translate(253 94)"><circle cy="-4" r="3"/><circle cx="4" cy="-1" r="3"/><circle cx="2" cy="4" r="3"/><circle cx="-3" cy="3" r="3"/><circle cx="-4" cy="-1" r="3"/><circle r="2" fill="#e6bf55" stroke="none"/></g>
+                          <g transform="translate(210 144)"><circle cy="-4" r="3"/><circle cx="4" cy="-1" r="3"/><circle cx="2" cy="4" r="3"/><circle cx="-3" cy="3" r="3"/><circle cx="-4" cy="-1" r="3"/><circle r="2" fill="#e6bf55" stroke="none"/></g>
+                        </g>
+                      </g>
+                    </g>
+                    <g class="field-challenge__crop-art field-challenge__crop-art--rotation">
+                      <ellipse cx="210" cy="278" rx="167" ry="13" fill="#476747" opacity=".14"/>
+                      <path class="field-challenge__rotation-soil" d="M48 261c61-13 111-8 161 0s108 10 163-2v39H48Z" fill="#a5bd83"/>
+                      <path class="field-challenge__rotation-soil-cracks" d="m93 276 8 6-5 5m33-10-6 7 8 5m139-10-8 6 5 5m34-10 6 7-8 5" fill="none" stroke="#755e42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <rect x="64" y="45" width="120" height="28" rx="14" fill="#e8eedb"/>
+                      <rect x="236" y="45" width="120" height="28" rx="14" fill="#e8eedb"/>
+                      <text x="124" y="64" fill="#476747" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="1">NGÔ</text>
+                      <text class="field-challenge__rotation-repeat-label" x="296" y="64" fill="#476747" font-size="12" font-weight="800" text-anchor="middle" letter-spacing="1">NGÔ</text>
+                      <g class="field-challenge__rotation-benefit">
+                        <text class="field-challenge__rotation-legume-label" x="296" y="64" fill="#476747" font-size="12" font-weight="800" text-anchor="middle" letter-spacing=".5">HỌ ĐẬU</text>
+                        <path d="M176 111c10-15 28-15 38 0m30 0c-10-15-28-15-38 0" fill="none" stroke="#b4863d" stroke-width="3" marker-end="url(#challenge-rotation-arrow)"/>
+                      </g>
+                      <g class="field-challenge__crop-motion field-challenge__crop-motion--corn">
+                        <g id="challenge-rotation-corn-art">
+                          <g fill="none" stroke="#477a48" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M113 260c4-45 8-93 2-142m51 142c-3-38-4-74 3-112" stroke-width="7"/>
+                            <path d="M114 198c-22-19-34-33-40-53 20 4 34 16 41 39m1-8c19-23 35-31 54-32-6 20-21 32-55 40m3-53c-17-18-22-33-20-49 17 10 25 22 22 45m31 95c-18-15-27-27-30-44 17 3 28 14 32 33m-2-14c16-16 29-22 45-21-6 16-18 25-43 29" stroke-width="4"/>
+                          </g>
+                          <g class="field-challenge__rotation-stress-leaves">
+                            <path d="M119 161c12-8 20 2 17 19-3 14-14 26-18 28-5-7-10-21-8-32 1-7 4-12 9-15Z" fill="#e6bf55" stroke="#bf9639" stroke-width="3"/>
+                            <path d="M165 199c10-7 17 2 14 16-2 12-11 22-15 24-4-6-8-18-7-27 1-6 3-10 8-13Z" fill="#e6bf55" stroke="#bf9639" stroke-width="3"/>
+                          </g>
+                        </g>
+                      </g>
+                      <g class="field-challenge__crop-motion field-challenge__crop-motion--corn-repeat">
+                        <use href="#challenge-rotation-corn-art" transform="translate(170 0)"/>
+                      </g>
+                      <g class="field-challenge__rotation-benefit">
+                      <g class="field-challenge__crop-motion field-challenge__crop-motion--legume">
+                        <g fill="#4f8a50" stroke="#3d7042" stroke-width="2">
+                          <path d="M276 253c-4-37 8-64 4-104m45 104c-5-36 3-62 0-92" fill="none" stroke-width="6"/>
+                          <path class="field-challenge__crop-leaf" d="M280 179c-20-17-37-16-43-6 9 15 22 19 43 6Zm2 0c1-22 12-34 25-30 4 17-4 29-25 30Zm37 10c17-17 33-17 41-7-8 15-21 20-41 7Zm-3-1c-1-21-12-33-25-29-4 16 4 28 25 29Zm-31 38c-19-15-33-14-40-4 8 13 20 18 40 4Zm3 1c1-19 11-30 23-26 4 15-3 25-23 26Z"/>
+                          <path d="M279 207c13-8 22-8 32-4m4-15c-12-8-20-8-30-5" fill="none" stroke="#d6e5ad" stroke-width="2"/>
+                        </g>
+                      </g>
+                      </g>
+                      <path d="M89 272c28-7 53-7 78 0m86 0c28-7 53-7 78 0" fill="none" stroke="#8eaa67" stroke-width="3" stroke-linecap="round"/>
+                    </g>
+                    <path d="M51 74c10-11 24-11 33 0-11 6-22 7-33 0Zm260 114c9-10 21-10 29-1-10 6-20 7-29 1Z" fill="#fff" opacity=".55"/>
+                  </svg>
+                  <div class="field-challenge__plant-caption">
+                    <span aria-hidden="true">☼</span>
+                    <div><strong id="challenge-plant-status">Cây đang chờ đội mình chọn cách chăm.</strong><small>Minh hoạ vui · Cây đung đưa theo gió</small></div>
+                  </div>
+                </div>
+                <p id="challenge-garden-note" class="field-challenge__garden-note">Đừng kết luận chỉ từ một dấu hiệu. Hãy xem tuổi lá, đất, nước và lịch sử bón phân.</p>
+              </aside>
+            </div>
+            <button id="challenge-next" type="button" class="field-challenge__next hidden">Sang ca tiếp theo <span aria-hidden="true">→</span></button>
+          </div>
+
+          <p class="field-challenge__disclaimer">Hoạt động mô phỏng để học tập; AI không thay cho xét nghiệm đất hay khuyến cáo canh tác tại địa phương.</p>
+        </section>
+
+        <div class="hidden">
+          <div class="reveal">
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-forest/60">ÔN TẬP TỰ CHỌN</p>
+            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">Hỏi đáp<br><span class="italic text-[#71814c]">bài học.</span></h2>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Đặt câu hỏi về nguyên tắc bón phân, pH đất hoặc ba kỹ thuật canh tác.</p>
+            <div class="mt-8 border-l-2 border-forest/30 pl-4">
+              <p class="text-[11px] leading-5 text-stone-600">Câu trả lời chỉ là gợi ý; hãy đối chiếu với sách và hướng dẫn của giáo viên.</p>
             </div>
           </div>
 
@@ -3320,7 +4384,7 @@
                 </span>
                 <div>
                   <p class="text-xs font-semibold text-forest">Trợ lý học tập</p>
-                  <p class="mt-0.5 text-stone-500" style="font-size: 11px; line-height: 1.3">Powered by Gemini API</p>
+                  <p class="mt-0.5 text-stone-500" style="font-size: 11px; line-height: 1.3">Hỏi đáp theo bài</p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
@@ -3340,16 +4404,12 @@
 
             <div id="ai-login-gate" class="px-6 py-12 text-center sm:px-10">
               <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-forest/10 text-forest" aria-hidden="true">✦</span>
-              <h3 class="serif mt-5 text-2xl text-forest">Đăng nhập để sử dụng trợ lý AI</h3>
-              <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-stone-600">Tài khoản giúp lưu riêng lịch sử hỏi đáp của bạn để có thể xem lại khi quay lại học.</p>
+              <h3 class="serif mt-5 text-2xl text-forest">Mở phần hỏi đáp</h3>
+              <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-stone-600">Đăng nhập để lưu lại lịch sử câu hỏi và câu trả lời.</p>
               <button id="gate-login-button" type="button" class="mt-6 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep">Đăng nhập hoặc tạo tài khoản</button>
             </div>
 
             <div id="chat-workspace" class="hidden">
-            <div id="key-panel" class="border-b border-forest/10 bg-[#f4f3ec] px-5 py-3 sm:px-7">
-              <p class="text-xs leading-5 text-stone-600">Trợ lý AI được kết nối an toàn qua máy chủ; khóa Gemini không được lưu hoặc gửi từ trình duyệt.</p>
-            </div>
-
             <div id="chat-messages" class="chat-scroll flex h-[350px] flex-col gap-4 overflow-y-auto px-5 py-5 sm:h-[390px] sm:px-7" aria-live="polite" aria-label="Cuộc hội thoại"></div>
             <div id="chat-suggestions" class="flex flex-wrap gap-2 px-5 pb-4 sm:px-7">
               <div class="mt-auto flex flex-wrap gap-2 pt-2">
@@ -3367,7 +4427,7 @@
                 </button>
               </div>
               <div class="mt-2 flex items-center justify-between px-1">
-                <p id="chat-status" class="min-h-4 text-[9px] text-stone-500" role="status">Câu trả lời được tạo bởi Gemini.</p>
+                <p id="chat-status" class="min-h-4 text-[9px] text-stone-500" role="status">Sẵn sàng giải đáp nội dung trong bài.</p>
                 <span id="char-count" class="mono text-[9px] text-stone-400">0 / 1200</span>
               </div>
             </form>
@@ -3385,7 +4445,7 @@
       <div class="bg-forest px-7 pb-6 pt-7 text-cream sm:px-9">
         <p class="mono text-xs uppercase tracking-[.18em] text-lime">Sinh học 11</p>
         <h2 id="auth-title" class="serif mt-3 text-3xl">Chào mừng bạn</h2>
-        <p id="auth-subtitle" class="mt-2 text-sm leading-6 text-cream/75">Đăng nhập để tiếp tục học và lưu lịch sử trò chuyện AI.</p>
+        <p id="auth-subtitle" class="mt-2 text-sm leading-6 text-cream/75">Đăng nhập để lưu lịch sử hỏi đáp.</p>
       </div>
       <form id="auth-form" class="space-y-4 px-7 py-7 sm:px-9">
         <div id="register-fields" class="hidden space-y-4">
@@ -3425,7 +4485,7 @@
     <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-7 sm:flex-row sm:items-end">
       <div>
         <a href="#tong-quan" class="serif text-2xl tracking-tight">Nông nghiệp <span class="italic text-lime">sạch.</span></a>
-        <p class="mt-2 text-[10px] text-cream/55">Bài học Sinh học 11 · Dinh dưỡng khoáng & nông nghiệp sạch</p>
+        <p class="mt-2 text-[10px] text-cream/55">Chuyên đề Sinh học 11 · Dinh dưỡng khoáng trong nông nghiệp sạch</p>
       </div>
       <div class="flex items-center gap-5 text-[10px] text-cream/60">
         <a href="#khai-niem" class="transition hover:text-lime">Khái niệm</a>
@@ -3433,7 +4493,7 @@
         <a href="#quy-tac-bon-phan" class="transition hover:text-lime">Bón phân có trách nhiệm</a>
         <a href="#bien-phap" class="transition hover:text-lime">Kỹ thuật</a>
         <a href="#van-dung" class="transition hover:text-lime">Vận dụng</a>
-        <a href="#hoi-dap" class="transition hover:text-lime">Hỏi AI</a>
+        <a href="#hoi-dap" class="transition hover:text-lime">Ôn tập</a>
         <span class="mono ml-2 border-l border-cream/20 pl-5">© 2026</span>
       </div>
     </div>
@@ -3449,22 +4509,25 @@
 
       const Model = {
         concept: {
-          definition: 'Nông nghiệp sạch là nền nông nghiệp tạo ra sản phẩm không chứa dư lượng chất độc hại hoặc sinh vật gây hại cho sức khỏe con người và vật nuôi, đồng thời không ảnh hưởng xấu tới môi trường đất, nước và không khí.',
-          quote: 'Sản xuất an toàn cần được bảo đảm xuyên suốt từ đồng ruộng đến người tiêu dùng.'
+          definition: 'Nông nghiệp sạch tạo ra sản phẩm không chứa dư lượng chất gây hại hoặc sinh vật gây hại; đồng thời không ảnh hưởng xấu đến đất, nước và không khí.'
         },
         nutrients: [
-          { symbol: 'N', name: 'Nitơ', role: 'Thúc đẩy sinh trưởng thân, lá; tham gia cấu tạo protein.', sign: 'Lá già vàng, cây còi cọc và sinh trưởng chậm.' },
-          { symbol: 'P', name: 'Phospho', role: 'Tham gia chuyển hóa năng lượng; hỗ trợ phát triển rễ và sinh sản.', sign: 'Cây chậm lớn; lá có thể xanh đậm, gân hoặc mặt dưới ánh tím.' },
-          { symbol: 'K', name: 'Kali', role: 'Điều hòa nước, hoạt hóa enzyme và tăng khả năng chống chịu.', sign: 'Mép lá già vàng rồi có thể cháy khô.' },
-          { symbol: 'Ca', name: 'Canxi', role: 'Góp phần cấu tạo thành tế bào và duy trì mô phân sinh.', sign: 'Đỉnh sinh trưởng có thể chết đen; lá non vàng hoặc xoăn.' },
-          { symbol: 'Mg', name: 'Magiê', role: 'Là thành phần trung tâm của phân tử diệp lục.', sign: 'Lá già vàng giữa các gân, trong khi gân lá còn xanh.' },
-          { symbol: 'Fe', name: 'Sắt', role: 'Cần cho quá trình hình thành diệp lục và hoạt động enzyme.', sign: 'Lá non vàng hoặc trắng, gân lá thường còn xanh.' }
+          { symbol: 'N', atomicNumber: 7, name: 'Đạm (nitrogen)', role: 'Thúc đẩy sinh trưởng thân, lá; tham gia cấu tạo protein.', sign: 'Thiếu: lá già vàng, cây còi cọc và sinh trưởng chậm.' },
+          { symbol: 'P', atomicNumber: 15, name: 'Lân (phosphorus)', role: 'Tham gia chuyển hóa năng lượng; hỗ trợ phát triển rễ.', sign: 'Thiếu: cây chậm lớn; lá có thể xanh đậm hoặc ánh tím.' },
+          { symbol: 'K', atomicNumber: 19, name: 'Kali (potassium)', role: 'Điều hòa nước, hoạt hóa enzyme và tăng khả năng chống chịu.', sign: 'Thiếu: mép lá già vàng rồi có thể cháy khô.' },
+          { symbol: 'Ca', atomicNumber: 20, name: 'Canxi (calcium)', role: 'Góp phần cấu tạo thành tế bào và duy trì mô phân sinh.', sign: 'Thiếu: đỉnh sinh trưởng có thể chết; lá non vàng hoặc xoăn.' },
+          { symbol: 'Mg', atomicNumber: 12, name: 'Magiê (magnesium)', role: 'Là thành phần trung tâm của phân tử diệp lục.', sign: 'Thiếu: lá già vàng giữa các gân, gân lá còn xanh.' },
+          { symbol: 'Fe', atomicNumber: 26, name: 'Sắt (iron)', role: 'Cần cho quá trình hình thành diệp lục và hoạt động enzyme.', sign: 'Thiếu: lá non vàng giữa gân, gân thường còn xanh.' },
+          { symbol: 'S', atomicNumber: 16, name: 'Lưu huỳnh (sulfur)', role: 'Tham gia cấu tạo một số amino acid và protein.', sign: 'Thiếu: lá non nhạt màu; cây có thể sinh trưởng kém.' },
+          { symbol: 'Zn', atomicNumber: 30, name: 'Kẽm (zinc)', role: 'Hỗ trợ tạo hormone sinh trưởng và kéo dài lóng.', sign: 'Thiếu: cây còi cọc, lá có thể vàng giữa gân.' },
+          { symbol: 'Mn', atomicNumber: 25, name: 'Mangan (manganese)', role: 'Tham gia hoạt hóa enzyme và quá trình quang hợp.', sign: 'Thiếu: lá non có thể vàng giữa gân.' }
         ],
         principles: [
-          { n: '01', title: 'Đúng loại', body: 'Chọn phân phù hợp với nhu cầu của cây, giai đoạn sinh trưởng và đặc tính đất.', icon: 'fertilizer' },
-          { n: '02', title: 'Đúng liều lượng', body: 'Tuân theo nhu cầu, kết quả kiểm tra đất và hướng dẫn sử dụng; tránh bón thừa gây mất cân đối hoặc thất thoát.', icon: 'measure' },
-          { n: '03', title: 'Đúng thời điểm', body: 'Bón vào giai đoạn cây cần chất dinh dưỡng để cây có thể sử dụng hiệu quả.', icon: 'calendar' },
-          { n: '04', title: 'Phối hợp và cân đối', body: 'Phối hợp các nguyên tố khoáng phù hợp nhu cầu cây trồng và đặc tính đất.', icon: 'balanced' }
+          { n: '01', title: 'Đúng loại', body: 'Chọn phân theo loài cây, giai đoạn sinh trưởng và đặc tính đất.', icon: 'fertilizer' },
+          { n: '02', title: 'Đúng liều lượng', body: 'Cung cấp vừa nhu cầu; tránh thiếu hoặc bón dư gây lãng phí, ô nhiễm.', icon: 'measure' },
+          { n: '03', title: 'Đúng thời điểm', body: 'Bón theo thời vụ và giai đoạn phát triển của cây.', icon: 'calendar' },
+          { n: '04', title: 'Phối hợp, cân đối khoáng', body: 'Kết hợp các nguyên tố theo nhu cầu cây và điều kiện đất.', icon: 'balanced' },
+          { n: '05', title: 'Đúng cách', body: 'Chọn cách bón phù hợp với loại phân, cây trồng và hướng dẫn sử dụng.', icon: 'healthy' }
         ],
         fertilizerSteps: [
           { title: 'Cây cần gì?', icon: 'sprout' },
@@ -3487,37 +4550,122 @@
           { title: 'Gần thu hoạch', body: 'Tuân thủ hướng dẫn và thời gian cách ly', icon: 'tree' }
         ],
         methods: [
-          { n: '01', title: 'Tưới nhỏ giọt', tag: 'Nước đến vùng rễ', how: 'Nước và dinh dưỡng đi trong ống, nhỏ từ từ gần vùng rễ.', benefit: 'Giúp chủ động cấp nước và dinh dưỡng theo nhu cầu.', example: 'Luống rau hoặc cây ăn quả có hàng tưới.' },
-          { n: '02', title: 'Xen canh & luân canh', tag: 'Đa dạng cây trồng', how: 'Xen canh trồng nhiều loài cùng thời điểm; luân canh đổi cây qua các vụ.', benefit: 'Đa dạng hệ canh tác, hỗ trợ sử dụng đất và dinh dưỡng hợp lý.', example: 'Xen ngô với cây họ Đậu; luân phiên lúa với cây trồng phù hợp.' },
-          { n: '03', title: 'Thủy canh', tag: 'Rễ trong dung dịch', how: 'Rễ tiếp xúc dung dịch chứa các nguyên tố khoáng cần thiết.', benefit: 'Dễ theo dõi dung dịch và điều kiện vùng rễ trong hệ thống.', example: 'Rau ăn lá trong máng thủy canh được kiểm soát vệ sinh.' },
-          { n: '04', title: 'Phân hữu cơ & chế phẩm vi sinh', tag: 'Nuôi dưỡng đất', how: 'Bổ sung nguồn hữu cơ đã xử lý và chế phẩm phù hợp.', benefit: 'Có thể cải thiện chất hữu cơ, cấu trúc đất và hoạt động sinh học.', example: 'Ủ phụ phẩm cây trồng đúng cách trước khi bón.' }
+          { n: '01', title: 'Tưới nhỏ giọt', tag: 'Đưa nước đến vùng rễ', how: 'Nước và dinh dưỡng được cấp từ từ gần vùng rễ.', benefit: 'Có thể điều chỉnh lượng nước và khoáng theo nhu cầu cây.', example: 'Áp dụng cho luống rau hoặc cây ăn quả có hệ thống tưới.' },
+          { n: '02', title: 'Xen canh – luân canh', tag: 'Đa dạng cây trồng', how: 'Trồng nhiều loài cùng vụ hoặc luân phiên cây qua các vụ.', benefit: 'Cây họ Đậu có thể góp phần bổ sung nitrogen nhờ vi sinh vật cộng sinh.', example: 'Luân canh cây họ Đậu với cây trồng khác.' },
+          { n: '03', title: 'Thủy canh', tag: 'Kiểm soát dung dịch khoáng', how: 'Rễ hấp thụ khoáng từ dung dịch dinh dưỡng.', benefit: 'Người trồng chủ động điều chỉnh thành phần và nồng độ khoáng.', example: 'Trồng rau trong hệ thống thủy canh được quản lý vệ sinh.' }
         ],
         cases: [
-          { q: 'Vì sao khoai lang trồng trên “đất lạ” đôi khi cho năng suất cao?', a: 'Đất chưa từng hoặc ít trồng khoai lang có thể còn nguồn dinh dưỡng phù hợp, chưa bị cây khai thác nhiều qua các vụ liên tiếp. Khi trồng lặp lại, khoai lấy đi khoáng chất theo nông sản nên đất có thể nghèo dinh dưỡng nếu không được bổ sung và cải tạo phù hợp. Bón phân phù hợp và luân canh giúp duy trì độ phì; “đất lạ” không bảo đảm năng suất cao vì kết quả còn tùy cấu trúc đất, nước và giống.' },
-          { q: 'Rễ nấm (nấm rễ cộng sinh) giúp cây như thế nào?', a: 'Sợi nấm cộng sinh với rễ có thể mở rộng vùng đất được khai thác, hỗ trợ cây hấp thu nước và một số ion khoáng khó di động như phosphate. Cây cung cấp chất hữu cơ cho nấm. Mối quan hệ này có lợi trong nhiều điều kiện, nhưng mức độ phụ thuộc loài cây và môi trường.' },
-          { q: 'Cơ sở làm giá đỗ mập và ít rễ là gì?', a: 'Hạt đậu có chất dinh dưỡng dự trữ để phôi nảy mầm nên không cần bón phân. Trong cách làm giá, người trồng thường ủ hạt trong tối, giữ ẩm và nén nhẹ để hạn chế mầm vươn dài, giúp thân giá phát triển ngắn và mập hơn; cần bảo đảm nước sạch, dụng cụ vệ sinh và thoát nước tốt.' }
+          { q: 'Vì sao khoai lang trồng trên “đất lạ” đôi khi cho năng suất cao?', a: 'Đất trồng liên tục có thể bị cây lấy đi một phần khoáng chất. Luân canh và bổ sung dinh dưỡng phù hợp giúp duy trì độ phì; “đất lạ” không bảo đảm năng suất cao vì còn phụ thuộc đất, nước và giống.' },
+          { q: 'Rễ nấm cộng sinh giúp cây như thế nào?', a: 'Sợi nấm có thể mở rộng vùng đất cây khai thác, hỗ trợ hấp thụ nước và một số ion khoáng như phosphate; cây cung cấp chất hữu cơ cho nấm.' },
+          { q: 'Vì sao giá đỗ có thể mập và ít rễ?', a: 'Hạt đậu dùng chất dự trữ để nảy mầm, không cần bón phân. Cách ủ tối, giữ ẩm và nén nhẹ ảnh hưởng đến hình dạng mầm.' }
         ],
         conversation: [],
         assistantInstruction: 'Bạn là trợ lý học tập bằng tiếng Việt cho bài Sinh học 11 về nông nghiệp sạch và dinh dưỡng khoáng. Trả lời ngắn gọn, dễ hiểu, chính xác; giải thích sản phẩm hữu cơ và an toàn, vai trò và dấu hiệu thiếu khoáng, nguyên tắc bón phân, ảnh hưởng của pH đất, kỹ thuật canh tác và các tình huống vận dụng. Không kết luận thiếu chất chỉ từ một triệu chứng; nhắc rằng nhu cầu tùy loài cây và điều kiện đất. Nếu câu hỏi ngoài phạm vi bài, hãy nêu rõ giới hạn.'
       };
+
+      const ChallengeCases = [
+        {
+          title: 'Lá già vàng, cây chậm lớn',
+          crop: 'CẢI XANH',
+          plantDescription: 'luống cải xanh',
+          waitingStatus: 'Luống cải xanh đang chờ đội mình chọn cách chăm.',
+          goodStatus: 'Trời tạnh trong minh hoạ; lá vàng cũ vẫn còn, cây cần được kiểm tra và thời gian để hồi phục.',
+          wrongStatus: 'Lựa chọn này chưa xử lí được nguyên nhân; cây vẫn vàng và còi cọc (minh hoạ).',
+          goodImageDescription: 'Minh họa vui luống cải xanh dưới nắng sau bước kiểm tra phù hợp; lá vàng cũ vẫn còn',
+          outcomeImageDescriptions: {
+            'add-n': 'Minh họa vui luống cải xanh cháy mép lá sau khi bón thừa đạm',
+            'add-k': 'Minh họa vui luống cải xanh vẫn vàng và còi cọc sau khi bón kali không dựa trên chẩn đoán'
+          },
+          outcomeStatus: {
+            'add-n': 'Bón quá nhiều đạm có thể làm cháy mép lá, hại rễ và khiến cây còi hơn (minh hoạ).',
+            'add-k': 'Bón kali mò chưa chắc trúng nguyên nhân; lá vàng và cây thấp vẫn còn (minh hoạ).'
+          },
+          gardenNote: 'Đừng đoán chất từ màu lá — hãy kiểm tra rễ, đất và thoát nước.',
+          label: 'NHẬN DIỆN DINH DƯỠNG',
+          story: 'Luống cải vừa trải qua nhiều ngày mưa. Lá già ngả vàng, cây nhỏ hơn những luống bên cạnh.',
+          clues: ['Lá già vàng trước', 'Cây sinh trưởng chậm', 'Mưa kéo dài'],
+          question: 'Đội em nên làm gì trước khi quyết định bón?',
+          bestOption: 'check-soil',
+          options: [
+            { id: 'add-n', text: 'Bón thật nhiều đạm ngay vì lá già vàng chắc chắn là thiếu N.' },
+            { id: 'check-soil', text: 'Đối chiếu triệu chứng và kiểm tra đất trước; chỉ bổ sung khi có căn cứ.' },
+            { id: 'add-k', text: 'Bón kali chỉ vì thấy lá vàng, chưa kiểm tra dạng vàng hay đất.' }
+          ],
+          rubric: 'Thiếu nitơ thường làm lá già/lá dưới vàng tương đối đều và cây còi; thiếu kali thường vàng rồi cháy mép lá già. Mưa úng có thể thiếu oxy cho rễ và cản hấp thu; đất thoát nước mạnh cũng có thể làm thất thoát N. Bón dư đạm có thể gây cháy lá, hại rễ. Các dấu hiệu này chỉ gợi ý, không chẩn đoán chắc; kiểm tra nước, rễ và đất trước khi bón.'
+        },
+        {
+          title: 'Lá xanh rậm, cà chua ít hoa',
+          crop: 'CÀ CHUA',
+          plantDescription: 'cây cà chua',
+          waitingStatus: 'Cà chua xanh rậm, thân mềm và chỉ lác đác hoa.',
+          goodStatus: 'Minh hoạ mục tiêu chăm sóc phù hợp: thân vững, hoa và quả phát triển sau thời gian; cây thật không đổi tức thì.',
+          wrongStatus: 'Lựa chọn chưa xử lí nguyên nhân; cây vẫn xanh rậm, thân mềm và ít hoa (minh hoạ).',
+          goodImageDescription: 'Minh họa vui cây cà chua có thân vững, hoa và quả sau thời gian chăm sóc phù hợp',
+          outcomeImageDescriptions: {
+            'more-n': 'Minh họa vui cây cà chua xanh rậm với thân mềm hơn sau khi tiếp tục bón đạm',
+            spray: 'Minh họa nguy cơ lá cà chua bị tổn thương nếu dùng thuốc không phù hợp; không phải phản ứng chắc chắn'
+          },
+          outcomeStatus: {
+            'more-n': 'Bón thêm đạm không làm cây héo ngay; về lâu dài cây có thể tiếp tục xanh rậm, thân mềm, ít hoa và đậu quả kém.',
+            spray: 'Phun thuốc khi chưa thấy sâu bệnh không xử lí được tình trạng này; nếu thuốc hoặc cách dùng không phù hợp, lá có thể bị tổn thương theo thời gian.'
+          },
+          label: 'BÓN PHÂN CÂN ĐỐI',
+          story: 'Cây cà chua xanh um, thân mềm và ít hoa. Nhật kí cho thấy nhóm đã bón phân đạm nhiều lần gần đây.',
+          clues: ['Lá xanh rậm', 'Thân mềm', 'Đã bón đạm nhiều lần'],
+          question: 'Cách xử lí nào tránh làm tình trạng nặng hơn?',
+          bestOption: 'review-plan',
+          options: [
+            { id: 'more-n', text: 'Bón thêm đạm để thúc cây phát triển mạnh hơn.' },
+            { id: 'spray', text: 'Phun thuốc bảo vệ thực vật dù chưa thấy sâu bệnh.' },
+            { id: 'review-plan', text: 'Tạm dừng bón theo thói quen, rà soát nhu cầu cây và kiểm tra đất.' }
+          ],
+          rubric: 'Tán lá quá rậm sau nhiều lần bón đạm gợi ý nguy cơ mất cân đối, nhưng cần xem toàn bộ điều kiện trồng. Không bón thêm theo cảm tính; kiểm tra đất, giai đoạn cây và hướng dẫn sử dụng để điều chỉnh.'
+        },
+        {
+          title: 'Đất trồng ngô liên tục',
+          crop: 'NGÔ + HỌ ĐẬU',
+          plantDescription: 'ruộng ngô luân canh với cây họ Đậu',
+          waitingStatus: 'Ruộng đang trồng ngô liên tục; đất có dấu hiệu giảm độ phì. Hãy chọn kế hoạch cho các vụ tới.',
+          goodStatus: 'Minh hoạ ngô luân canh với cây họ Đậu; đất và dinh dưỡng vẫn cần được theo dõi.',
+          wrongStatus: 'Tác động lên đất và cây sẽ tích lũy qua các vụ, không làm ruộng héo tức thì.',
+          goodImageDescription: 'Minh họa vui ruộng luân canh ngô với cây họ Đậu, hai loại cây phát triển và đung đưa theo gió',
+          outcomeImageDescriptions: {
+            'same-crop': 'Minh họa vui ruộng ngô tiếp tục canh tác liên tục; đất vẫn cần được theo dõi',
+            'stop-fertilizer': 'Minh họa vui ruộng ngô cần được đánh giá dinh dưỡng thay vì ngừng mọi nguồn bổ sung'
+          },
+          outcomeStatus: {
+            'same-crop': 'Tăng phân theo cảm tính mà vẫn trồng ngô liên tục có thể làm tăng thất thoát dinh dưỡng; độ phì đất vẫn cần được phục hồi qua nhiều vụ.',
+            'stop-fertilizer': 'Ngừng mọi nguồn dinh dưỡng không phục hồi đất; trên đất đã nghèo, cây có thể còi và vàng dần qua các vụ.'
+          },
+          label: 'KĨ THUẬT CANH TÁC',
+          story: 'Một mảnh ruộng trồng ngô liên tục nhiều vụ, đất có dấu hiệu suy giảm độ phì. Nhóm đang lên kế hoạch cho vụ sau.',
+          clues: ['Trồng một cây nhiều vụ', 'Đất giảm độ phì', 'Chuẩn bị vụ mới'],
+          question: 'Kế hoạch nào hỗ trợ canh tác bền vững hơn?',
+          bestOption: 'rotate',
+          options: [
+            { id: 'same-crop', text: 'Tiếp tục trồng ngô và tăng phân cho chắc năng suất.' },
+            { id: 'rotate', text: 'Luân canh với cây họ Đậu, đồng thời căn cứ đất và nhu cầu cây để bón cân đối.' },
+            { id: 'stop-fertilizer', text: 'Ngừng hoàn toàn mọi nguồn dinh dưỡng cho đất.' }
+          ],
+          rubric: 'Luân canh, nhất là đưa cây họ Đậu vào hệ thống, giúp đa dạng cây trồng và có thể góp phần bổ sung nitơ nhờ vi khuẩn cộng sinh. Đây không thay thế việc đánh giá đất hay cân đối dinh dưỡng cho vụ tiếp theo.'
+        }
+      ];
 
       const fertilizerIcon = (name) => `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/section-three-icons.svg#${name}"></use></svg>`;
 
       const View = {
         renderLesson() {
           document.getElementById('concept-definition').textContent = Model.concept.definition;
-          document.getElementById('concept-quote').textContent = Model.concept.quote;
           document.getElementById('symptom-rows').innerHTML = Model.nutrients.map((item) => `
-            <div class="table-row grid min-w-0 grid-cols-[.85fr_1.15fr_1fr] gap-4 border-b border-forest/10">
-              <div class="flex items-start gap-3">
-                <span class="serif w-8 text-xl leading-6 text-forest">${item.symbol}</span>
-                <div>
-                  <span class="block pt-1 text-[10px] leading-4 text-stone-500">${item.name}</span>
-                </div>
-              </div>
-              <p class="text-[11px] leading-5 text-stone-600">${item.role}</p>
-              <p class="text-[11px] leading-5 text-stone-600 sm:text-xs">${item.sign}</p>
-            </div>`).join('');
+            <article class="nutrient-card nutrient-card--${item.symbol.toLowerCase()}">
+              <span class="nutrient-card__element" role="img" aria-label="Nguyên tố ${item.symbol}, số hiệu nguyên tử ${item.atomicNumber}">
+                <span class="nutrient-card__atomic-number">${item.atomicNumber}</span>
+                <span class="nutrient-card__symbol">${item.symbol}</span>
+              </span>
+              <h4>${item.name}</h4>
+              <p><strong>Vai trò:</strong> ${item.role}</p>
+              <p><strong>Khi thiếu:</strong> ${item.sign.replace('Thiếu: ', '')}</p>
+            </article>`).join('');
 
           document.getElementById('principle-list').innerHTML = Model.principles.map((item) => `
             <article class="fertilizer-principle">
@@ -3526,7 +4674,6 @@
               <div>
                 <h3 class="serif text-2xl text-cream">${item.title}</h3>
                 <p class="mt-2 max-w-lg text-xs leading-6 text-cream/65">${item.body}</p>
-                ${item.n === '01' ? '<p class="principle-example mt-3 text-[10px] leading-5 text-lime/80">Ví dụ: vi khuẩn cộng sinh ở rễ một số cây họ Đậu có khả năng cố định N; với cây lúa, chọn loại và lượng phân theo giai đoạn cùng điều kiện ruộng.</p>' : ''}
               </div>
             </article>`).join('');
 
@@ -3567,7 +4714,7 @@
             </article>`).join('');
 
           document.getElementById('case-list').innerHTML = Model.cases.map((item, index) => `
-            <details class="case-question" open>
+            <details class="case-question">
               <summary class="case-question__summary">
                 <span class="case-question__content">
                   <span class="case-question__number">0${index + 1}</span>
@@ -3676,7 +4823,7 @@
         setBusy(busy) {
           document.getElementById('send-button').disabled = busy;
           document.getElementById('chat-input').disabled = busy;
-          document.getElementById('chat-status').textContent = busy ? 'Đang suy nghĩ…' : 'Câu trả lời được tạo bởi Gemini.';
+          document.getElementById('chat-status').textContent = busy ? 'Đang xử lý câu hỏi…' : 'Gợi ý đã sẵn sàng.';
           this.renderHistory(Controller.sessions, Controller.activeSessionId);
         },
 
@@ -3696,16 +4843,207 @@
         activeSessionId: null,
         sessions: [],
         openHistoryMenuRow: null,
+        challengeIndex: 0,
+        challengeSelectedOption: null,
+        challengeBusy: false,
 
         init() {
           View.renderLesson();
           this.bindTheme();
           this.bindNavigation();
+          this.bindChallenge();
           this.bindChat();
           this.bindAuth();
           this.bindReveal();
           View.renderConversation([]);
           this.restoreAuth();
+        },
+
+        bindChallenge() {
+          this.renderChallenge(0);
+          document.getElementById('challenge-tabs').addEventListener('click', (event) => {
+            const button = event.target instanceof Element ? event.target.closest('[data-challenge-tab]') : null;
+            if (!button) return;
+            this.renderChallenge(Number(button.dataset.challengeTab));
+          });
+          document.getElementById('challenge-tabs').addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            const tabs = [...document.querySelectorAll('[data-challenge-tab]')];
+            const current = tabs.indexOf(document.activeElement);
+            if (current < 0) return;
+            event.preventDefault();
+            const direction = event.key === 'ArrowRight' ? 1 : -1;
+            const next = (current + direction + tabs.length) % tabs.length;
+            tabs[next].focus();
+            this.renderChallenge(next);
+          });
+          document.getElementById('challenge-options').addEventListener('click', (event) => {
+            const button = event.target instanceof Element ? event.target.closest('[data-challenge-option]') : null;
+            if (!button || this.challengeBusy || document.getElementById('challenge-feedback').classList.contains('hidden') === false) return;
+            this.challengeSelectedOption = button.dataset.challengeOption;
+            document.querySelectorAll('[data-challenge-option]').forEach((option) => {
+              option.setAttribute('aria-pressed', String(option === button));
+            });
+            document.getElementById('challenge-submit').disabled = false;
+            document.getElementById('challenge-error').classList.add('hidden');
+          });
+          document.getElementById('challenge-submit').addEventListener('click', () => {
+            void this.submitChallenge();
+          });
+          document.getElementById('challenge-reset').addEventListener('click', () => {
+            this.resetChallengeAnswer();
+          });
+          document.getElementById('challenge-next').addEventListener('click', () => {
+            this.renderChallenge((this.challengeIndex + 1) % ChallengeCases.length);
+          });
+        },
+
+        renderChallenge(index) {
+          if (!Number.isInteger(index) || index < 0 || index >= ChallengeCases.length) return;
+          this.challengeIndex = index;
+          this.challengeSelectedOption = null;
+          this.challengeBusy = false;
+          const currentCase = ChallengeCases[index];
+          document.querySelectorAll('[data-challenge-tab]').forEach((tab, tabIndex) => {
+            const active = tabIndex === index;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+          });
+          document.getElementById('challenge-counter').textContent = `CA ${String(index + 1).padStart(2, '0')} / ${String(ChallengeCases.length).padStart(2, '0')}`;
+          document.getElementById('challenge-number').textContent = String(index + 1).padStart(2, '0');
+          document.getElementById('challenge-label').textContent = currentCase.label;
+          document.getElementById('challenge-title').textContent = currentCase.title;
+          document.getElementById('challenge-story').textContent = currentCase.story;
+          document.getElementById('challenge-question').textContent = currentCase.question;
+          document.getElementById('challenge-crop').textContent = currentCase.crop;
+          document.getElementById('challenge-clues').replaceChildren(...currentCase.clues.map((clue) => {
+            const chip = document.createElement('span');
+            chip.className = 'field-challenge__clue';
+            chip.textContent = clue;
+            return chip;
+          }));
+          const options = document.getElementById('challenge-options');
+          options.replaceChildren(...currentCase.options.map((option) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'field-challenge__option';
+            button.dataset.challengeOption = option.id;
+            button.setAttribute('aria-pressed', 'false');
+            const radio = document.createElement('span');
+            radio.className = 'field-challenge__radio';
+            radio.setAttribute('aria-hidden', 'true');
+            radio.textContent = '✓';
+            const text = document.createElement('span');
+            text.textContent = option.text;
+            button.append(radio, text);
+            return button;
+          }));
+          document.getElementById('challenge-submit').disabled = true;
+          document.getElementById('challenge-submit-label').textContent = 'Để AI phản biện';
+          document.getElementById('challenge-reset').classList.add('hidden');
+          document.getElementById('challenge-next').classList.add('hidden');
+          document.getElementById('challenge-feedback').classList.add('hidden');
+          document.getElementById('challenge-error').classList.add('hidden');
+          document.getElementById('challenge-plant').dataset.case = String(index);
+          document.getElementById('challenge-plant').dataset.mood = 'waiting';
+          delete document.getElementById('challenge-plant').dataset.outcome;
+          document.getElementById('challenge-plant-status').textContent = currentCase.waitingStatus;
+          document.getElementById('challenge-plant').querySelector('svg').setAttribute('aria-label', `Minh họa vui ${currentCase.plantDescription} đang chờ bạn chọn cách chăm sóc`);
+          document.getElementById('challenge-garden-note').textContent = currentCase.gardenNote
+            || 'Đừng kết luận chỉ từ một dấu hiệu. Hãy xem tuổi lá, đất, nước và lịch sử bón phân.';
+          document.getElementById('challenge-next').textContent = index === ChallengeCases.length - 1 ? 'Làm lại từ đầu' : 'Sang ca tiếp theo';
+          const nextArrow = document.createElement('span');
+          nextArrow.setAttribute('aria-hidden', 'true');
+          nextArrow.textContent = index === ChallengeCases.length - 1 ? '↺' : '→';
+          document.getElementById('challenge-next').appendChild(nextArrow);
+        },
+
+        resetChallengeAnswer() {
+          this.challengeSelectedOption = null;
+          document.querySelectorAll('[data-challenge-option]').forEach((option) => {
+            option.disabled = false;
+            option.setAttribute('aria-pressed', 'false');
+          });
+          document.getElementById('challenge-submit').disabled = true;
+          document.getElementById('challenge-submit-label').textContent = 'Để AI phản biện';
+          document.getElementById('challenge-reset').classList.add('hidden');
+          document.getElementById('challenge-feedback').classList.add('hidden');
+          document.getElementById('challenge-error').classList.add('hidden');
+          document.getElementById('challenge-next').classList.add('hidden');
+          const currentCase = ChallengeCases[this.challengeIndex];
+          document.getElementById('challenge-plant').dataset.mood = 'waiting';
+          delete document.getElementById('challenge-plant').dataset.outcome;
+          document.getElementById('challenge-plant-status').textContent = currentCase.waitingStatus;
+          document.getElementById('challenge-plant').querySelector('svg').setAttribute('aria-label', `Minh họa vui ${currentCase.plantDescription} đang chờ bạn chọn cách chăm sóc`);
+        },
+
+        async submitChallenge() {
+          const currentCase = ChallengeCases[this.challengeIndex];
+          const selected = currentCase.options.find((option) => option.id === this.challengeSelectedOption);
+          if (!selected || this.challengeBusy) return;
+          this.challengeBusy = true;
+          const submit = document.getElementById('challenge-submit');
+          const errorMessage = document.getElementById('challenge-error');
+          const feedback = document.getElementById('challenge-feedback');
+          const plant = document.getElementById('challenge-plant');
+          const isRecommended = selected.id === currentCase.bestOption;
+          submit.disabled = true;
+          document.getElementById('challenge-submit-label').textContent = 'AI đang xem xét…';
+          document.getElementById('challenge-reset').classList.add('hidden');
+          errorMessage.classList.add('hidden');
+          document.querySelectorAll('[data-challenge-option]').forEach((option) => { option.disabled = true; });
+          plant.dataset.outcome = selected.id;
+          plant.dataset.mood = isRecommended ? 'good' : 'wrong';
+          const outcomeStatus = currentCase.outcomeStatus && currentCase.outcomeStatus[selected.id];
+          document.getElementById('challenge-plant-status').textContent = isRecommended
+            ? currentCase.goodStatus
+            : outcomeStatus || currentCase.wrongStatus;
+          const message = [
+            'Bạn là trợ lý học tập Sinh học 11. Hãy phản biện lựa chọn của học sinh dựa CHỈ trên dữ kiện và kiến thức định hướng dưới đây.',
+            `Tình huống: ${currentCase.title}. ${currentCase.story}`,
+            `Học sinh chọn: ${selected.text}`,
+            `Phương án phù hợp nhất trong tình huống học tập này: ${currentCase.options.find((option) => option.id === currentCase.bestOption).text}`,
+            `Kiến thức định hướng: ${currentCase.rubric}`,
+            'Trả lời tiếng Việt tối đa 2 câu, nêu rõ lựa chọn hợp lí hay cần xem lại và giải thích ngắn gọn. Dùng Markdown để in đậm kết luận hoặc nguyên nhân chính; nếu có biểu thức hóa học phù hợp, viết bằng LaTeX inline ($...$). Không dùng tiêu đề, bảng hay code fence. Không kê liều phân/thuốc, không khẳng định chẩn đoán cây thật, không thêm dữ kiện hoặc nguồn ngoài nội dung đã cho.'
+          ].join('\n');
+          try {
+            const result = await apiRequest('/challenge/feedback', {
+              method: 'POST',
+              authenticated: false,
+              body: { message },
+            });
+            if (typeof result.feedback !== 'string' || !result.feedback.trim()) {
+              throw new Error('Phản hồi AI không có nội dung. Em hãy thử lại.');
+            }
+            document.getElementById('challenge-verdict').textContent = isRecommended ? 'HỢP LÍ' : 'CẦN XEM LẠI';
+            document.getElementById('challenge-verdict').classList.toggle('is-review', !isRecommended);
+            document.getElementById('challenge-feedback-copy').innerHTML = renderMarkdownHtml(result.feedback.trim());
+            feedback.classList.remove('hidden');
+            document.getElementById('challenge-submit-label').textContent = 'AI đã phản biện';
+            document.querySelectorAll('[data-challenge-option]').forEach((option) => { option.disabled = true; });
+            document.getElementById('challenge-reset').classList.remove('hidden');
+            document.getElementById('challenge-next').classList.remove('hidden');
+            const imageDescription = isRecommended
+              ? currentCase.goodImageDescription || `Minh họa vui ${currentCase.plantDescription} sau lựa chọn phù hợp`
+              : currentCase.outcomeImageDescriptions?.[selected.id]
+                || `Minh họa vui ${currentCase.plantDescription} sau lựa chọn cần xem lại`;
+            plant.querySelector('svg').setAttribute('aria-label', imageDescription);
+          } catch (error) {
+            const messageText = error instanceof Error ? error.message : 'Lỗi không xác định.';
+            errorMessage.textContent = `Chưa kết nối được AI: ${messageText}`;
+            errorMessage.classList.remove('hidden');
+            document.querySelectorAll('[data-challenge-option]').forEach((option) => { option.disabled = false; });
+            submit.disabled = false;
+            document.getElementById('challenge-submit-label').textContent = 'Thử nhờ AI lại';
+            document.getElementById('challenge-reset').classList.remove('hidden');
+            plant.dataset.mood = 'waiting';
+            delete plant.dataset.outcome;
+            document.getElementById('challenge-plant-status').textContent = 'AI chưa phản hồi — lựa chọn vẫn được giữ lại.';
+            plant.querySelector('svg').setAttribute('aria-label', `Minh họa vui ${currentCase.plantDescription} đang chờ phản hồi AI`);
+          } finally {
+            this.challengeBusy = false;
+          }
         },
 
         bindTheme() {
@@ -3799,8 +5137,8 @@
           const isRegister = mode === 'register';
           document.getElementById('auth-title').textContent = isRegister ? 'Tạo tài khoản mới' : 'Chào mừng bạn';
           document.getElementById('auth-subtitle').textContent = isRegister
-            ? 'Đăng ký để sử dụng AI và lưu lại lịch sử học tập.'
-            : 'Đăng nhập để tiếp tục học và trò chuyện với trợ lý AI.';
+            ? 'Đăng ký để lưu lại lịch sử hỏi đáp.'
+            : 'Đăng nhập để tiếp tục học và xem lại các câu hỏi đã lưu.';
           document.getElementById('auth-submit').textContent = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
           document.getElementById('auth-switch-text').textContent = isRegister ? 'Đã có tài khoản?' : 'Chưa có tài khoản?';
           document.getElementById('auth-switch').textContent = isRegister ? 'Đăng nhập' : 'Tạo tài khoản mới';

@@ -29,7 +29,7 @@ function extractVisibleAnswer(result) {
     .trim();
 }
 
-export async function generateStudyAnswer({ message, history = [] }) {
+export async function generateStudyAnswer({ message, history = [], maxOutputTokens = 8192 }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     const error = new Error('Trợ lý AI chưa được cấu hình. Hãy thêm GEMINI_API_KEY vào backend/.env.');
@@ -58,7 +58,7 @@ export async function generateStudyAnswer({ message, history = [] }) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: defaultInstruction }] },
         contents: [...previousTurns, { role: 'user', parts: [{ text: message }] }],
-        generationConfig: { temperature: 0.55, maxOutputTokens: 8192 },
+        generationConfig: { temperature: 0.55, maxOutputTokens },
       }),
     });
   } catch (error) {
