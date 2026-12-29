@@ -1,0 +1,4279 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e32">
+  <meta name="description" content="Bài học Sinh học 11 về Nông nghiệp sạch và dinh dưỡng khoáng.">
+  <title>Sinh học 11 - Bài 1: Nông nghiệp sạch & Dinh dưỡng khoáng</title>
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    } catch (error) {
+      console.warn('Không thể đọc chế độ giao diện đã lưu.', error);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind = {
+      config: {
+        theme: {
+          extend: {
+            colors: {
+              forest: '#183e32',
+              'forest-deep': '#102f26',
+              cream: '#f5f2e9',
+              lime: '#d7e86b',
+              clay: '#bd7657'
+            },
+            fontFamily: {
+              sans: ['DM Sans', 'sans-serif'],
+              display: ['Playfair Display', 'serif'],
+              mono: ['DM Mono', 'monospace']
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --forest: #183e32;
+      --forest-deep: #102f26;
+      --cream: #f5f2e9;
+      --paper: #fbfaf6;
+      --lime: #d7e86b;
+      --ink: #21352c;
+      --muted: #747d70;
+      --line: rgba(24, 62, 50, .17);
+      --scrollbar-track: #eeece2;
+      --scrollbar-thumb: #78916f;
+      --scrollbar-thumb-hover: #526d49;
+      --nav-height: 76px;
+    }
+    @property --paper {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #fbfaf6;
+    }
+    @property --ink {
+      syntax: '<color>';
+      inherits: true;
+      initial-value: #21352c;
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+      background-color: var(--paper);
+      color: var(--ink);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+      transition: background-color .5s ease, color .5s ease;
+    }
+    * {
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    *::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    *::-webkit-scrollbar-thumb {
+      border: 2px solid var(--scrollbar-track);
+      border-radius: 999px;
+      background: var(--scrollbar-thumb);
+      transition: background-color .2s ease;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scrollbar-thumb-hover);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+      isolation: isolate;
+    }
+    .text-xs { font-size: 16px !important; line-height: 1.4; }
+    .text-sm, .text-base { font-size: 18px !important; line-height: 1.5; }
+    :is([class~="text-[8px]"], [class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-[12px]"], [class~="text-[13px]"], [class~="text-[14px]"], [class~="text-[15px]"]) {
+      font-size: 16px !important;
+      line-height: 1.4;
+    }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: var(--lime); color: var(--forest-deep); }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .mono { font-family: 'DM Mono', monospace; }
+    .nav-glass {
+      background: rgba(21, 128, 61, .97);
+      backdrop-filter: blur(16px);
+      border-color: rgba(255, 255, 255, .18) !important;
+    }
+    .nav-glass .nav-link {
+      color: rgba(255, 255, 255, .88) !important;
+    }
+    .nav-glass .nav-link:hover,
+    .nav-glass .nav-link.is-active {
+      color: #ffffff !important;
+    }
+    .nav-glass .nav-link::after {
+      background: #d9f99d;
+    }
+    .nav-glass > nav > a .bg-forest {
+      background-color: rgba(255, 255, 255, .16);
+    }
+    .nav-glass > nav > a .text-forest,
+    .nav-glass > nav > a .text-stone-500 {
+      color: #ffffff !important;
+    }
+    .nav-glass #auth-action,
+    .nav-glass #mobile-menu-button {
+      border-color: rgba(255, 255, 255, .45);
+      color: #ffffff;
+    }
+    .nav-glass #auth-action:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, .14);
+      color: #ffffff;
+    }
+    .nav-glass #mobile-menu-button:hover {
+      background: rgba(255, 255, 255, .14);
+    }
+    .nav-glass #mobile-menu {
+      border-color: rgba(255, 255, 255, .18);
+      background: #166534;
+    }
+    .nav-glass #mobile-menu a {
+      color: #ffffff;
+    }
+    .nav-glass #mobile-menu a:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+    .hero-grid {
+      background-image: linear-gradient(rgba(24, 62, 50, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(24, 62, 50, .055) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .hero-photo {
+      background-image: linear-gradient(180deg, rgba(16, 47, 38, 0) 42%, rgba(16, 47, 38, .5) 100%), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85');
+      background-size: cover;
+      background-position: center 52%;
+    }
+    .vertical-label { writing-mode: vertical-rl; }
+    .section-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 26px;
+      height: 1px;
+      margin: 0 10px 4px 0;
+      background: currentColor;
+    }
+    #dinh-duong-khoang {
+      background-color: #e8f2e3;
+    }
+    #dinh-duong-khoang .mt-6.grid {
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+      align-items: start;
+      gap: 2rem;
+    }
+    #dinh-duong-khoang .mt-6.grid > * {
+      min-width: 0;
+    }
+    #dinh-duong-khoang .overflow-x-auto {
+      max-width: 100%;
+      min-width: 0;
+    }
+    #dinh-duong-khoang .overflow-x-auto > .grid:first-child {
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: .75rem;
+      border-radius: .65rem .65rem 0 0;
+      background: #166534;
+      color: #ffffff;
+      padding: .7rem .75rem;
+    }
+    #dinh-duong-khoang .overflow-x-auto > .grid:first-child > span {
+      min-width: 0;
+      font-size: 10px !important;
+      line-height: 1.3;
+    }
+    #dinh-duong-khoang .table-row {
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: .75rem;
+      border-color: #d2e7ce;
+      background: #ffffff;
+      padding: .65rem .75rem;
+      transition: background-color .2s ease;
+    }
+    #dinh-duong-khoang .table-row:nth-child(even) {
+      background: #f1f7eb;
+    }
+    #dinh-duong-khoang .table-row:hover {
+      background: #e0efcf;
+    }
+    #dinh-duong-khoang .table-row > p {
+      min-width: 0;
+      margin: 0;
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+    }
+    #dinh-duong-khoang .table-row .serif {
+      font-size: 18px !important;
+      font-weight: 700;
+    }
+    #dinh-duong-khoang .table-row .text-\[10px\] {
+      font-size: 10px !important;
+      line-height: 1.35 !important;
+    }
+    #dinh-duong-khoang .mt-6.grid h2 {
+      max-width: 100%;
+      font-size: clamp(2.15rem, 3.2vw, 3rem) !important;
+      line-height: 1.02 !important;
+    }
+    #dinh-duong-khoang .mt-6.grid h3 {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      line-height: 1.15;
+    }
+    #dinh-duong-khoang .flex.items-end.justify-between.border-b {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(105px, .42fr);
+      align-items: start;
+      gap: .75rem;
+    }
+    #dinh-duong-khoang .flex.items-end.justify-between.border-b h3 {
+      font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+      line-height: 1.18;
+    }
+    #dinh-duong-khoang .flex.items-end.justify-between.border-b > span {
+      max-width: 150px;
+      font-size: 10px !important;
+      line-height: 1.4 !important;
+    }
+    #dinh-duong-khoang .lesson-photo--small img {
+      height: 165px;
+      border-radius: .35rem;
+    }
+    #dinh-duong-khoang .mt-16.grid > .reveal {
+      min-width: 0;
+      padding: 14px 16px;
+      border: 1px solid #d1e2c7;
+      border-radius: .75rem;
+      background: rgba(255,255,255,.62);
+    }
+    #dinh-duong-khoang .mt-16.grid > .reveal > span {
+      color: #267343;
+      font-weight: 700;
+    }
+    #dinh-duong-khoang .mt-16.grid > .reveal > p.serif {
+      margin-top: .5rem;
+      color: #174b35;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    #dinh-duong-khoang .mt-16.grid > .reveal > p.text-xs {
+      margin-top: .35rem;
+      font-size: 12px !important;
+      line-height: 1.5 !important;
+    }
+    #dinh-duong-khoang .symptom-cue {
+      min-width: 0;
+      padding: .75rem .65rem;
+      border: 1px solid #d1e2c7;
+      border-radius: .65rem;
+      background: rgba(255,255,255,.66);
+    }
+    #dinh-duong-khoang .symptom-cue__mark {
+      min-width: 2rem;
+      color: #166534;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    #dinh-duong-khoang .symptom-cue p {
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+    }
+    #dinh-duong-khoang .symptom-cue strong {
+      font-size: 12px !important;
+    }
+    #dinh-duong-khoang .nutrient-movement {
+      border-left-color: #21814a;
+      background: rgba(255,255,255,.45);
+      font-size: 13px !important;
+      font-weight: 600;
+    }
+    #dinh-duong-khoang .nutrient-movement b {
+      color: #21814a;
+      font-size: 18px;
+    }
+    #dinh-duong-khoang .lesson-flow__step {
+      min-height: 70px;
+      padding: .7rem .65rem;
+      border-color: #c8ddbd;
+      background: #f8fbf4;
+    }
+    #dinh-duong-khoang .lesson-flow__step strong {
+      font-size: 12px !important;
+      line-height: 1.35;
+    }
+    #dinh-duong-khoang .lesson-flow__number {
+      margin-bottom: .35rem;
+      color: #1b7a3d;
+      font-weight: 700;
+    }
+    #dinh-duong-khoang .lesson-note {
+      background: #e0edcf;
+      border-left-color: #548b38;
+      color: #35582d;
+      font-size: 12px !important;
+    }
+    #dinh-duong-khoang .ion-exchange {
+      gap: .3rem;
+      border-left: 2px solid #8caf77;
+      padding-left: .85rem;
+    }
+    #dinh-duong-khoang .ion-exchange > div {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: .2rem;
+      border-color: #cbdcbe;
+      background: #f8fbf4;
+      padding: .55rem .7rem;
+      text-align: center;
+    }
+    #dinh-duong-khoang .ion-exchange__label {
+      color: #526d52;
+      font-size: 10px !important;
+      text-align: center;
+    }
+    #dinh-duong-khoang .ion-exchange strong {
+      font-size: 12px !important;
+      text-align: center;
+    }
+    #dinh-duong-khoang .ion-exchange__arrow {
+      color: #21814a;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    @media (min-width: 1024px) {
+      #dinh-duong-khoang .lesson-visual-section.mt-14.grid {
+        grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+      }
+    }
+    #dinh-duong-khoang > div > .mt-10.grid > .reveal {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      min-height: 96px;
+      padding: 12px 14px;
+      border: 1px solid #d1e2c7;
+      border-radius: .65rem;
+      background: rgba(255,255,255,.62);
+    }
+    #dinh-duong-khoang .nutrition-balance-icon {
+      display: grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: #1b7a3d;
+      color: #fff;
+    }
+    #dinh-duong-khoang .nutrition-balance-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+    #dinh-duong-khoang .nutrition-balance-copy {
+      min-width: 0;
+    }
+    #dinh-duong-khoang .nutrition-balance-copy > p.text-xs {
+      margin-top: .35rem;
+      font-size: 12px !important;
+      line-height: 1.5 !important;
+    }
+    .table-row:last-child { border-bottom: 0; }
+    .lesson-photo {
+      margin: 0;
+      min-width: 0;
+    }
+    .lesson-photo img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+    .lesson-photo--small img {
+      height: 210px;
+    }
+    .lesson-photo--wide img {
+      height: clamp(180px, 26vw, 330px);
+    }
+    .lesson-photo figcaption {
+      margin-top: .65rem;
+      color: #747d70;
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+    .lesson-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .lesson-flow--compact {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lesson-flow__step {
+      position: relative;
+      min-width: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .65rem;
+      padding: .9rem 1.2rem .9rem .85rem;
+      background: #f4f7ef;
+      color: var(--forest);
+    }
+    .lesson-flow__step:not(:last-child)::after {
+      position: absolute;
+      top: 50%;
+      right: -.72rem;
+      z-index: 1;
+      color: #82905d;
+      content: '→';
+      transform: translate(50%, -50%);
+    }
+    .lesson-flow__number,
+    .lesson-outcomes span,
+    .decision-flow span {
+      display: block;
+      margin-bottom: .45rem;
+      color: #82905d;
+      font: 500 .7rem 'DM Mono', monospace;
+    }
+    .lesson-flow__step strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .lesson-flow__step--accent strong {
+      color: #477028;
+    }
+    .target-icon {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 9999px;
+      background: #edf3df;
+      border: 1px solid rgba(24, 62, 50, .12);
+      color: #477028;
+    }
+    .target-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 1.8;
+    }
+    .product-card-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+    }
+    .product-card-heading .target-icon {
+      width: 38px;
+      height: 38px;
+    }
+    .process-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+    .process-card-head .target-icon {
+      width: 28px;
+      height: 28px;
+    }
+    .lesson-flow__step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+    }
+    .lesson-flow__step-head .lesson-flow__number {
+      margin-bottom: 0;
+    }
+    .lesson-flow__step-head .target-icon {
+      width: 29px;
+      height: 29px;
+    }
+    .lesson-outcomes p {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: .5rem;
+    }
+    .lesson-outcomes p > span {
+      grid-column: 1;
+    }
+    .lesson-outcomes p .target-icon {
+      grid-column: 2;
+      grid-row: 1;
+      width: 27px;
+      height: 27px;
+    }
+    .lesson-outcomes p {
+      border-left: 1px solid rgba(24, 62, 50, .2);
+      padding-left: .8rem;
+      color: var(--forest);
+      font-size: .94rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .symptom-cue {
+      display: flex;
+      gap: .8rem;
+      align-items: flex-start;
+      border-top: 1px solid rgba(24, 62, 50, .18);
+      padding: 1rem .15rem 1.1rem;
+    }
+    .symptom-cue__mark {
+      min-width: 2rem;
+      color: #648149;
+      font: 600 1.1rem 'Playfair Display', Georgia, serif;
+    }
+    .symptom-cue p {
+      margin: 0;
+      color: #536057;
+      font-size: .94rem;
+      line-height: 1.5;
+    }
+    .symptom-cue strong,
+    .symptom-cue p span {
+      display: block;
+    }
+    .symptom-cue strong { color: var(--forest); }
+    .nutrient-movement {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .6rem 1rem;
+      border-left: 2px solid #82905d;
+      padding: .4rem 0 .4rem 1rem;
+      color: var(--forest);
+      font-size: 1rem;
+    }
+    .nutrient-movement b { color: #82905d; }
+    .lesson-note {
+      border-left: 2px solid #a47b4c;
+      padding: .65rem .9rem;
+      background: rgba(164, 123, 76, .1);
+      color: #594832;
+      font-size: .88rem;
+      line-height: 1.55;
+    }
+    .ion-exchange {
+      display: grid;
+      justify-items: stretch;
+      gap: .35rem;
+      border-left: 1px solid rgba(24, 62, 50, .23);
+      padding-left: 1.2rem;
+    }
+    .ion-exchange > div {
+      display: grid;
+      grid-template-columns: minmax(8.5rem, .7fr) minmax(0, 1fr);
+      align-items: baseline;
+      gap: .5rem 1rem;
+      width: 100%;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .6rem;
+      padding: .65rem .8rem;
+      background: #f4f7ef;
+    }
+    .ion-exchange__label {
+      color: #747d70;
+      font: 500 .8rem 'DM Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+    .ion-exchange strong {
+      color: var(--forest);
+      font-size: 1rem;
+    }
+    .ion-exchange__arrow {
+      padding: .1rem 0;
+      color: #82905d;
+      font-size: 1.1rem;
+      line-height: 1;
+      text-align: center;
+    }
+    .ion-exchange__final strong { color: #477028; }
+    .decision-flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: .85rem;
+    }
+    .decision-flow > div {
+      position: relative;
+      min-width: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .65rem;
+      padding: .85rem .8rem;
+      background: #f4f7ef;
+    }
+    .decision-flow > div:not(:last-child)::after {
+      position: absolute;
+      top: 50%;
+      right: -.58rem;
+      z-index: 1;
+      color: var(--lime);
+      content: '→';
+      transform: translate(50%, -50%);
+    }
+    .decision-flow span {
+      margin-bottom: .55rem;
+      color: #e4efb6;
+      font: 600 .9rem 'DM Mono', monospace;
+    }
+    .decision-flow strong {
+      display: block;
+      color: #ffffff;
+      font-size: 1.1rem;
+      line-height: 1.45;
+    }
+    .dose-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .dose-flow > div {
+      position: relative;
+      min-width: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .65rem;
+      padding: .8rem .85rem;
+      background: #f4f7ef;
+    }
+    .dose-flow > div:not(:last-child)::after {
+      position: absolute;
+      top: 50%;
+      right: -.55rem;
+      z-index: 1;
+      color: var(--lime);
+      content: '→';
+      transform: translate(50%, -50%);
+    }
+    .dose-flow strong,
+    .dose-flow span {
+      display: block;
+      color: #ffffff;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .dose-flow span {
+      margin-top: .3rem;
+      color: #e4e8df;
+      font-size: 1rem;
+    }
+    .dose-flow__impact {
+      border-color: rgba(82, 113, 60, .38) !important;
+      background: #eaf1e2 !important;
+    }
+    .dose-flow__impact strong { color: #e4efb6; }
+    .fertilizer-timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .fertilizer-timeline > div {
+      min-width: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .65rem;
+      padding: .8rem;
+      background: #f4f7ef;
+    }
+    .fertilizer-timeline span,
+    .fertilizer-timeline strong,
+    .fertilizer-timeline small {
+      display: block;
+    }
+    .fertilizer-timeline span {
+      color: #e4efb6;
+      font: 600 .9rem 'DM Mono', monospace;
+    }
+    .fertilizer-timeline strong {
+      margin-top: .35rem;
+      color: #ffffff;
+      font-size: 1.05rem;
+    }
+    .fertilizer-timeline small {
+      margin-top: .35rem;
+      color: #e4e8df;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    #quy-tac-bon-phan {
+      position: relative;
+      overflow: hidden;
+      background-color: #fbfcf7;
+      border-bottom: 1px solid #cbd9c2;
+      padding-bottom: 10rem;
+      color: #21352c;
+    }
+    #quy-tac-bon-phan > div {
+      position: relative;
+      z-index: 1;
+    }
+    #quy-tac-bon-phan .fertilizer-botanical {
+      position: absolute;
+      top: 210px;
+      left: -120px;
+      z-index: 0;
+      width: 220px;
+      height: 340px;
+      color: #557a45;
+      opacity: .42;
+      pointer-events: none;
+    }
+    #quy-tac-bon-phan .fertilizer-botanical-right {
+      position: absolute;
+      top: 235px;
+      right: -65px;
+      z-index: 0;
+      width: 116px;
+      height: 174px;
+      opacity: .25;
+      pointer-events: none;
+      transform: rotate(8deg);
+    }
+    #quy-tac-bon-phan .fertilizer-botanical-right--lower {
+      top: auto;
+      right: -25px;
+      bottom: 116px;
+      width: 70px;
+      height: 105px;
+      opacity: .23;
+      transform: rotate(24deg);
+    }
+    #quy-tac-bon-phan .fertilizer-meadow {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+      width: 100%;
+      height: 125px;
+      opacity: .8;
+      pointer-events: none;
+    }
+    #quy-tac-bon-phan [class*="text-cream"] {
+      color: #21352c !important;
+    }
+    #quy-tac-bon-phan [class*="text-lime"] {
+      color: #52713c !important;
+    }
+    #quy-tac-bon-phan [class*="border-cream/"] {
+      border-color: rgba(24, 62, 50, .2) !important;
+    }
+    #quy-tac-bon-phan .bg-lime {
+      background-color: #e8efdc;
+    }
+    #quy-tac-bon-phan .fertilizer-principle {
+      display: grid;
+      grid-template-columns: 34px 54px minmax(0, 1fr);
+      align-items: center;
+      gap: .9rem;
+      border-color: rgba(24, 62, 50, .16);
+      padding: .8rem 0;
+    }
+    #quy-tac-bon-phan .fertilizer-principle:first-child {
+      padding-top: 0;
+    }
+    #quy-tac-bon-phan .principle-number {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e7efdc;
+      color: #52713c !important;
+      font: 600 .68rem 'DM Mono', monospace;
+    }
+    #quy-tac-bon-phan .principle-art {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border: 1px solid #dfe8d5;
+      border-radius: 50%;
+      background: #f2f5eb;
+      color: #41683c;
+    }
+    #quy-tac-bon-phan .principle-art svg {
+      width: 34px;
+      height: 34px;
+    }
+    #quy-tac-bon-phan .fertilizer-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 2.2;
+    }
+    #quy-tac-bon-phan .fertilizer-principle h3 {
+      color: #183e32;
+      font-size: 1.2rem;
+    }
+    #quy-tac-bon-phan .fertilizer-principle p {
+      color: #536057 !important;
+      font-size: .75rem !important;
+      line-height: 1.5 !important;
+    }
+    #quy-tac-bon-phan .fertilizer-principle .principle-example {
+      margin-top: .55rem !important;
+      color: #62744e !important;
+      font-size: .64rem !important;
+      line-height: 1.45 !important;
+    }
+    #quy-tac-bon-phan .lesson-dark-visual,
+    #quy-tac-bon-phan .lesson-dark-visual h3,
+    #quy-tac-bon-phan .lesson-dark-visual .section-kicker {
+      color: var(--forest);
+    }
+    #quy-tac-bon-phan .lesson-dark-visual {
+      border-top-color: rgba(24, 62, 50, .2);
+      padding: 2rem 0 0;
+      background: transparent;
+    }
+    #quy-tac-bon-phan .lesson-dark-visual .section-kicker {
+      color: #536057;
+      font-size: .9rem;
+      letter-spacing: .12em;
+    }
+    #quy-tac-bon-phan .decision-flow strong,
+    #quy-tac-bon-phan .dose-flow strong,
+    #quy-tac-bon-phan .fertilizer-timeline strong {
+      color: #183e32;
+    }
+    #quy-tac-bon-phan .decision-flow span,
+    #quy-tac-bon-phan .fertilizer-timeline span,
+    #quy-tac-bon-phan .dose-flow__impact strong {
+      color: #52713c;
+    }
+    #quy-tac-bon-phan .dose-flow span,
+    #quy-tac-bon-phan .fertilizer-timeline small {
+      color: #46534a;
+    }
+    #quy-tac-bon-phan .decision-flow > div,
+    #quy-tac-bon-phan .dose-flow > div,
+    #quy-tac-bon-phan .fertilizer-timeline > div {
+      border-color: rgba(24, 62, 50, .14);
+      background: #f7f8f1;
+    }
+    #quy-tac-bon-phan .decision-flow > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 48px auto;
+      align-items: center;
+      gap: .45rem;
+      min-height: 126px;
+      padding: .75rem .65rem;
+    }
+    #quy-tac-bon-phan .fertilizer-step-art {
+      display: grid;
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: center;
+      width: 42px;
+      height: 42px;
+      color: #52713c;
+    }
+    #quy-tac-bon-phan .decision-flow strong {
+      grid-column: 1 / -1;
+      align-self: start;
+      color: #183e32;
+      font-size: .82rem;
+      line-height: 1.4;
+      text-align: center;
+    }
+    #quy-tac-bon-phan .fertilizer-guide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      border-color: rgba(24, 62, 50, .18);
+    }
+    #quy-tac-bon-phan .fertilizer-guide-title {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      color: #526e3e;
+      font-size: .64rem;
+      line-height: 1.5;
+    }
+    #quy-tac-bon-phan .fertilizer-guide-title svg {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
+      color: #668d4d;
+    }
+    #quy-tac-bon-phan .dose-flow > div,
+    #quy-tac-bon-phan .fertilizer-timeline > div {
+      display: flex;
+      min-height: 156px;
+      flex-direction: column;
+      align-items: center;
+      padding: .7rem .55rem;
+      text-align: center;
+    }
+    #quy-tac-bon-phan .fertilizer-card-art {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto .45rem;
+      color: #52713c;
+    }
+    #quy-tac-bon-phan .dose-flow strong,
+    #quy-tac-bon-phan .fertilizer-timeline strong {
+      margin-top: 0;
+      font-size: .82rem;
+      line-height: 1.35;
+    }
+    #quy-tac-bon-phan .fertilizer-timeline strong {
+      display: flex;
+      min-height: 2.7em;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #quy-tac-bon-phan .dose-flow span,
+    #quy-tac-bon-phan .fertilizer-timeline small {
+      margin-top: .3rem;
+      font-size: .68rem;
+      line-height: 1.45;
+    }
+    #quy-tac-bon-phan .fertilizer-timeline small {
+      flex: 1;
+    }
+    #quy-tac-bon-phan .decision-flow > div:not(:last-child)::after,
+    #quy-tac-bon-phan .dose-flow > div:not(:last-child)::after {
+      color: #648149;
+    }
+    #quy-tac-bon-phan .dose-flow__impact {
+      border-color: rgba(82, 113, 60, .55) !important;
+    }
+    #quy-tac-bon-phan .dose-flow__impact {
+      background: #eaf1e2 !important;
+    }
+    @media (max-width: 639px) {
+      #quy-tac-bon-phan .lesson-dark-visual {
+        padding: 1.25rem 0 0;
+      }
+      #quy-tac-bon-phan .fertilizer-botanical {
+        top: 275px;
+        left: -145px;
+        opacity: .35;
+      }
+      #quy-tac-bon-phan .fertilizer-botanical-right {
+        right: -78px;
+        opacity: .18;
+      }
+      #quy-tac-bon-phan .fertilizer-botanical-right--lower {
+        right: -28px;
+        bottom: 112px;
+        opacity: .16;
+      }
+      #quy-tac-bon-phan .fertilizer-meadow {
+        height: 95px;
+      }
+      #quy-tac-bon-phan .fertilizer-principle {
+        grid-template-columns: 30px 46px minmax(0, 1fr);
+        gap: .65rem;
+      }
+      #quy-tac-bon-phan .principle-art {
+        width: 44px;
+        height: 44px;
+      }
+      #quy-tac-bon-phan .principle-art svg {
+        width: 29px;
+        height: 29px;
+      }
+      #quy-tac-bon-phan .fertilizer-guide-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+    }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      #quy-tac-bon-phan .fertilizer-guide-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .method-triad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .65rem;
+    }
+    #bien-phap {
+      position: relative;
+      isolation: isolate;
+      padding-bottom: 10rem;
+      background: #f5f7ed;
+    }
+    #bien-phap .method-background {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #bien-phap .method-background::before {
+      position: absolute;
+      top: -8rem;
+      right: -7rem;
+      width: 25rem;
+      height: 22rem;
+      border-radius: 0 0 0 65%;
+      background: #e8f0dc;
+      content: '';
+    }
+    #bien-phap .method-content {
+      position: relative;
+      z-index: 1;
+    }
+    #bien-phap .method-landscape {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      opacity: .92;
+    }
+    #bien-phap .method-foliage {
+      position: absolute;
+      width: 14rem;
+      height: 14rem;
+      opacity: .3;
+    }
+    #bien-phap .method-foliage--top {
+      top: -2.5rem;
+      right: -3.25rem;
+      width: 13rem;
+      height: 13rem;
+      opacity: .34;
+      transform: rotate(7deg);
+    }
+    #bien-phap .method-foliage--left {
+      bottom: 4.5rem;
+      left: -5rem;
+      transform: rotate(190deg);
+    }
+    #bien-phap .method-foliage--right {
+      right: -4rem;
+      bottom: 3.5rem;
+      width: 11rem;
+      height: 11rem;
+      opacity: .24;
+      transform: scaleX(-1) rotate(15deg);
+    }
+    #bien-phap .method-landscape,
+    #bien-phap .method-foliage {
+      display: block;
+    }
+    .method-triad p {
+      margin: 0;
+      color: #536057;
+      font-size: .82rem;
+      line-height: 1.55;
+    }
+    .method-triad span {
+      display: block;
+      margin-bottom: .25rem;
+      color: #52713c;
+      font: 700 .72rem 'DM Sans', sans-serif;
+      letter-spacing: 0;
+    }
+    #method-list {
+      display: grid;
+      align-content: stretch;
+      gap: .7rem;
+      padding-block: .8rem;
+    }
+    .method-feature-photo {
+      border-radius: 1.15rem;
+      box-shadow: 0 12px 30px rgba(24, 62, 50, .1);
+    }
+    .method-card {
+      display: grid;
+      min-width: 0;
+      min-height: 9.2rem;
+      align-content: center;
+      border: 1px solid rgba(82, 113, 60, .2);
+      border-radius: 1rem;
+      padding: .85rem 1rem;
+      background: #fbfcf8;
+      box-shadow: 0 5px 18px rgba(24, 62, 50, .045);
+    }
+    .method-card__header {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: .7rem;
+    }
+    .method-card__number {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #e5efd9;
+      color: #52713c;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .method-card__title-row {
+      display: flex;
+      min-width: 0;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+    }
+    .method-card__title {
+      margin: 0;
+      color: var(--forest);
+      font: 600 1.2rem/1.2 'Playfair Display', Georgia, serif;
+    }
+    .method-card__tag {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: .3rem .6rem;
+      background: #e7f1dc;
+      color: #52713c;
+      font: 600 .58rem/1.2 'DM Mono', monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    #bien-phap .method-triad {
+      margin-top: .65rem;
+    }
+    #bien-phap .method-triad p {
+      min-width: 0;
+      border-left: 1px solid rgba(24, 62, 50, .12);
+      padding-left: .7rem;
+      font-size: .79rem !important;
+      line-height: 1.45;
+    }
+    #bien-phap .method-triad p:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    #bien-phap .method-triad span {
+      font-size: .72rem !important;
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #bien-phap .method-card {
+        padding: .72rem .75rem;
+      }
+      #bien-phap .method-card__header {
+        gap: .55rem;
+      }
+      #bien-phap .method-card__number {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+      #bien-phap .method-card__title {
+        font-size: 1rem;
+      }
+      #bien-phap .method-card__tag {
+        padding: .25rem .4rem;
+        font-size: .52rem;
+      }
+      #bien-phap .method-triad {
+        gap: .35rem;
+      }
+      #bien-phap .method-triad p {
+        padding-left: .4rem;
+        font-size: .66rem !important;
+      }
+      #bien-phap .method-triad span {
+        font-size: .62rem !important;
+      }
+      #bien-phap .method-flow,
+      #bien-phap .hydro-flow {
+        gap: .25rem;
+      }
+      #bien-phap .method-flow span,
+      #bien-phap .hydro-flow span {
+        padding: .45rem .25rem;
+        font-size: .58rem !important;
+      }
+      #bien-phap .method-flow b,
+      #bien-phap .hydro-flow b {
+        font-size: .58rem;
+      }
+      #bien-phap .crop-compare {
+        gap: .4rem;
+      }
+      #bien-phap .crop-compare p {
+        padding: .45rem;
+      }
+      #bien-phap .crop-compare span {
+        font-size: .58rem !important;
+      }
+      #bien-phap .crop-compare strong {
+        font-size: 1rem;
+      }
+      #bien-phap .crop-compare small {
+        font-size: .65rem !important;
+      }
+    }
+    .method-flow,
+    .hydro-flow {
+      display: grid;
+      align-items: center;
+      gap: .5rem;
+      color: var(--forest);
+    }
+    .method-flow {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .hydro-flow {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    .method-flow span,
+    .hydro-flow span {
+      position: relative;
+      min-width: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .6rem;
+      padding: .7rem .55rem;
+      background: #f4f7ef;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.35;
+      overflow-wrap: normal;
+      text-align: center;
+    }
+    .method-flow b,
+    .hydro-flow b {
+      color: #82905d;
+      font-size: 1rem;
+    }
+    .crop-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .crop-compare p {
+      margin: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .6rem;
+      padding: .7rem;
+      background: #f4f7ef;
+    }
+    .crop-compare span,
+    .crop-compare strong,
+    .crop-compare small { display: block; }
+    .crop-compare span {
+      color: #82905d;
+      font: 500 .65rem 'DM Mono', monospace;
+      text-transform: uppercase;
+    }
+    .crop-compare strong {
+      margin-top: .3rem;
+      color: var(--forest);
+      font: 600 1.3rem 'Playfair Display', Georgia, serif;
+    }
+    .crop-compare small {
+      margin-top: .2rem;
+      color: #747d70;
+      font-size: .9rem;
+      line-height: 1.4;
+    }
+    .method-visuals > div {
+      min-width: 0;
+      border: 1px solid rgba(24, 62, 50, .14);
+      border-radius: .75rem;
+      padding: 1rem;
+      background: #fbfcf8;
+    }
+    .classroom-prompt {
+      border-top: 1px solid rgba(24, 62, 50, .15);
+      padding: 1rem 0;
+    }
+    .classroom-prompt summary {
+      cursor: pointer;
+      color: var(--forest);
+      font-size: .92rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .classroom-prompt p {
+      margin: .65rem 0 0;
+      color: #536057;
+      font-size: .84rem;
+      line-height: 1.6;
+    }
+    main .lesson-flow__number,
+    main .lesson-outcomes span,
+    main .decision-flow span,
+    main .fertilizer-timeline span,
+    main .symptom-cue strong,
+    main .symptom-cue p span,
+    main .ion-exchange__label,
+    main .method-triad span,
+    main .crop-compare span,
+    main .method-flow span,
+    main .hydro-flow span,
+    main .crop-compare small {
+      font-size: 16px !important;
+      line-height: 1.45;
+    }
+    main figure figcaption,
+    main .lesson-note,
+    main .classroom-prompt summary,
+    main .classroom-prompt p,
+    #hoi-dap [style*="font-size: 11px"] {
+      font-size: 16px !important;
+      line-height: 1.5;
+    }
+    .chat-scroll {
+      scrollbar-color: var(--scrollbar-thumb) transparent;
+      scrollbar-width: thin;
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      border-color: transparent;
+    }
+    .chat-bubble { animation: bubble-in .24s ease-out both; }
+    #chat-messages > .chat-user-bubble,
+    .chat-user-bubble {
+      margin-left: auto;
+      background-color: #0d9488 !important;
+      color: #ffffff !important;
+    }
+    .chat-user-bubble * { color: #ffffff !important; }
+    .chat-assistant-bubble {
+      color: #183e32;
+      background-color: #eff0e7;
+    }
+    .chat-assistant-bubble :is(h1, h2, h3, h4) {
+      margin: .75rem 0 .35rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .chat-assistant-bubble h1 { font-size: 1.125rem; }
+    .chat-assistant-bubble h2 { font-size: 1rem; }
+    .chat-assistant-bubble :is(h3, h4) { font-size: .875rem; }
+    .chat-assistant-bubble :is(h1, h2, h3, h4):first-child { margin-top: 0; }
+    .chat-assistant-bubble .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .history-session-item,
+    .history-session-item * {
+      color: #1a202c !important;
+    }
+    .history-session-item[aria-current="true"] {
+      background-color: #e5efe9 !important;
+    }
+    .history-row .history-actions { opacity: 0; pointer-events: none; }
+    .history-row:hover .history-actions,
+    .history-row:focus-within .history-actions,
+    .history-row.menu-open .history-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    @media (hover: none) {
+      .history-row .history-actions {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+    .history-menu {
+      position: fixed;
+      z-index: 1000;
+      width: 208px;
+      padding: 4px;
+      border: 1px solid #d6d9ce;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 14px 32px rgba(16, 47, 38, .24), 0 3px 8px rgba(16, 47, 38, .12);
+    }
+    @keyframes bubble-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .nav-link { position: relative; white-space: nowrap; }
+    .nav-link::after {
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      left: 0;
+      height: 1px;
+      background: var(--forest);
+      content: '';
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+    .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+    .principle-number { font-feature-settings: 'tnum'; }
+    html[data-theme='dark'] {
+      color-scheme: dark;
+      --paper: #07111f;
+      --ink: #f8fafc;
+      --line: rgba(148, 163, 184, .24);
+      --scrollbar-track: #111a2c;
+      --scrollbar-thumb: #7563a8;
+      --scrollbar-thumb-hover: #a78bfa;
+    }
+    html[data-theme='dark'] body {
+      background: transparent;
+    }
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    html[data-theme='dark'] #starfield {
+      opacity: 1;
+      visibility: visible;
+    }
+    .twinkle-star {
+      position: absolute;
+      left: var(--star-x);
+      top: var(--star-y);
+      width: var(--star-size);
+      height: var(--star-size);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px 1px rgba(191, 219, 254, .45);
+      opacity: var(--star-min-opacity);
+      animation: twinkle var(--star-duration) ease-in-out var(--star-delay) infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--star-min-opacity); }
+      50% { opacity: var(--star-max-opacity); }
+    }
+    html[data-theme='dark'] .nav-glass {
+      background: rgba(7, 17, 31, .92);
+    }
+    html[data-theme='dark'] .hero-grid {
+      background-image: none;
+    }
+    html[data-theme='dark'] [class~='bg-cream'] {
+      background-color: transparent !important;
+    }
+    html[data-theme='dark'] [class~='bg-white'],
+    html[data-theme='dark'] [class~='bg-[#fbfaf6]'],
+    html[data-theme='dark'] [class~='bg-[#e5efe9]'],
+    html[data-theme='dark'] .history-menu {
+      background-color: #122238 !important;
+    }
+    html[data-theme='dark'] [class~='bg-forest/5'],
+    html[data-theme='dark'] [class~='bg-forest/10'] {
+      background-color: rgba(148, 163, 184, .12) !important;
+    }
+    html[data-theme='dark'] [class*='text-forest'],
+    html[data-theme='dark'] [class*='text-cream'],
+    html[data-theme='dark'] [class*='text-slate-'],
+    html[data-theme='dark'] [class*='text-stone-'],
+    html[data-theme='dark'] [class*='text-emerald-'] {
+      color: #f1f5f9 !important;
+    }
+    html[data-theme='dark'] [class*='text-stone-500'],
+    html[data-theme='dark'] [class*='text-stone-600'],
+    html[data-theme='dark'] [class*='text-slate-500'],
+    html[data-theme='dark'] [class*='text-slate-600'] {
+      color: #cbd5e1 !important;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang {
+      background-color: #171827 !important;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .overflow-x-auto > .grid:first-child {
+      background: #343149;
+      color: #f1edff;
+      border-color: #4a4762;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .table-row,
+    html[data-theme='dark'] #dinh-duong-khoang .table-row:nth-child(even) {
+      background: #222233;
+      border-color: #3c3a50;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .table-row:hover {
+      background: #302e45;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow__step,
+    html[data-theme='dark'] #dinh-duong-khoang .symptom-cue,
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-outcomes p,
+    html[data-theme='dark'] #dinh-duong-khoang .ion-exchange {
+      border-color: rgba(196, 181, 253, .28);
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow__step strong,
+    html[data-theme='dark'] #dinh-duong-khoang .symptom-cue p,
+    html[data-theme='dark'] #dinh-duong-khoang .symptom-cue strong,
+    html[data-theme='dark'] #dinh-duong-khoang .nutrient-movement,
+    html[data-theme='dark'] #dinh-duong-khoang .ion-exchange strong {
+      color: #e8e5f5;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow__number,
+    html[data-theme='dark'] #dinh-duong-khoang .symptom-cue__mark,
+    html[data-theme='dark'] #dinh-duong-khoang .nutrient-movement b {
+      color: #c4b5fd;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-note {
+      border-color: #b7a4d6;
+      background: rgba(116, 92, 146, .2);
+      color: #e5dcef;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .ion-exchange__label,
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-photo figcaption {
+      color: #b7b4c9;
+    }
+    html[data-theme='dark'] #dinh-duong-khoang .lesson-flow__step--accent strong,
+    html[data-theme='dark'] #dinh-duong-khoang .ion-exchange__final strong {
+      color: #d8d1ec;
+    }
+    html[data-theme='dark'] .classroom-prompt {
+      border-color: rgba(148, 163, 184, .28);
+    }
+    html[data-theme='dark'] .classroom-prompt summary,
+    html[data-theme='dark'] .classroom-prompt p {
+      color: #e2e8f0;
+    }
+    .ecosystem-strip {
+      background-color: #eeece2;
+      border-color: rgba(24, 62, 50, .1);
+    }
+    .ecosystem-strip__content { color: rgba(24, 62, 50, .8); }
+    .ecosystem-strip__track {
+      width: max-content;
+    }
+    #van-dung .practice-surface {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #f3f7eb;
+    }
+    #van-dung .practice-background {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #van-dung .practice-background::before {
+      position: absolute;
+      top: -8rem;
+      right: -7rem;
+      width: 28rem;
+      height: 24rem;
+      border-radius: 0 0 0 70%;
+      background: #e5efd9;
+      content: "";
+    }
+    #van-dung .practice-leaves {
+      position: absolute;
+      width: 15rem;
+      height: 15rem;
+      color: #638b4d;
+      opacity: .14;
+    }
+    #van-dung .practice-leaves--top {
+      top: -2.5rem;
+      right: -2rem;
+      transform: rotate(12deg);
+    }
+    #van-dung .practice-leaves--bottom {
+      bottom: 3.8rem;
+      left: -3.2rem;
+      width: 17rem;
+      height: 17rem;
+      transform: rotate(-18deg);
+    }
+    #van-dung .practice-landscape {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 145px;
+      color: #7e9c60;
+      opacity: .8;
+    }
+    #van-dung .practice-content {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 10rem;
+    }
+    #van-dung > .mx-auto {
+      max-width: none;
+    }
+    #van-dung .practice-content > .grid:first-child {
+      grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+      align-items: start;
+    }
+    #van-dung .section-kicker::before {
+      display: inline-block;
+      width: .58rem;
+      height: .58rem;
+      margin-right: .55rem;
+      border-radius: 50%;
+      background: #71994e;
+      content: "";
+    }
+    #van-dung #case-list {
+      display: grid;
+      align-content: start;
+      gap: .55rem;
+    }
+    #van-dung .case-question {
+      overflow: hidden;
+      border: 1px solid rgba(43, 82, 52, .15);
+      border-radius: .85rem;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: 0 4px 14px rgba(34, 65, 38, .035);
+    }
+    #van-dung .case-question__summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .7rem .85rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    #van-dung .case-question__summary::-webkit-details-marker {
+      display: none;
+    }
+    #van-dung .case-question__content {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: .75rem;
+    }
+    #van-dung .case-question__number {
+      display: grid;
+      flex: 0 0 2rem;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border-radius: 50%;
+      background: #e6efd9;
+      color: #52743e;
+      font: 600 .65rem 'DM Mono', monospace;
+    }
+    #van-dung .case-question__text {
+      color: #244b38;
+      font-size: .82rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    #van-dung .case-question__toggle {
+      display: grid;
+      flex: 0 0 1.65rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      place-items: center;
+      border-radius: 50%;
+      background: #edf3e6;
+      color: #47733e;
+      font-size: 1rem;
+      transition: transform .2s ease;
+    }
+    #van-dung .case-question[open] .case-question__toggle {
+      transform: rotate(45deg);
+    }
+    #van-dung .case-question__answer {
+      margin: 0 .9rem .9rem 3.6rem;
+      color: #59685a;
+      font-size: .76rem;
+      line-height: 1.55;
+    }
+    #van-dung .classroom-practice {
+      margin-top: 2.5rem;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 1rem;
+      border: 0;
+      padding-top: 0;
+    }
+    #van-dung .classroom-panel,
+    #van-dung .practice-guidance {
+      min-width: 0;
+      border: 1px solid rgba(43, 82, 52, .15);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, .83);
+      box-shadow: 0 8px 24px rgba(34, 65, 38, .055);
+    }
+    #van-dung .classroom-panel {
+      padding: 1.1rem 1.2rem;
+    }
+    #van-dung .classroom-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      border-radius: 999px;
+      background: #edf3e5;
+      padding: .4rem .7rem;
+      color: #547343;
+      font: 600 .58rem 'DM Mono', monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    #van-dung .classroom-eyebrow svg,
+    #van-dung .practice-photo__caption svg {
+      flex: 0 0 auto;
+      width: 1rem;
+      height: 1rem;
+    }
+    #van-dung .classroom-panel h3,
+    #van-dung .practice-guidance h3 {
+      color: #244b38;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      line-height: 1.25;
+    }
+    #van-dung .classroom-prompts {
+      margin-top: .75rem;
+    }
+    #van-dung .classroom-prompt {
+      border-color: rgba(43, 82, 52, .13);
+      padding: .7rem 0;
+    }
+    #van-dung .classroom-prompt summary {
+      color: #314b39;
+      font-size: .79rem !important;
+      line-height: 1.45 !important;
+    }
+    #van-dung .classroom-prompt p {
+      color: #657164;
+      font-size: .75rem !important;
+      line-height: 1.5 !important;
+    }
+    #van-dung .practice-guidance {
+      padding: 1.1rem;
+    }
+    #van-dung .practice-guidance__header {
+      margin: -1.1rem -1.1rem .9rem;
+      border-radius: 1rem 1rem .7rem .7rem;
+      background: #e7f0dc;
+      padding: .9rem 1rem;
+    }
+    #van-dung .practice-guidance__header .section-kicker {
+      color: #597448;
+    }
+    #van-dung .practice-guidance h3 {
+      margin-top: .45rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    }
+    #van-dung .practice-guidance__intro {
+      margin: 0;
+      color: #59685a;
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+    #van-dung .practice-guidance__steps {
+      display: grid;
+      gap: .55rem;
+      margin: .85rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    #van-dung .practice-guidance__steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      border: 1px solid rgba(43, 82, 52, .12);
+      border-radius: .7rem;
+      background: rgba(255, 255, 255, .72);
+      padding: .6rem .7rem;
+    }
+    #van-dung .practice-guidance__marker {
+      flex: 0 0 .45rem;
+      width: .45rem;
+      height: .45rem;
+      margin-top: .34rem;
+      border-radius: 50%;
+      background: #6d914f;
+    }
+    #van-dung .practice-guidance__steps strong {
+      display: block;
+      color: #314b39;
+      font-size: .74rem;
+      line-height: 1.4;
+    }
+    #van-dung .practice-guidance__steps p {
+      margin: .15rem 0 0;
+      color: #657164;
+      font-size: .7rem;
+      line-height: 1.45;
+    }
+    #van-dung .practice-guidance__note {
+      margin: .8rem 0 0;
+      border-top: 1px solid rgba(43, 82, 52, .13);
+      padding-top: .65rem;
+      color: #557348;
+      font-size: .7rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    #van-dung .practice-photo {
+      position: relative;
+      overflow: hidden;
+      margin-top: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 12px 30px rgba(34, 65, 38, .13);
+    }
+    #van-dung .practice-photo img {
+      height: clamp(220px, 30vw, 360px);
+      object-position: center 54%;
+    }
+    #van-dung .practice-photo__overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: .8rem;
+      margin: 0;
+      background: linear-gradient(180deg, rgba(13, 35, 25, 0) 28%, rgba(13, 35, 25, .68) 100%);
+      padding: 1.2rem 1.4rem;
+      color: #fff;
+    }
+    #van-dung .practice-photo__quote {
+      max-width: 32rem;
+      margin: 0;
+      color: #fff;
+      font: italic 600 clamp(1.35rem, 2.6vw, 2rem)/1.15 'Playfair Display', Georgia, serif;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, .18);
+    }
+    #van-dung .practice-photo__caption {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      margin: 0;
+      border-radius: 999px;
+      background: rgba(250, 250, 242, .94);
+      padding: .45rem .7rem;
+      color: #35583d;
+      font-size: .7rem !important;
+      line-height: 1.35 !important;
+    }
+    #van-dung .practice-photo__caption svg {
+      color: #5d8a43;
+    }
+    @media (max-width: 767px) {
+      #van-dung .practice-content {
+        padding-bottom: 7rem;
+      }
+      #van-dung .practice-landscape {
+        height: 105px;
+      }
+      #van-dung .practice-content > .grid:first-child,
+      #van-dung .classroom-practice {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #van-dung .classroom-panel,
+      #van-dung .practice-guidance {
+        padding: 1rem;
+      }
+      #van-dung .practice-guidance__header {
+        margin: -1rem -1rem .75rem;
+      }
+      #van-dung .practice-photo__overlay {
+        gap: .55rem;
+        padding: 1rem;
+      }
+    }
+    html[data-theme='dark'] #van-dung .practice-surface {
+      background: #17231b;
+    }
+    html[data-theme='dark'] #van-dung .practice-background::before {
+      background: #223327;
+    }
+    html[data-theme='dark'] #van-dung .practice-leaves {
+      color: #a7c58c;
+      opacity: .1;
+    }
+    html[data-theme='dark'] #van-dung .practice-landscape {
+      color: #799666;
+    }
+    html[data-theme='dark'] #van-dung .case-question,
+    html[data-theme='dark'] #van-dung .classroom-panel,
+    html[data-theme='dark'] #van-dung .practice-guidance,
+    html[data-theme='dark'] #van-dung .practice-guidance__steps li {
+      border-color: rgba(193, 214, 178, .2);
+      background: rgba(31, 45, 35, .92);
+    }
+    html[data-theme='dark'] #van-dung .case-question__number,
+    html[data-theme='dark'] #van-dung .case-question__toggle,
+    html[data-theme='dark'] #van-dung .classroom-eyebrow {
+      background: #2a3d2c;
+      color: #c4d9ae;
+    }
+    html[data-theme='dark'] #van-dung .case-question__text,
+    html[data-theme='dark'] #van-dung .classroom-panel h3,
+    html[data-theme='dark'] #van-dung .practice-guidance h3,
+    html[data-theme='dark'] #van-dung .classroom-prompt summary,
+    html[data-theme='dark'] #van-dung .practice-guidance__steps strong {
+      color: #e1ead9;
+    }
+    html[data-theme='dark'] #van-dung .case-question__answer,
+    html[data-theme='dark'] #van-dung .classroom-prompt p,
+    html[data-theme='dark'] #van-dung .practice-guidance__intro,
+    html[data-theme='dark'] #van-dung .practice-guidance__steps p {
+      color: #c0cdbb;
+    }
+    html[data-theme='dark'] #van-dung .practice-guidance__header {
+      background: #2a3d2c;
+    }
+    html[data-theme='dark'] #van-dung .practice-guidance__header .section-kicker {
+      color: #c4d9ae;
+    }
+    html[data-theme='dark'] #van-dung .practice-guidance__note {
+      color: #c4d9ae;
+    }
+    html[data-theme='dark'] #van-dung .practice-photo__caption {
+      background: rgba(24, 38, 28, .94);
+      color: #e1ead9;
+      animation: lesson-marquee 28s linear infinite;
+    }
+    .ecosystem-strip:hover .ecosystem-strip__track { animation-play-state: paused; }
+    @keyframes lesson-marquee { to { transform: translateX(-50%); } }
+    .ecosystem-star {
+      display: inline-block;
+      color: #65831d;
+      animation: star-sparkle 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .ecosystem-star:nth-of-type(2) { animation-delay: .45s; }
+    .ecosystem-star:nth-of-type(4) { animation-delay: .9s; }
+    .ecosystem-star:nth-of-type(6) { animation-delay: 1.35s; }
+    html[data-theme='dark'] .ecosystem-strip {
+      background-color: #030712 !important;
+      border-color: rgba(148, 163, 184, .22) !important;
+    }
+    html[data-theme='dark'] .ecosystem-strip__content { color: #f1f5f9 !important; }
+    html[data-theme='dark'] .ecosystem-star { color: #d7e86b !important; }
+    html.theme-color-transition,
+    html.theme-color-transition body,
+    html.theme-color-transition body .theme-transition-target {
+      transition-property: color, background-color, border-color, fill, stroke;
+      transition-duration: .75s;
+      transition-timing-function: cubic-bezier(.2, .65, .3, 1);
+    }
+    html.theme-color-transition .theme-switch,
+    html.theme-color-transition .theme-switch * {
+      transition-property: color, background-color, border-color, fill, stroke, box-shadow, transform, left, bottom, top;
+      transition-duration: .5s;
+      transition-timing-function: var(--transition);
+    }
+    @keyframes star-sparkle {
+      0%, 100% { opacity: .55; transform: scale(.82) rotate(-12deg); filter: drop-shadow(0 0 0 transparent); }
+      50% { opacity: 1; transform: scale(1.2) rotate(12deg); filter: drop-shadow(0 0 6px currentColor); }
+    }
+    html[data-theme='dark'] [class*='text-lime'] {
+      color: #d7e86b !important;
+    }
+    html[data-theme='dark'] [class*='border-forest/'],
+    html[data-theme='dark'] [class*='border-stone-'],
+    html[data-theme='dark'] [class*='border-slate-'],
+    html[data-theme='dark'] [class*='border-cream/'] {
+      border-color: rgba(148, 163, 184, .28) !important;
+    }
+    html[data-theme='dark'] input,
+    html[data-theme='dark'] textarea {
+      background-color: #122238;
+      border-color: #475569;
+      color: #f8fafc;
+    }
+    html[data-theme='dark'] input::placeholder,
+    html[data-theme='dark'] textarea::placeholder {
+      color: #94a3b8;
+    }
+    html[data-theme='dark'] .chat-assistant-bubble {
+      color: #e2e8f0;
+      background-color: #1e3048;
+    }
+    html[data-theme='dark'] .history-session-item,
+    html[data-theme='dark'] .history-session-item * {
+      color: #e2e8f0 !important;
+    }
+    html[data-theme='dark'] .history-session-item[aria-current='true'] {
+      background-color: #1e3a34 !important;
+    }
+    #hoi-dap {
+      position: relative;
+      isolation: isolate;
+    }
+    #hoi-dap > .mx-auto {
+      position: relative;
+      z-index: 1;
+    }
+    #hoi-dap::before,
+    #hoi-dap::after {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      content: '';
+      opacity: 0;
+      transition: opacity .5s ease;
+    }
+    #hoi-dap::before {
+      background:
+        radial-gradient(ellipse at 76% 24%, rgba(168, 85, 247, .28), transparent 42%),
+        radial-gradient(ellipse at 16% 82%, rgba(99, 102, 241, .32), transparent 44%),
+        linear-gradient(128deg, #100c24 0%, #1a1038 48%, #10172f 100%);
+    }
+    #hoi-dap::after {
+      background-image:
+        radial-gradient(1px 1px at 7% 18%, rgba(255, 255, 255, .95) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 19% 67%, rgba(216, 180, 254, .9) 50%, transparent 100%),
+        radial-gradient(1px 1px at 37% 31%, rgba(255, 255, 255, .85) 50%, transparent 100%),
+        radial-gradient(1px 1px at 58% 78%, rgba(196, 181, 253, .85) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 74% 13%, rgba(255, 255, 255, .9) 50%, transparent 100%),
+        radial-gradient(1px 1px at 91% 54%, rgba(216, 180, 254, .9) 50%, transparent 100%);
+      background-size: 100% 100%;
+      animation: ai-stars-twinkle 4s ease-in-out infinite alternate;
+    }
+    html[data-theme='dark'] #hoi-dap::before,
+    html[data-theme='dark'] #hoi-dap::after {
+      opacity: 1;
+    }
+    html[data-theme='dark'] #hoi-dap .section-kicker,
+    html[data-theme='dark'] #hoi-dap h2,
+    html[data-theme='dark'] #hoi-dap h3,
+    html[data-theme='dark'] #hoi-dap [class*='text-forest'] {
+      color: #f5f3ff !important;
+    }
+    html[data-theme='dark'] #hoi-dap p,
+    html[data-theme='dark'] #hoi-dap [class*='text-stone-'],
+    html[data-theme='dark'] #hoi-dap [class*='text-[#71814c]'] {
+      color: #d8d1ec !important;
+    }
+    html[data-theme='dark'] #hoi-dap .grid > .reveal:nth-child(2) {
+      border-color: rgba(196, 181, 253, .24) !important;
+      background: linear-gradient(145deg, rgba(35, 24, 65, .94), rgba(17, 24, 50, .96)) !important;
+      box-shadow: 0 22px 70px rgba(5, 4, 20, .38);
+    }
+    html[data-theme='dark'] #hoi-dap .grid > .reveal:nth-child(2) > div:first-child,
+    html[data-theme='dark'] #hoi-dap #history-panel,
+    html[data-theme='dark'] #hoi-dap #key-panel {
+      background-color: rgba(12, 10, 29, .42) !important;
+      border-color: rgba(196, 181, 253, .2) !important;
+    }
+    html[data-theme='dark'] #hoi-dap #chat-messages {
+      background: radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, .12), transparent 72%);
+    }
+    html[data-theme='dark'] #hoi-dap .chat-assistant-bubble {
+      border-color: rgba(196, 181, 253, .2) !important;
+      background-color: rgba(45, 35, 76, .88) !important;
+      color: #f1edff !important;
+    }
+    html[data-theme='dark'] #hoi-dap .suggestion {
+      border-color: rgba(196, 181, 253, .3) !important;
+      color: #e9ddff !important;
+    }
+    @keyframes ai-stars-twinkle {
+      from { opacity: .45; }
+      to { opacity: .95; }
+    }
+    .theme-switch {
+      --toggle-size: 16px;
+      --container-width: 5.625em;
+      --container-height: 2.5em;
+      --container-radius: 6.25em;
+      --container-light-bg: #3d7eae;
+      --container-night-bg: #1d1f2c;
+      --circle-container-diameter: 3.375em;
+      --sun-moon-diameter: 2.125em;
+      --sun-bg: #ecca2f;
+      --moon-bg: #f4f6fa;
+      --spot-color: #959db1;
+      --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+      --stars-color: #fff;
+      --clouds-color: #f3fdff;
+      --back-clouds-color: #aacadf;
+      --transition: .5s cubic-bezier(0, -.02, .4, 1.25);
+      --circle-transition: .3s cubic-bezier(0, -.02, .35, 1.17);
+      position: relative;
+      display: inline-flex;
+      flex-shrink: 0;
+      cursor: pointer;
+      font-size: var(--toggle-size);
+    }
+    .theme-switch, .theme-switch *, .theme-switch *::before, .theme-switch *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-size: var(--toggle-size);
+    }
+    .theme-switch__checkbox {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .theme-switch__container {
+      position: relative;
+      display: block;
+      width: var(--container-width);
+      height: var(--container-height);
+      overflow: hidden;
+      border-radius: var(--container-radius);
+      background-color: var(--container-light-bg);
+      box-shadow: 0 -.062em .062em rgba(0, 0, 0, .25), 0 .062em .125em rgba(255, 255, 255, .94);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .theme-switch__container::before {
+      position: absolute;
+      z-index: 1;
+      content: '';
+      inset: 0;
+      border-radius: var(--container-radius);
+      box-shadow: inset 0 .05em .187em rgba(0, 0, 0, .25);
+      pointer-events: none;
+    }
+    .theme-switch__checkbox:focus-visible + .theme-switch__container {
+      outline: 2px solid #d7e86b;
+      outline-offset: 3px;
+    }
+    .theme-switch__circle-container {
+      position: absolute;
+      top: var(--circle-container-offset);
+      left: var(--circle-container-offset);
+      display: flex;
+      width: var(--circle-container-diameter);
+      height: var(--circle-container-diameter);
+      border-radius: var(--container-radius);
+      background-color: rgba(255, 255, 255, .1);
+      box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, .1), 0 0 0 .625em rgba(255, 255, 255, .1), 0 0 0 1.25em rgba(255, 255, 255, .1);
+      pointer-events: none;
+      transition: var(--circle-transition);
+    }
+    .theme-switch__sun-moon-container {
+      position: relative;
+      z-index: 2;
+      width: var(--sun-moon-diameter);
+      height: var(--sun-moon-diameter);
+      margin: auto;
+      overflow: hidden;
+      border-radius: var(--container-radius);
+      background-color: var(--sun-bg);
+      box-shadow: inset .062em .062em .062em rgba(254, 255, 239, .61), inset 0 -.062em .062em #a1872a;
+      filter: drop-shadow(.062em .125em .125em rgba(0, 0, 0, .25)) drop-shadow(0 .062em .125em rgba(0, 0, 0, .25));
+      transition: var(--transition);
+    }
+    .theme-switch__moon {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateX(100%);
+      border-radius: inherit;
+      background-color: var(--moon-bg);
+      box-shadow: inset .062em .062em .062em rgba(254, 255, 239, .61), inset 0 -.062em .062em #969696;
+      transition: var(--transition);
+    }
+    .theme-switch__spot {
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .theme-switch__spot {
+      position: absolute;
+      top: .75em;
+      left: .312em;
+      width: .75em;
+      height: .75em;
+      border-radius: var(--container-radius);
+      background-color: var(--spot-color);
+      box-shadow: inset 0 .0312em .062em rgba(0, 0, 0, .25);
+    }
+    .theme-switch__spot:nth-of-type(2) {
+      top: .937em;
+      left: 1.375em;
+      width: .375em;
+      height: .375em;
+    }
+    .theme-switch__spot:nth-last-of-type(3) {
+      top: .312em;
+      left: .812em;
+      width: .25em;
+      height: .25em;
+    }
+    .theme-switch__clouds {
+      position: absolute;
+      bottom: -.625em;
+      left: .312em;
+      width: 1.25em;
+      height: 1.25em;
+      border-radius: var(--container-radius);
+      background-color: var(--clouds-color);
+      box-shadow: .937em .312em var(--clouds-color), -.312em -.312em var(--back-clouds-color), 1.437em .375em var(--clouds-color), .5em -.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -.062em var(--back-clouds-color), 2.937em .312em var(--clouds-color), 2em -.312em var(--back-clouds-color), 3.625em -.062em var(--clouds-color), 2.625em 0 var(--back-clouds-color), 4.5em -.312em var(--clouds-color), 3.375em -.437em var(--back-clouds-color), 4.625em -1.75em 0 .437em var(--clouds-color), 4em -.625em var(--back-clouds-color), 4.125em -2.125em 0 .437em var(--back-clouds-color);
+      transition: var(--transition);
+    }
+    .theme-switch__stars-container {
+      position: absolute;
+      top: -100%;
+      left: .312em;
+      width: 2.75em;
+      height: auto;
+      color: var(--stars-color);
+      transition: var(--transition);
+    }
+    .theme-switch__stars-container svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container {
+      background-color: var(--container-night-bg);
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
+      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+    }
+    .theme-switch__circle-container:hover {
+      left: calc(var(--circle-container-offset) + .187em);
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container:hover {
+      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - .187em);
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon {
+      transform: translateX(0);
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__spot {
+      opacity: 1;
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds {
+      bottom: -4.062em;
+    }
+    .theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    @media (max-width: 1279px) {
+      .mobile-panel[data-open="true"] { display: flex; }
+    }
+    @media (max-width: 767px) {
+      :root { --nav-height: 66px; }
+      .hero-photo { min-height: 420px; }
+      .nav-glass > nav > a .leading-tight > span:last-child {
+        display: none;
+      }
+      .nav-glass .theme-switch {
+        --toggle-size: 12px;
+      }
+      .nav-glass #auth-action {
+        display: none;
+      }
+      .lesson-flow,
+      .lesson-flow--compact {
+        grid-template-columns: 1fr;
+      }
+      .lesson-flow__step {
+        padding: .75rem .85rem;
+      }
+      .lesson-flow__step:not(:last-child)::after {
+        position: absolute;
+        display: block;
+        top: auto;
+        right: auto;
+        bottom: -.85rem;
+        left: 50%;
+        transform: translateX(-50%);
+        content: '↓';
+      }
+      .decision-flow {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+      }
+      .decision-flow > div {
+        padding: .75rem .85rem;
+      }
+      .decision-flow > div:not(:last-child)::after {
+        position: absolute;
+        display: block;
+        top: auto;
+        right: auto;
+        bottom: -.78rem;
+        left: 50%;
+        transform: translateX(-50%);
+        content: '↓';
+      }
+      .dose-flow,
+      .fertilizer-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dose-flow {
+        grid-template-columns: 1fr;
+        gap: .75rem;
+      }
+      .dose-flow > div:not(:last-child) {
+        padding-bottom: .8rem;
+      }
+      .dose-flow > div:not(:last-child)::after {
+        top: auto;
+        right: 50%;
+        bottom: -.6rem;
+        transform: translateX(50%);
+        content: '↓';
+      }
+      .method-triad {
+        grid-template-columns: 1fr;
+        gap: .65rem;
+      }
+      #bien-phap .method-card {
+        padding: .8rem .85rem;
+      }
+      #bien-phap .method-card__title-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .4rem;
+      }
+      #bien-phap .method-card__tag {
+        align-self: flex-start;
+      }
+      #bien-phap .method-triad {
+        gap: .45rem;
+      }
+      #bien-phap .method-triad p,
+      #bien-phap .method-triad p:first-child {
+        border-top: 1px solid rgba(24, 62, 50, .1);
+        border-left: 0;
+        padding: .4rem 0 0;
+      }
+      #bien-phap .method-triad p:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+      #bien-phap {
+        padding-bottom: 7rem;
+      }
+      #bien-phap .method-landscape {
+        height: 90px;
+      }
+      #bien-phap .method-foliage--top {
+        top: -1rem;
+        right: -3rem;
+        width: 8rem;
+        height: 8rem;
+      }
+      #bien-phap .method-foliage--left {
+        bottom: 3.5rem;
+        left: -4rem;
+        width: 10rem;
+        height: 10rem;
+      }
+      #bien-phap .method-foliage--right {
+        right: -3rem;
+        bottom: 2rem;
+        width: 7rem;
+        height: 7rem;
+      }
+      .method-flow,
+      .hydro-flow {
+        gap: .45rem;
+      }
+      .method-flow,
+      .hydro-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .method-flow b,
+      .hydro-flow b {
+        justify-self: center;
+        line-height: 1;
+        transform: rotate(90deg);
+      }
+      .ion-exchange > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .15rem;
+      }
+      .ion-exchange__arrow {
+        padding-left: 0;
+        text-align: center;
+      }
+      .lesson-photo--small img { height: 180px; }
+      footer .flex.items-center.gap-5 {
+        flex-wrap: wrap;
+        gap: .75rem 1rem;
+      }
+      footer .mono.ml-2.border-l {
+        margin-left: 0;
+        border-left: 0;
+        padding-left: 0;
+      }
+    }
+    @media (min-width: 1024px) {
+      #dinh-duong-khoang .mt-6.grid {
+        grid-template-columns: .72fr 1.28fr;
+      }
+    }
+    @media (min-width: 768px) {
+      #mobile-auth-action {
+        display: none;
+      }
+    }
+    @media (max-width: 380px) {
+      .nav-glass > nav {
+        padding-right: .75rem;
+        padding-left: .75rem;
+      }
+      .nav-glass > nav > a {
+        gap: .5rem;
+        padding-right: 0;
+      }
+      .nav-glass > nav > a .leading-tight > span:first-child {
+        font-size: 12px !important;
+        letter-spacing: .08em;
+      }
+      .nav-glass .theme-switch { --toggle-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      html.theme-color-transition,
+      html.theme-color-transition body,
+      html.theme-color-transition body .theme-transition-target {
+        transition-duration: .75s !important;
+        transition-timing-function: cubic-bezier(.2, .65, .3, 1) !important;
+      }
+      html.theme-color-transition .theme-switch,
+      html.theme-color-transition .theme-switch * {
+        transition-duration: .5s !important;
+        transition-timing-function: var(--transition) !important;
+      }
+      .theme-switch__container,
+      .theme-switch__circle-container,
+      .theme-switch__sun-moon-container,
+      .theme-switch__moon,
+      .theme-switch__clouds,
+      .theme-switch__stars-container {
+        transition-duration: .5s !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .twinkle-star { animation: none; }
+      .ecosystem-strip__track { animation: none; }
+    }
+
+    /* Muc 1: can chinh ty le va khoi noi dung theo layout tham khao */
+    #khai-niem {
+      padding: 42px 28px 38px !important;
+    }
+    #khai-niem > div {
+      max-width: 1280px;
+    }
+    #khai-niem > div > .mt-6.grid {
+      grid-template-columns: 43% 57% !important;
+      gap: 16px !important;
+      align-items: start;
+      margin-top: 10px !important;
+    }
+    #khai-niem > div > .mt-6.grid > div:first-child {
+      padding-right: 8px;
+    }
+    #khai-niem > div > .mt-6.grid h2 {
+      font-size: 42px !important;
+      line-height: .98 !important;
+    }
+    #khai-niem #concept-definition {
+      max-width: 360px;
+      margin-top: 14px !important;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    #khai-niem #concept-quote {
+      max-width: 350px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    #khai-niem #concept-quote + p,
+    #khai-niem #concept-quote {
+      margin: 0;
+    }
+    #khai-niem #concept-quote {
+      border: 0;
+    }
+    #khai-niem #concept-quote {
+      padding-top: 7px;
+    }
+    #khai-niem .mt-8.border-l-2 {
+      max-width: 350px;
+      margin-top: 12px !important;
+      padding-left: 11px;
+    }
+    #khai-niem .grid.gap-5.sm\:grid-cols-2 {
+      align-self: start;
+      align-items: start;
+      grid-template-columns: repeat(2, minmax(190px, 1fr)) !important;
+      justify-content: start;
+      gap: 16px;
+    }
+    #khai-niem article.rounded-2xl {
+      min-height: 210px;
+      height: auto;
+      padding: 18px 17px !important;
+      border-radius: 13px !important;
+      box-shadow: none;
+    }
+    #khai-niem article.rounded-2xl h3 {
+      margin-top: 3px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+    #khai-niem article.rounded-2xl > p {
+      margin-top: 12px;
+      font-size: 10.5px;
+      line-height: 1.55;
+    }
+    #khai-niem .product-card-heading {
+      gap: 10px;
+    }
+    #khai-niem .product-card-heading .target-icon {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: #174b3b;
+      color: #d8e58b;
+      box-shadow: none;
+    }
+    #khai-niem .target-icon svg {
+      stroke-width: 2.5;
+    }
+
+    #khai-niem > div > .mt-16.border-t {
+      margin-top: 32px !important;
+      padding-top: 34px !important;
+    }
+    #khai-niem > div > .mt-16.border-t h3 {
+      font-size: 30px !important;
+    }
+    #khai-niem > div > .mt-16.border-t .mt-8.flex {
+      margin-top: 22px !important;
+      gap: 10px !important;
+    }
+    #khai-niem > div > .mt-16.border-t .flex.flex-1 {
+      min-height: 112px;
+      padding: 13px 12px 10px !important;
+      border-radius: 9px !important;
+    }
+    #khai-niem > div > .mt-16.border-t .flex.flex-1 p.text-xs {
+      font-size: 12.5px !important;
+      line-height: 1.35;
+    }
+    #khai-niem > div > .mt-16.border-t .flex.flex-1 p.text-\[11px\] {
+      font-size: 11px !important;
+      line-height: 1.45;
+    }
+    #khai-niem .process-card-head .target-icon {
+      width: 27px;
+      height: 27px;
+      background: #edf5e7;
+      border-color: #dce8d4;
+      color: #21814a;
+    }
+
+    #khai-niem > div > .mt-20 {
+      margin-top: 36px !important;
+      padding-top: 38px !important;
+    }
+    #khai-niem > div > .mt-20 .grid.lg\:grid-cols-\[1\.15fr_\.85fr\] {
+      grid-template-columns: 58% 42% !important;
+      gap: 14px !important;
+    }
+    #khai-niem .lesson-flow {
+      gap: 16px;
+      margin-top: 20px !important;
+    }
+    #khai-niem .lesson-flow__step:not(:last-child)::after {
+      right: -9px;
+      transform: translate(50%, -50%);
+      line-height: 1;
+      font-family: 'DM Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      text-shadow: 0 0 1px currentColor;
+    }
+    #khai-niem .lesson-flow__step {
+      min-height: 120px;
+      padding: 11px 9px 10px !important;
+      border-radius: 9px !important;
+    }
+    #khai-niem .lesson-flow__step strong {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    #khai-niem .lesson-flow__step-head .target-icon {
+      width: 29px;
+      height: 29px;
+      background: #edf5e7;
+      border-color: #dce8d4;
+      color: #21814a;
+    }
+    #khai-niem .lesson-photo--small img {
+      height: 150px;
+    }
+    #khai-niem .lesson-outcomes {
+      margin-top: 22px !important;
+      padding-top: 14px !important;
+      gap: 0 !important;
+    }
+    #khai-niem .lesson-outcomes p {
+      min-height: 78px;
+      border-left: 1px solid rgba(24,62,50,.12);
+      border-right: 0;
+      padding: 12px 14px 10px;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+    #khai-niem .lesson-outcomes p .target-icon {
+      width: 26px;
+      height: 26px;
+      background: #edf5e7;
+      border-color: #dce8d4;
+      color: #21814a;
+    }
+
+    @media (max-width: 1023px) {
+      #dinh-duong-khoang .mt-6.grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 1.75rem;
+      }
+      #dinh-duong-khoang .mt-16.grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #dinh-duong-khoang .lesson-photo--small img {
+        height: 190px;
+      }
+      #khai-niem {
+        padding: 34px 24px 34px !important;
+      }
+      #khai-niem > div > .mt-6.grid,
+      #khai-niem > div > .mt-20 .grid.lg\:grid-cols-\[1\.15fr_\.85fr\] {
+        grid-template-columns: 1fr !important;
+      }
+      #khai-niem .grid.gap-5.sm\:grid-cols-2 {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #khai-niem article.rounded-2xl {
+        width: 100%;
+        height: auto !important;
+        min-height: 170px;
+      }
+      #khai-niem .lesson-flow {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: .75rem !important;
+      }
+      #khai-niem .lesson-flow__step:not(:last-child)::after {
+        top: auto;
+        right: auto;
+        bottom: -.85rem;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    @media (max-width: 640px) {
+      #khai-niem > div > .mt-6.grid h2 {
+        font-size: clamp(2rem, 8vw, 2.35rem) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="starfield" aria-hidden="true"></div>
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-forest/10 nav-glass">
+  <nav class="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12" aria-label="Điều hướng chính">
+    
+    <!-- Logo & Brand (shrink-0 giữ nguyên vị trí) -->
+    <a href="#tong-quan" class="group flex shrink-0 items-center gap-3 pr-4" aria-label="Sinh học 11 Bài 1 — về đầu trang">
+      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest text-lime">
+        <svg viewBox="0 0 24 24" fill="none" class="h-[19px] w-[19px]" aria-hidden="true"><path d="M19.5 4.5C11 4.5 5 7.5 5 13.1c0 2.7 1.9 4.4 4.5 4.4 5.4 0 8.6-6.1 10-13Z" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 21c2.5-5.5 6-8 11-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="leading-tight">
+        <span class="block text-[11px] font-bold uppercase tracking-[.18em] text-forest">Sinh học 11</span>
+        <span class="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-[.19em] text-stone-500">Bài 1 · Nông nghiệp sạch</span>
+      </span>
+    </a>
+
+    <!-- Menu Laptop lớn/Desktop (Chỉ hiển thị từ 2xl - 1536px) -->
+    <div class="hidden items-center justify-center gap-6 2xl:flex">
+      <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest is-active" href="#tong-quan">Tổng quan</a>
+      <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest" href="#khai-niem">Khái niệm</a>
+      <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest" href="#dinh-duong-khoang">Dinh dưỡng khoáng</a>
+      <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest" href="#quy-tac-bon-phan">Bón phân có trách nhiệm</a>
+      <a class="nav-link shrink-0 text-xs font-medium tracking-wide text-stone-600 transition hover:text-forest" href="#bien-phap">Kỹ thuật canh tác</a>
+      <a class="nav-link shrink-0 rounded-full bg-forest/10 px-3 py-1 text-xs font-semibold text-forest transition hover:bg-forest hover:text-lime" href="#van-dung">
+        ✨ Hỏi đáp AI
+      </a>
+    </div>
+
+    <!-- Cụm thao tác bên phải -->
+    <div class="flex shrink-0 items-center gap-3">
+      <button id="auth-action" type="button" class="whitespace-nowrap rounded-full border border-forest/20 px-4 py-2 text-sm font-semibold text-forest transition hover:border-forest hover:bg-forest hover:text-cream" aria-label="Đăng nhập">
+        Đăng nhập
+      </button>
+
+      <label class="theme-switch shrink-0" title="Chuyển giao diện sáng/tối">
+        <input id="theme-toggle" type="checkbox" role="switch" class="theme-switch__checkbox" aria-checked="false" aria-label="Bật chế độ tối">
+        <span class="theme-switch__container" aria-hidden="true">
+          <span class="theme-switch__clouds"></span>
+          <span class="theme-switch__stars-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="theme-switch__circle-container">
+            <span class="theme-switch__sun-moon-container">
+              <span class="theme-switch__moon">
+                <span class="theme-switch__spot"></span>
+                <span class="theme-switch__spot"></span>
+                <span class="theme-switch__spot"></span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </label>
+
+      <!-- Hamburger Menu (Nút mở trên Laptop < 1536px và Mobile) -->
+      <button id="mobile-menu-button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-forest/15 text-forest 2xl:hidden" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="menu-icon" viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile & Laptop Menu Panel -->
+  <div id="mobile-menu" class="mobile-panel hidden flex-col gap-1 border-t border-forest/10 bg-[#fbfaf6] px-6 py-4 2xl:hidden" data-open="false">
+    <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#tong-quan">Tổng quan</a>
+    <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#khai-niem">Khái niệm</a>
+    <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#dinh-duong-khoang">Dinh dưỡng khoáng</a>
+    <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#quy-tac-bon-phan">Bón phân có trách nhiệm</a>
+    <a class="rounded-lg px-3 py-2.5 text-sm text-forest" href="#bien-phap">Kỹ thuật canh tác</a>
+    <a class="rounded-lg px-3 py-2.5 text-sm font-semibold text-forest bg-forest/5" href="#van-dung">Hỏi đáp AI</a>
+    <button id="mobile-auth-action" type="button" class="mt-2 rounded-lg border border-white/30 px-3 py-2.5 text-left text-sm font-semibold text-white">Đăng nhập</button>
+  </div>
+</header>
+
+  <section id="staff-app" class="hidden min-h-[calc(100vh-var(--nav-height))] bg-cream px-5 py-10 sm:px-8 lg:px-14">
+    <div class="mx-auto max-w-[1280px]">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="mono text-xs uppercase tracking-[.18em] text-stone-500">Khu vực nội bộ</p>
+          <h1 class="serif mt-2 text-4xl text-forest">Quản trị người dùng</h1>
+          <p class="mt-2 text-sm text-stone-600">Tìm kiếm tài khoản và quản lý trạng thái truy cập.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="staff-back" type="button" class="rounded-full border border-forest/20 px-4 py-2 text-sm font-semibold text-forest hover:bg-forest/5">Về bài học</button>
+          <button id="staff-refresh" type="button" class="rounded-full border border-forest/20 px-4 py-2 text-sm font-semibold text-forest hover:bg-forest/5">Tải lại</button>
+        </div>
+      </div>
+      <div id="staff-notice" class="hidden mt-6" role="status"></div>
+      <div class="mt-8 overflow-hidden rounded-2xl border border-forest/15 bg-[#fbfaf6] shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+          <div>
+            <h2 class="serif text-2xl text-forest">Danh sách tài khoản</h2>
+            <p class="mt-1 text-xs text-stone-500">Chỉ nhân viên được cấp quyền mới xem được thông tin người dùng.</p>
+          </div>
+          <label class="w-full sm:w-80">
+            <span class="sr-only">Tìm theo biệt danh hoặc email</span>
+            <input id="staff-search" type="search" autocomplete="off" placeholder="Tìm biệt danh hoặc email..." class="w-full rounded-xl border border-forest/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-forest">
+          </label>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[720px] text-left">
+            <thead class="bg-forest/5 text-xs uppercase tracking-wide text-stone-600">
+              <tr><th class="px-4 py-3 font-semibold">Biệt danh</th><th class="px-4 py-3 font-semibold">Email</th><th class="px-4 py-3 font-semibold">Vai trò</th><th class="px-4 py-3 font-semibold">Trạng thái</th><th class="px-4 py-3 text-right font-semibold">Thao tác</th></tr>
+            </thead>
+            <tbody id="staff-users"></tbody>
+          </table>
+        </div>
+        <div class="flex items-center justify-end gap-3 border-t border-forest/10 p-4">
+          <button id="staff-prev" type="button" class="rounded-lg border border-forest/20 px-3 py-2 text-sm text-forest disabled:cursor-not-allowed disabled:opacity-40">Trước</button>
+          <span id="staff-page-label" class="text-sm text-stone-600">Trang 1</span>
+          <button id="staff-next" type="button" class="rounded-lg border border-forest/20 px-3 py-2 text-sm text-forest disabled:cursor-not-allowed disabled:opacity-40">Sau</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="tong-quan" class="hero-grid relative overflow-hidden bg-cream pt-[var(--nav-height)]">
+      <div class="mx-auto grid max-w-[1440px] lg:min-h-[700px] lg:grid-cols-[.93fr_1.07fr]">
+        <div class="relative z-10 flex flex-col justify-center px-6 pb-12 pt-16 sm:px-10 lg:px-14 lg:py-20">
+          <div class="reveal">
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.19em] text-forest/70">SINH HỌC 11 <span class="px-2 text-forest/30">/</span> BÀI 1</p>
+            <h1 class="serif mt-7 max-w-[690px] text-[clamp(3.2rem,7vw,6.7rem)] leading-[.99] tracking-[-.055em] text-forest">
+              Nông nghiệp sạch<br>
+              <span class="italic text-[#71814c]">&amp; Dinh dưỡng khoáng.</span>
+            </h1>
+            <p class="mt-8 max-w-[440px] text-[15px] leading-7 text-stone-600 sm:text-base">
+              Tìm hiểu sản phẩm hữu cơ và an toàn, nhu cầu khoáng của cây, nguyên tắc bón phân và các kỹ thuật canh tác phù hợp.
+            </p>
+            <div class="mt-9 flex flex-wrap items-center gap-5">
+              <a href="#khai-niem" class="inline-flex items-center gap-3 rounded-full bg-forest px-6 py-3.5 text-[12px] font-semibold text-cream transition hover:bg-forest-deep">
+                Khám phá bài học <span class="text-lime" aria-hidden="true">↘</span>
+              </a>
+            </div>
+          </div>
+          <div class="mt-14 flex items-center gap-4 border-t border-forest/15 pt-5 lg:mt-16">
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-forest/20 text-forest" aria-hidden="true">✳</span>
+            <p class="max-w-[340px] text-[11px] leading-5 text-stone-500">Dinh dưỡng đúng nhu cầu — nền tảng cho cây trồng khỏe mạnh.</p>
+          </div>
+        </div>
+        <div class="hero-photo relative min-h-[440px] overflow-hidden lg:min-h-full">
+          <div class="absolute inset-0 bg-forest/10"></div>
+          <div class="absolute bottom-7 left-6 flex items-end justify-between gap-6 text-white sm:bottom-10 sm:left-10 sm:right-10">
+            <p class="max-w-[260px] text-xs leading-5 text-white/90">Từ dinh dưỡng khoáng<br>đến nông sản an toàn.</p>
+            <p class="mono text-[9px] uppercase tracking-[.16em] text-white/75">Nông nghiệp sạch</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ecosystem-strip overflow-hidden border-y">
+      <div class="ecosystem-strip__content overflow-hidden py-4" role="group" aria-label="Các nội dung chính của bài học">
+        <div class="ecosystem-strip__track flex items-center gap-x-8 whitespace-nowrap text-[11px] font-medium">
+          <div class="flex shrink-0 items-center gap-x-6 px-6" aria-hidden="true">
+                 </div>
+          <div class="flex shrink-0 items-center gap-x-6 px-6" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="khai-niem" class="scroll-mt-24 px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
+  <div class="mx-auto max-w-[1280px]">
+    
+    <!-- Header Section -->
+    <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">01 / Khái niệm lõi</p>
+    
+    <!-- Khối trên: Khái niệm chính & 2 Hướng sản phẩm -->
+    <div class="mt-6 grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      
+      <!-- Cột trái: Định nghĩa & Quote -->
+      <div class="reveal">
+        <h2 class="serif text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">
+          Nông nghiệp sạch<br><span class="italic text-[#82905d]">là gì?</span>
+        </h2>
+        <p id="concept-definition" class="mt-6 max-w-sm text-sm leading-7 text-stone-600">
+          Nông nghiệp sạch là nền nông nghiệp tạo ra sản phẩm không chứa dư lượng chất độc hại hoặc sinh vật gây hại cho sức khỏe con người và vật nuôi, đồng thời không ảnh hưởng xấu tới môi trường đất, nước và không khí.
+        </p>
+        <div class="mt-8 border-l-2 border-forest/30 pl-4">
+          <p id="concept-quote" class="serif text-lg italic leading-7 text-forest">
+            Sản xuất an toàn cần được bảo đảm xuyên suốt từ đồng ruộng đến người tiêu dùng.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cột phải: 2 Hướng sản phẩm -->
+      <div class="grid gap-5 sm:grid-cols-2">
+        <article class="reveal rounded-2xl border border-forest/15 bg-white p-6 shadow-sm">
+          <div class="product-card-heading">
+            <span class="target-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 3.5C12 4.1 6.2 8.2 5.2 14.4c-.5 3.1 1.4 5.6 4.5 5.9 6.3.6 10.2-5.2 10.8-16.8Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.2 14.4c3.1-.2 7.4-1.7 10.8-5.6"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.7 20.3c1.2-4 3.1-6.7 6.3-11.5"/></svg>
+            </span>
+            <div>
+              <p class="mono text-[9px] font-semibold uppercase tracking-[.18em] text-forest/60">Hướng sản phẩm 01</p>
+              <h3 class="serif mt-2 text-2xl text-forest">Sản phẩm hữu cơ</h3>
+            </div>
+          </div>
+          <p class="mt-3 text-xs leading-6 text-stone-600">
+            Được sản xuất theo tiêu chuẩn hữu cơ, hạn chế hoặc không sử dụng các chất độc hại, thuốc bảo vệ thực vật tổng hợp và chất kích thích sinh trưởng.
+          </p>
+        </article>
+
+        <article class="reveal rounded-2xl border border-forest/15 bg-white p-6 shadow-sm">
+          <div class="product-card-heading">
+            <span class="target-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.8 2.9 8.1 7 10 4.1-1.9 7-5.2 7-10V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div>
+              <p class="mono text-[9px] font-semibold uppercase tracking-[.18em] text-forest/60">Hướng sản phẩm 02</p>
+              <h3 class="serif mt-2 text-2xl text-forest">Sản phẩm an toàn</h3>
+            </div>
+          </div>
+          <p class="mt-3 text-xs leading-6 text-stone-600">
+            Được sản xuất, sử dụng phân bón và thuốc bảo vệ thực vật theo hướng dẫn, bảo đảm dư lượng an toàn và thời gian cách ly quy định.
+          </p>
+        </article>
+      </div>
+
+    </div>
+
+    <!-- KHỐI CHUỖI KIỂM SOÁT (Không dùng block bao quanh, thêm mũi tên giữa các bước) -->
+    <div class="mt-16 border-t border-forest/15 pt-8">
+      
+      <!-- Tiêu đề & Mô tả -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Chuỗi kiểm soát</p>
+          <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Từ sản xuất đến truy xuất nguồn gốc</h3>
+        </div>
+        <p class="max-w-sm text-xs leading-6 text-stone-600">
+          An toàn cần được duy trì xuyên suốt quy trình, không chỉ ở một công đoạn riêng lẻ.
+        </p>
+      </div>
+
+      <!-- Quy trình 5 bước liền mạch kết nối bằng MŨI TÊN -->
+      <div class="mt-8 flex flex-col items-stretch gap-2 lg:flex-row lg:items-center lg:gap-3">
+        
+        <!-- Bước 01 -->
+        <div class="flex flex-1 flex-col justify-between rounded-xl border border-forest/15 bg-white p-4 shadow-sm">
+          <div class="process-card-head"><span class="mono text-[10px] font-bold text-forest/40">01</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg></span></div>
+          <p class="mt-2 text-xs font-semibold text-forest sm:text-sm">Sản xuất</p>
+          <p class="mt-1 text-[11px] text-stone-500">Giám sát phân &amp; thuốc BVTV</p>
+        </div>
+
+        <!-- Mũi tên 1 -> 2 -->
+        <div class="flex items-center justify-center text-forest/40 py-1 lg:py-0">
+          <svg class="h-4 w-4 rotate-90 lg:rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </div>
+
+        <!-- Bước 02 -->
+        <div class="flex flex-1 flex-col justify-between rounded-xl border border-forest/15 bg-white p-4 shadow-sm">
+          <div class="process-card-head"><span class="mono text-[10px] font-bold text-forest/40">02</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg></span></div>
+          <p class="mt-2 text-xs font-semibold text-forest sm:text-sm">Thu hoạch</p>
+          <p class="mt-1 text-[11px] text-stone-500">Đảm bảo đủ thời gian cách ly</p>
+        </div>
+
+        <!-- Mũi tên 2 -> 3 -->
+        <div class="flex items-center justify-center text-forest/40 py-1 lg:py-0">
+          <svg class="h-4 w-4 rotate-90 lg:rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </div>
+
+        <!-- Bước 03 -->
+        <div class="flex flex-1 flex-col justify-between rounded-xl border border-forest/15 bg-white p-4 shadow-sm">
+          <div class="process-card-head"><span class="mono text-[10px] font-bold text-forest/40">03</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v11H3zM7 7V4h10v3M8 12h8"/></svg></span></div>
+          <p class="mt-2 text-xs font-semibold text-forest sm:text-sm">Sơ chế &amp; bảo quản</p>
+          <p class="mt-1 text-[11px] text-stone-500">Rửa sạch &amp; phân loại chuẩn</p>
+        </div>
+
+        <!-- Mũi tên 3 -> 4 -->
+        <div class="flex items-center justify-center text-forest/40 py-1 lg:py-0">
+          <svg class="h-4 w-4 rotate-90 lg:rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </div>
+
+        <!-- Bước 04 -->
+        <div class="flex flex-1 flex-col justify-between rounded-xl border border-forest/15 bg-white p-4 shadow-sm">
+          <div class="process-card-head"><span class="mono text-[10px] font-bold text-forest/40">04</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span></div>
+          <p class="mt-2 text-xs font-semibold text-forest sm:text-sm">Phân phối</p>
+          <p class="mt-1 text-[11px] text-stone-500">Vận chuyển an toàn</p>
+        </div>
+
+        <!-- Mũi tên 4 -> 5 -->
+        <div class="flex items-center justify-center text-forest/40 py-1 lg:py-0">
+          <svg class="h-4 w-4 rotate-90 lg:rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </div>
+
+        <!-- Bước 05 -->
+        <div class="flex flex-1 flex-col justify-between rounded-xl border border-forest/25 bg-forest/10 p-4 shadow-sm">
+          <div class="process-card-head"><span class="mono text-[10px] font-bold text-forest">05</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.2 2.2 4.8-5"/></svg></span></div>
+          <p class="mt-2 text-xs font-bold text-forest sm:text-sm">Truy xuất nguồn gốc</p>
+          <p class="mt-1 text-[11px] text-forest/80">Mã QR &amp; minh bạch dữ liệu</p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="mt-20 border-t border-forest/15 pt-9">
+      <div class="grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:items-center">
+        <div>
+          <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Vì sao cần nông nghiệp sạch?</p>
+          <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Một lựa chọn bắt đầu từ mối liên hệ.</h3>
+          <div class="lesson-flow mt-7" aria-label="Canh tác không hợp lý có thể gây dư lượng và ô nhiễm, ảnh hưởng sức khỏe, đất, nước và hệ sinh thái; vì vậy cần sản xuất sạch, bền vững">
+            <div class="lesson-flow__step"><div class="lesson-flow__step-head"><span class="lesson-flow__number">01</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg></span></div><strong>Canh tác<br>không hợp lý</strong></div>
+            <div class="lesson-flow__step"><div class="lesson-flow__step-head"><span class="lesson-flow__number">02</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 20l2-8h6l2 8M9 12V8h6v4"/></svg></span></div><strong>Dư lượng<br>và ô nhiễm</strong></div>
+            <div class="lesson-flow__step"><div class="lesson-flow__step-head"><span class="lesson-flow__number">03</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.8 2.9 8.1 7 10 4.1-1.9 7-5.2 7-10V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6M12 9v6"/></svg></span></div><strong>Ảnh hưởng<br>sức khỏe</strong></div>
+            <div class="lesson-flow__step"><div class="lesson-flow__step-head"><span class="lesson-flow__number">04</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19V9l8-5 8 5v10M8 19v-6h8v6M3 20h18"/></svg></span></div><strong>Tác động đất,<br>nước, hệ sinh thái</strong></div>
+            <div class="lesson-flow__step lesson-flow__step--accent"><div class="lesson-flow__step-head"><span class="lesson-flow__number">05</span><span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16c4 0 7-3 7-7 4 0 7 3 7 7M7 20h10M12 9V4"/></svg></span></div><strong>Sản xuất sạch<br>và bền vững</strong></div>
+          </div>
+        </div>
+        <figure class="lesson-photo lesson-photo--small">
+          <img src="https://images.pexels.com/photos/7299963/pexels-photo-7299963.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Nông sản tươi sau thu hoạch">
+          <figcaption>Thực phẩm an toàn bắt đầu từ quy trình được kiểm soát.</figcaption>
+        </figure>
+      </div>
+      <div class="lesson-outcomes mt-8 grid gap-4 border-t border-forest/15 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <p><span>01</span>Cung cấp thực phẩm an toàn<span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10M12 14c-3 0-5-2-5-5 3 0 5 2 5 5Zm0-3c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg></span></p>
+        <p><span>02</span>Bảo vệ sức khỏe<span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5c0 4.8 2.9 8.1 7 10 4.1-1.9 7-5.2 7-10V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></span></p>
+        <p><span>03</span>Hạn chế ô nhiễm<span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM18 8v6M21 11h-6"/></svg></span></p>
+        <p><span>04</span>Hướng tới sản xuất bền vững<span class="target-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10l4 4 4-8 4 7 4-5v12H4Z"/></svg></span></p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <section id="dinh-duong-khoang" class="scroll-mt-24 bg-[#f1f0e8] px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
+      <div class="mx-auto max-w-[1280px]">
+        <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">02 / Dinh dưỡng khoáng</p>
+        <div class="mt-6 grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+          <div class="reveal">
+            <h2 class="serif text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">Cây cần khoáng<br><span class="italic text-[#82905d]">để sinh trưởng.</span></h2>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Nguyên tố khoáng thiết yếu tham gia cấu tạo cơ thể và các quá trình sống của cây. Nhu cầu khác nhau theo loài và giai đoạn sinh trưởng.</p>
+            <div class="mt-8 border-l border-forest/25 pl-4">
+              <p class="serif text-lg italic leading-7 text-forest">Dấu hiệu thiếu khoáng cần được xem xét cùng tuổi lá, vị trí triệu chứng và điều kiện đất.</p>
+            </div>
+            <figure class="lesson-photo lesson-photo--small mt-8">
+              <img src="https://images.pexels.com/photos/4199762/pexels-photo-4199762.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=940" alt="Cây trồng xanh trong môi trường nhà kính">
+              <figcaption>Màu sắc và vị trí triệu chứng là manh mối, không phải kết luận.</figcaption>
+            </figure>
+          </div>
+          <div class="reveal">
+            <div class="flex items-end justify-between border-b border-forest pb-4">
+              <div>
+                <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Bảng nhận diện</p>
+                <h3 class="serif mt-2 text-2xl text-forest">Một số biểu hiện thiếu khoáng thường gặp</h3>
+              </div>
+              <span class="hidden text-right text-[10px] leading-4 text-stone-500 sm:block">Triệu chứng có thể khác<br>theo loài và điều kiện trồng</span>
+            </div>
+            <div class="overflow-x-auto">
+              <div class="grid min-w-0 grid-cols-[.85fr_1.15fr_1fr] gap-4 border-b border-forest/15 py-3 text-[9px] uppercase tracking-[.14em] text-stone-500">
+                <span>Nguyên tố</span><span>Vai trò chính</span><span>Biểu hiện thiếu</span>
+              </div>
+              <div id="symptom-rows"></div>
+            </div>
+            <p class="mt-4 text-[10px] leading-5 text-stone-500">* Một triệu chứng riêng lẻ chưa đủ để kết luận thiếu nguyên tố nào; cần cân nhắc loài cây, đất và chăm sóc.</p>
+          </div>
+        </div>
+        <div class="mt-16 grid gap-6 border-t border-forest/15 pt-8 sm:grid-cols-3 sm:gap-10">
+          <div class="reveal">
+            <span class="mono text-[10px] text-stone-400">01 — ĐA LƯỢNG</span>
+            <p class="serif mt-3 text-xl text-forest">N, P, K</p>
+            <p class="mt-2 text-xs leading-6 text-stone-600">Cây cần với lượng tương đối lớn; mỗi nguyên tố có vai trò riêng trong sinh trưởng.</p>
+          </div>
+          <div class="reveal">
+            <span class="mono text-[10px] text-stone-400">02 — TRUNG LƯỢNG</span>
+            <p class="serif mt-3 text-xl text-forest">Ca, Mg, S</p>
+            <p class="mt-2 text-xs leading-6 text-stone-600">Cần với lượng trung bình, tham gia cấu tạo và các quá trình sinh lý của cây.</p>
+          </div>
+          <div class="reveal">
+            <span class="mono text-[10px] text-stone-400">03 — VI LƯỢNG</span>
+            <p class="serif mt-3 text-xl text-forest">Fe, Zn, Mn, B…</p>
+            <p class="mt-2 text-xs leading-6 text-stone-600">Cây cần với lượng nhỏ nhưng vẫn thiết yếu; thiếu hoặc thừa đều có thể ảnh hưởng sinh trưởng.</p>
+          </div>
+        </div>
+        <div class="lesson-visual-section mt-14 border-t border-forest/15 pt-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">Đọc tín hiệu từ cây</p>
+              <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Cây đang nói gì?</h3>
+            </div>
+            <p class="max-w-md text-xs leading-6 text-stone-600">Triệu chứng gợi ý hướng quan sát; cần đối chiếu thêm đất, tuổi lá và cách chăm sóc.</p>
+          </div>
+          <div class="mt-7 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="symptom-cue"><span class="symptom-cue__mark">N</span><p><strong>Lá già vàng</strong><span>có thể liên quan thiếu N.</span></p></div>
+            <div class="symptom-cue"><span class="symptom-cue__mark">Mg</span><p><strong>Lá già vàng giữa gân</strong><span>có thể liên quan thiếu Mg.</span></p></div>
+            <div class="symptom-cue"><span class="symptom-cue__mark">K</span><p><strong>Mép lá già cháy</strong><span>có thể liên quan thiếu K.</span></p></div>
+            <div class="symptom-cue"><span class="symptom-cue__mark">Ca</span><p><strong>Lá non biến dạng</strong><span>có thể liên quan thiếu Ca.</span></p></div>
+          </div>
+          <div class="nutrient-movement mt-7" aria-label="Khi thiếu nitơ, cây có thể huy động nitơ từ lá già; lá già vàng và sinh trưởng chậm">
+            <span>N được huy động từ lá già</span><b aria-hidden="true">→</b><span>Lá già vàng</span><b aria-hidden="true">→</b><span>Sinh trưởng chậm</span>
+          </div>
+        </div>
+        <div class="lesson-visual-section mt-14 grid gap-10 border-t border-forest/15 pt-8 lg:grid-cols-2">
+          <div>
+            <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">02.1 / pH ĐẤT</p>
+            <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">pH đất — chiếc cửa ngõ của dinh dưỡng</h3>
+            <p class="mt-3 max-w-xl text-xs leading-6 text-stone-600">Khoảng pH phù hợp thay đổi tùy loại cây và đặc tính đất; không có một giá trị duy nhất thích hợp cho mọi cây trồng.</p>
+            <div class="lesson-flow lesson-flow--compact mt-6" aria-label="pH đất ảnh hưởng trạng thái khoáng, khả năng rễ hấp thụ và sinh trưởng của cây">
+              <div class="lesson-flow__step"><span class="lesson-flow__number">01</span><strong>pH đất</strong></div>
+              <div class="lesson-flow__step"><span class="lesson-flow__number">02</span><strong>Trạng thái<br>chất khoáng</strong></div>
+              <div class="lesson-flow__step"><span class="lesson-flow__number">03</span><strong>Rễ hấp thụ</strong></div>
+              <div class="lesson-flow__step lesson-flow__step--accent"><span class="lesson-flow__number">04</span><strong>Sinh trưởng<br>của cây</strong></div>
+            </div>
+            <p class="lesson-note mt-5">Đất quá chua có thể được cải tạo bằng vật liệu chứa calcium như vôi, tùy đặc tính đất.</p>
+          </div>
+          <div>
+            <p class="mono text-[9px] uppercase tracking-[.18em] text-stone-500">02.2 / TRAO ĐỔI ION</p>
+            <h3 class="serif mt-2 text-2xl text-forest sm:text-3xl">Khoáng rời keo đất, đến lông hút</h3>
+            <div class="ion-exchange mt-6" aria-label="Hạt keo đất giữ kali, ion hydro từ vùng rễ tham gia trao đổi, kali được giải phóng rồi lông hút hấp thụ">
+              <div><span class="ion-exchange__label">Keo đất</span><strong>Giữ K<sup>+</sup></strong></div>
+              <b class="ion-exchange__arrow" aria-hidden="true">↓</b>
+              <div><span class="ion-exchange__label">Vùng rễ</span><strong>H<sup>+</sup> tham gia trao đổi</strong></div>
+              <b class="ion-exchange__arrow" aria-hidden="true">↓</b>
+              <div><span class="ion-exchange__label">Dung dịch đất</span><strong>K<sup>+</sup> được giải phóng</strong></div>
+              <b class="ion-exchange__arrow" aria-hidden="true">↓</b>
+              <div class="ion-exchange__final"><span class="ion-exchange__label">Lông hút</span><strong>Hấp thụ K<sup>+</sup></strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 grid gap-4 border-t border-forest/15 pt-8 sm:grid-cols-3">
+          <div class="reveal">
+            <span class="nutrition-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 15c-4 0-6-2.5-6-6 4 0 6 2.5 6 6Z"/><path d="M12 12c0-4 2.5-6 6-6 0 3.5-2 6-6 6Z"/></svg></span>
+            <div class="nutrition-balance-copy"><p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Thiếu</p><p class="text-xs leading-6 text-stone-600">Sinh trưởng có thể bị hạn chế và xuất hiện triệu chứng đặc trưng.</p></div>
+          </div>
+          <div class="reveal">
+            <span class="nutrition-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 2.8 7.7 7 10 4.2-2.3 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div class="nutrition-balance-copy"><p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Cân đối</p><p class="text-xs leading-6 text-stone-600">Cung cấp phù hợp nhu cầu giúp cây duy trì sinh trưởng và năng suất.</p></div>
+          </div>
+          <div class="reveal">
+            <span class="nutrition-balance-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4"/><path d="M12 16h.01"/></svg></span>
+            <div class="nutrition-balance-copy"><p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Thừa</p><p class="text-xs leading-6 text-stone-600">Bón quá mức có thể gây mất cân đối dinh dưỡng, ảnh hưởng cây và môi trường.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quy-tac-bon-phan" class="scroll-mt-24 bg-forest px-6 py-20 text-cream sm:px-10 sm:py-28 lg:px-14">
+      <svg class="fertilizer-botanical" viewBox="0 0 260 400" aria-hidden="true" focusable="false"><use href="/section-three-icons.svg#botanical-tree"></use></svg>
+      <svg class="fertilizer-botanical-right" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><use href="/section-three-icons.svg#leaf-sprig"></use></svg>
+      <svg class="fertilizer-botanical-right fertilizer-botanical-right--lower" viewBox="0 0 120 180" aria-hidden="true" focusable="false"><use href="/section-three-icons.svg#leaf-sprig"></use></svg>
+      <svg class="fertilizer-meadow" viewBox="0 0 900 150" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="/section-three-icons.svg#grass-border"></use></svg>
+      <div class="mx-auto max-w-[1280px]">
+        <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-lime/80">03 / Bón phân có trách nhiệm</p>
+        <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+          <div class="reveal">
+            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] sm:text-5xl">Bốn nguyên tắc<br><span class="italic text-lime">vàng.</span></h2>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-cream/70">Bón phân cần dựa trên nhu cầu của cây, đặc tính đất và hướng dẫn sử dụng; nhiều phân hơn không đồng nghĩa với sinh trưởng tốt hơn.</p>
+            <div class="mt-9 inline-flex items-center gap-3 rounded-full border border-cream/20 px-4 py-2.5">
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-lime text-[10px] font-bold text-forest">✓</span>
+              <span class="text-[10px] tracking-wide text-cream/80">Đúng loại → Đúng liều lượng → Đúng thời điểm → Phối hợp và cân đối</span>
+            </div>
+          </div>
+          <div id="principle-list" class="reveal"></div>
+        </div>
+          <div class="lesson-dark-visual mt-16 border-t border-cream/20 pt-8">
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-lime/80">Bắt đầu từ nhu cầu, không bắt đầu từ bao phân</p>
+            <h3 class="serif mt-3 text-2xl text-cream sm:text-3xl">Một dòng quyết định trước khi bón</h3>
+            <div id="fertilizer-decision-flow" class="decision-flow mt-7" aria-label="Cây cần gì, đất đang có gì, chọn loại phân, tính liều lượng, chọn thời điểm, theo dõi phản ứng của cây"></div>
+            <div class="fertilizer-guide-grid mt-12 border-t border-cream/20 pt-8">
+              <div>
+                <p class="fertilizer-guide-title mono uppercase tracking-[.14em]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 16c-5 0-8-3-8-8 5 0 8 3 8 8Z"/><path d="M12 12c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>Đúng liều lượng / Hệ quả theo lượng bón</p>
+                <div id="fertilizer-dose-flow" class="dose-flow mt-5"></div>
+              </div>
+              <div>
+                <p class="fertilizer-guide-title mono uppercase tracking-[.14em]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 16c-5 0-8-3-8-8 5 0 8 3 8 8Z"/><path d="M12 12c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>Đúng thời điểm / Theo giai đoạn cây</p>
+                <div id="fertilizer-timeline" class="fertilizer-timeline mt-5" aria-label="Các giai đoạn theo dõi thời điểm bón phân"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section id="bien-phap" class="scroll-mt-24 overflow-hidden px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
+      <div class="method-background" aria-hidden="true">
+        <svg class="method-foliage method-foliage--top" viewBox="0 0 220 220" focusable="false"><use href="/section-three-icons.svg#section-four-leaves"></use></svg>
+        <svg class="method-foliage method-foliage--left" viewBox="0 0 220 220" focusable="false"><use href="/section-three-icons.svg#section-four-leaves"></use></svg>
+        <svg class="method-foliage method-foliage--right" viewBox="0 0 220 220" focusable="false"><use href="/section-three-icons.svg#section-four-leaves"></use></svg>
+        <svg class="method-landscape" viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false"><use href="/section-three-icons.svg#section-four-meadow"></use></svg>
+      </div>
+      <div class="method-content mx-auto max-w-[1280px]">
+        <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+          <div class="reveal">
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">04 / Biện pháp canh tác</p>
+            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] text-forest sm:text-4xl lg:text-5xl">Kỹ thuật canh tác<br><span class="italic text-[#82905d]">phù hợp.</span></h2>
+          </div>
+          <p class="max-w-sm text-sm leading-7 text-stone-600 reveal">Lựa chọn biện pháp theo cây trồng, đất, nguồn nước và điều kiện sản xuất cụ thể.</p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-[.85fr_1.15fr]">
+          <div class="method-feature-photo relative min-h-[380px] overflow-hidden bg-[#d9dfc5] lg:min-h-[580px]">
+            <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=85" alt="Luống rau xanh được chăm sóc theo hướng canh tác bền vững" class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-forest/5"></div>
+            <div class="absolute bottom-7 left-7 right-7 flex items-end justify-between text-white sm:bottom-9 sm:left-9 sm:right-9">
+              <p class="serif max-w-[250px] text-2xl leading-tight">Chọn đúng kỹ thuật.<br>Chăm đúng nhu cầu.</p>
+              <span class="mono text-[9px] uppercase tracking-[.14em] text-white/80">Canh tác · 04</span>
+            </div>
+          </div>
+          <div id="method-list" class="lg:px-8"></div>
+        </div>
+        <div class="method-visuals mt-12 grid gap-9 border-t border-forest/15 pt-8 md:grid-cols-3">
+          <div>
+            <p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Dòng chảy tưới nhỏ giọt</p>
+            <div class="method-flow mt-5" aria-label="Nước và dinh dưỡng từ bồn qua ống dẫn đến đầu nhỏ giọt rồi tới vùng rễ">
+              <span>Nước +<br>dinh dưỡng</span><b aria-hidden="true">→</b><span>Ống dẫn</span><b aria-hidden="true">→</b><span>Đầu nhỏ giọt</span><b aria-hidden="true">→</b><span>Vùng rễ</span>
+            </div>
+          </div>
+          <div>
+            <p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Hai cách bố trí cây</p>
+            <div class="crop-compare mt-5">
+              <p><span>Xen canh</span><strong>A + B</strong><small>Cùng ruộng, cùng thời điểm</small></p>
+              <p><span>Luân canh</span><strong>A → B</strong><small>Thay cây qua các vụ</small></p>
+            </div>
+          </div>
+          <div>
+            <p class="mono text-[9px] uppercase tracking-[.16em] text-stone-500">Thủy canh</p>
+            <div class="hydro-flow mt-5" aria-label="Dung dịch dinh dưỡng được rễ hấp thụ để nuôi cây">
+              <span>Dung dịch<br>dinh dưỡng</span><b aria-hidden="true">→</b><span>Rễ</span><b aria-hidden="true">→</b><span>Cây</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="van-dung" class="scroll-mt-24">
+      <div class="mx-auto max-w-[1280px]">
+        <div class="practice-surface">
+          <div class="practice-background" aria-hidden="true">
+            <svg class="practice-leaves practice-leaves--top" viewBox="0 0 220 220" focusable="false"><use href="/section-three-icons.svg#section-four-leaves"></use></svg>
+            <svg class="practice-leaves practice-leaves--bottom" viewBox="0 0 220 220" focusable="false"><use href="/section-three-icons.svg#section-four-leaves"></use></svg>
+            <svg class="practice-landscape" viewBox="0 0 1440 180" preserveAspectRatio="none" focusable="false"><use href="/section-three-icons.svg#section-four-meadow"></use></svg>
+          </div>
+          <div class="practice-content mx-auto max-w-[1280px] px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
+            <div class="grid gap-8 md:grid-cols-[.7fr_1.3fr]">
+              <div class="reveal">
+                <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">05 / Vận dụng &amp; tương tác</p>
+                <h2 class="serif mt-5 text-3xl leading-tight text-forest sm:text-4xl">Liên hệ bài học<br><span class="italic text-[#82905d]">với thực tế.</span></h2>
+                <p class="mt-5 max-w-xs text-sm leading-6 text-stone-600">Phân tích tình huống dựa trên kiến thức dinh dưỡng khoáng và điều kiện canh tác; mở câu hỏi để xem gợi ý giải thích.</p>
+              </div>
+              <div id="case-list" class="reveal"></div>
+            </div>
+            <div class="classroom-practice grid">
+              <div class="classroom-panel">
+                <p class="classroom-eyebrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-8 .4-13.2 4.2-13.8 9.7-.3 2.8 1.4 4.7 4.1 4.7C16 18.4 19.5 13.9 20 4Z"/><path d="M6.2 13.7c2.8-.2 6.6-1.6 9.5-5"/></svg>
+                  Thảo luận trước lớp
+                </p>
+                <h3 class="serif mt-3">Từ kiến thức đến tình huống</h3>
+                <div class="classroom-prompts divide-y divide-forest/15">
+                  <details class="classroom-prompt" open><summary>Một ruộng lúa được bón rất nhiều phân đạm nhưng năng suất không tăng tương ứng. Vì sao?</summary><p>Cây chỉ hấp thụ theo nhu cầu và còn phụ thuộc giống, nước, ánh sáng, đất cùng các yếu tố khác. Phần dư có thể thất thoát hoặc làm mất cân đối dinh dưỡng.</p></details>
+                  <details class="classroom-prompt" open><summary>Hai luống rau được tưới như nhau nhưng cây phát triển khác nhau. Em sẽ kiểm tra điều gì trước?</summary><p>Có thể so sánh độ ẩm và pH đất, tình trạng rễ, dinh dưỡng sẵn có, ánh sáng và sâu bệnh; không nên kết luận chỉ từ một biểu hiện.</p></details>
+                  <details class="classroom-prompt" open><summary>Vì sao luân canh cây họ Đậu có thể hữu ích cho ruộng trồng?</summary><p>Một số cây họ Đậu cộng sinh với vi khuẩn cố định nitơ; luân canh cũng giúp đa dạng hóa cây trồng. Lợi ích cụ thể tùy loài và cách quản lý đất.</p></details>
+                </div>
+              </div>
+              <aside class="practice-guidance">
+                <div class="practice-guidance__header">
+                  <p class="section-kicker mono text-[9px] uppercase tracking-[.16em]">Ghi nhớ khi vận dụng</p>
+                  <h3 class="serif">Đừng bón phân chỉ vì lá vàng.</h3>
+                </div>
+                <p class="practice-guidance__intro">Vàng lá có thể liên quan đến dinh dưỡng, nước, rễ hoặc pH đất — một dấu hiệu đơn lẻ chưa đủ để kết luận cây thiếu chất nào.</p>
+                <ul class="practice-guidance__steps">
+                  <li><span class="practice-guidance__marker" aria-hidden="true"></span><div><strong>Quan sát cây</strong><p>Để ý tuổi lá, vị trí vàng và giai đoạn sinh trưởng.</p></div></li>
+                  <li><span class="practice-guidance__marker" aria-hidden="true"></span><div><strong>Kiểm tra đất và rễ</strong><p>Xem độ ẩm, pH và điều kiện chăm sóc trước khi xử lý.</p></div></li>
+                  <li><span class="practice-guidance__marker" aria-hidden="true"></span><div><strong>Bón cân đối</strong><p>Chọn đúng loại, liều lượng, thời điểm rồi theo dõi phản ứng cây.</p></div></li>
+                </ul>
+                <p class="practice-guidance__note">Bón dư không làm cây khỏe hơn; phần thừa có thể thất thoát ra đất và nước.</p>
+              </aside>
+            </div>
+            <figure class="lesson-photo lesson-photo--wide practice-photo">
+              <img src="https://images.pexels.com/photos/27177893/pexels-photo-27177893.jpeg?auto=compress&amp;cs=tinysrgb&amp;h=650&amp;w=1400" alt="Cây trồng xanh trong khu vườn">
+              <figcaption class="practice-photo__overlay">
+                <span class="practice-photo__quote">Chăm đất hôm nay,<br>giữ màu xanh ngày mai.</span>
+                <span class="practice-photo__caption">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 3.5C12 4.1 6.2 8.2 5.2 14.4c-.5 3.1 1.4 5.6 4.5 5.9 6.3.6 10.2-5.2 10.8-16.8Z"/><path d="M5.2 14.4c3.1-.2 7.4-1.7 10.8-5.6"/></svg>
+                  Từ luống trồng đến bữa ăn an toàn
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div id="hoi-dap" class="scroll-mt-24 mt-20 bg-[#e8eadc] px-6 py-20 sm:px-10 sm:py-28 lg:px-14">
+        <div class="mx-auto max-w-[1280px]">
+        <div class="grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
+          <div class="reveal">
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-forest/60">Trợ lý học tập</p>
+            <h2 class="serif mt-6 text-4xl leading-tight tracking-[-.035em] text-forest sm:text-5xl">Cùng ôn tập<br><span class="italic text-[#71814c]">bài học.</span></h2>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-stone-600">Trợ lý hỗ trợ Sinh học 11 về nông nghiệp sạch và dinh dưỡng khoáng. Hãy hỏi về khái niệm, dấu hiệu thiếu khoáng, pH đất, bón phân hoặc kỹ thuật canh tác.</p>
+            <div class="mt-8 border-l-2 border-forest/30 pl-4">
+              <p class="text-[11px] leading-5 text-stone-600">Câu trả lời do AI tạo ra có thể chưa hoàn toàn chính xác. Hãy đối chiếu với sách giáo khoa và hướng dẫn của giáo viên.</p>
+            </div>
+            <div class="mt-8 flex items-center gap-3 text-[10px] text-stone-500">
+              <span class="h-2 w-2 rounded-full bg-[#82905d]"></span>
+              <span>Kết nối Gemini API bảo mật từ máy chủ</span>
+            </div>
+          </div>
+
+          <div class="reveal overflow-hidden border border-forest/15 bg-[#fbfaf6] shadow-[0_22px_70px_rgba(24,62,50,.08)]">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-forest/10 px-5 py-4 sm:px-7">
+              <div class="flex items-center gap-3">
+                <span class="grid h-9 w-9 place-items-center rounded-full bg-forest text-lime">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-4 w-4" aria-hidden="true"><path d="M12 3.5v3m0 11v3m8.5-8.5h-3m-11 0h-3m14.51-6.01-2.12 2.12m-7.78 7.78-2.12 2.12m12.02 0-2.12-2.12m-7.78-7.78L6.99 6.99M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-forest">Trợ lý học tập</p>
+                  <p class="mt-0.5 text-stone-500" style="font-size: 11px; line-height: 1.3">Powered by Gemini API</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button id="new-chat-button" type="button" class="hidden rounded-full border border-forest/20 px-3 py-2 text-[10px] font-semibold text-forest transition hover:bg-forest hover:text-white">Cuộc trò chuyện mới</button>
+                <button id="history-toggle" type="button" class="hidden text-[10px] font-medium text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest" aria-expanded="false">Lịch sử chat</button>
+              </div>
+            </div>
+
+            <div id="history-panel" class="hidden border-b border-forest/10 bg-[#f4f3ec] px-5 py-4 sm:px-7">
+              <div class="mb-3 flex items-center justify-between gap-3">
+                <p class="text-xs font-semibold text-forest">Các cuộc trò chuyện đã lưu</p>
+                <button id="clear-chat-history" type="button" class="rounded-full px-2.5 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-wait disabled:opacity-50">Xóa tất cả</button>
+              </div>
+              <div id="history-list" class="flex max-h-48 flex-col gap-2 overflow-y-auto"></div>
+              <p id="history-empty" class="hidden text-xs text-stone-500">Chưa có cuộc trò chuyện nào được lưu.</p>
+            </div>
+
+            <div id="ai-login-gate" class="px-6 py-12 text-center sm:px-10">
+              <span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-forest/10 text-forest" aria-hidden="true">✦</span>
+              <h3 class="serif mt-5 text-2xl text-forest">Đăng nhập để sử dụng trợ lý AI</h3>
+              <p class="mx-auto mt-3 max-w-md text-sm leading-6 text-stone-600">Tài khoản giúp lưu riêng lịch sử hỏi đáp của bạn để có thể xem lại khi quay lại học.</p>
+              <button id="gate-login-button" type="button" class="mt-6 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition hover:bg-forest-deep">Đăng nhập hoặc tạo tài khoản</button>
+            </div>
+
+            <div id="chat-workspace" class="hidden">
+            <div id="key-panel" class="border-b border-forest/10 bg-[#f4f3ec] px-5 py-3 sm:px-7">
+              <p class="text-xs leading-5 text-stone-600">Trợ lý AI được kết nối an toàn qua máy chủ; khóa Gemini không được lưu hoặc gửi từ trình duyệt.</p>
+            </div>
+
+            <div id="chat-messages" class="chat-scroll flex h-[350px] flex-col gap-4 overflow-y-auto px-5 py-5 sm:h-[390px] sm:px-7" aria-live="polite" aria-label="Cuộc hội thoại"></div>
+            <div id="chat-suggestions" class="flex flex-wrap gap-2 px-5 pb-4 sm:px-7">
+              <div class="mt-auto flex flex-wrap gap-2 pt-2">
+                <button type="button" class="suggestion rounded-full border border-forest/15 px-3 py-2 text-[10px] text-forest transition hover:border-forest hover:bg-forest hover:text-white">Vai trò của N, P, K là gì?</button>
+                <button type="button" class="suggestion rounded-full border border-forest/15 px-3 py-2 text-[10px] text-forest transition hover:border-forest hover:bg-forest hover:text-white">pH đất ảnh hưởng thế nào?</button>
+                <button type="button" class="suggestion rounded-full border border-forest/15 px-3 py-2 text-[10px] text-forest transition hover:border-forest hover:bg-forest hover:text-white">Tưới nhỏ giọt có lợi gì?</button>
+              </div>
+            </div>
+            <form id="chat-form" class="border-t border-forest/10 p-4 sm:px-6 sm:py-5">
+              <div class="flex items-end gap-2 rounded-xl border border-forest/15 bg-white p-2 transition focus-within:border-forest/50">
+                <label class="sr-only" for="chat-input">Nhập câu hỏi về bài học</label>
+                <textarea id="chat-input" rows="1" maxlength="1200" placeholder="Nhập câu hỏi về bài học..." class="max-h-28 min-h-10 flex-1 resize-y border-0 bg-transparent px-2 py-2 text-xs leading-5 text-forest outline-none placeholder:text-stone-400" required></textarea>
+                <button id="send-button" type="submit" class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-forest text-lime transition hover:bg-forest-deep disabled:cursor-not-allowed disabled:opacity-45" aria-label="Gửi câu hỏi">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-[18px] w-[18px]" aria-hidden="true"><path d="m5 12 14-7-4 14-3.5-5.5L5 12Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m11.5 13.5 3.5-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="mt-2 flex items-center justify-between px-1">
+                <p id="chat-status" class="min-h-4 text-[9px] text-stone-500" role="status">Câu trả lời được tạo bởi Gemini.</p>
+                <span id="char-count" class="mono text-[9px] text-stone-400">0 / 1200</span>
+              </div>
+            </form>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="auth-modal" class="fixed inset-0 z-[70] hidden items-center justify-center overflow-y-auto bg-forest-deep/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <section class="relative my-auto w-full max-w-lg overflow-hidden rounded-3xl bg-[#fbfaf6] shadow-2xl">
+      <button id="auth-close" type="button" class="absolute right-4 top-4 z-10 rounded-full p-2 text-cream/80 transition hover:bg-white/15 hover:text-white" aria-label="Đóng">✕</button>
+      <div class="bg-forest px-7 pb-6 pt-7 text-cream sm:px-9">
+        <p class="mono text-xs uppercase tracking-[.18em] text-lime">Sinh học 11</p>
+        <h2 id="auth-title" class="serif mt-3 text-3xl">Chào mừng bạn</h2>
+        <p id="auth-subtitle" class="mt-2 text-sm leading-6 text-cream/75">Đăng nhập để tiếp tục học và lưu lịch sử trò chuyện AI.</p>
+      </div>
+      <form id="auth-form" class="space-y-4 px-7 py-7 sm:px-9">
+        <div id="register-fields" class="hidden space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-forest">Tên biệt danh</span>
+            <input id="auth-nickname" type="text" maxlength="40" autocomplete="nickname" placeholder="Ví dụ: Mầm Xanh" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-base outline-none focus:border-forest" />
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-semibold text-forest">Ngày sinh</span>
+            <input id="auth-birthdate" type="date" autocomplete="bday" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-base outline-none focus:border-forest" />
+          </label>
+        </div>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-semibold text-forest">Email</span>
+          <input id="auth-email" type="email" autocomplete="email" required placeholder="ban@email.com" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-base outline-none focus:border-forest" />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-sm font-semibold text-forest">Mật khẩu</span>
+          <input id="auth-password" type="password" minlength="8" autocomplete="current-password" required placeholder="Ít nhất 8 ký tự" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-base outline-none focus:border-forest" />
+        </label>
+        <label id="confirm-password-field" class="hidden">
+          <span class="mb-1.5 block text-sm font-semibold text-forest">Nhập lại mật khẩu</span>
+          <input id="auth-confirm-password" type="password" minlength="8" autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-base outline-none focus:border-forest" />
+        </label>
+        <p id="auth-error" class="hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"></p>
+        <p id="auth-notice" class="hidden rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status"></p>
+        <button id="auth-submit" type="submit" class="w-full rounded-full bg-forest py-3 text-base font-semibold text-cream transition hover:bg-forest-deep">Đăng nhập</button>
+        <p class="text-center text-sm text-stone-600">
+          <span id="auth-switch-text">Chưa có tài khoản?</span>
+          <button id="auth-switch" type="button" class="ml-1 font-bold text-forest underline underline-offset-2">Tạo tài khoản mới</button>
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <footer class="bg-forest-deep px-6 py-10 text-cream sm:px-10 lg:px-14">
+    <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-7 sm:flex-row sm:items-end">
+      <div>
+        <a href="#tong-quan" class="serif text-2xl tracking-tight">Nông nghiệp <span class="italic text-lime">sạch.</span></a>
+        <p class="mt-2 text-[10px] text-cream/55">Bài học Sinh học 11 · Dinh dưỡng khoáng & nông nghiệp sạch</p>
+      </div>
+      <div class="flex items-center gap-5 text-[10px] text-cream/60">
+        <a href="#khai-niem" class="transition hover:text-lime">Khái niệm</a>
+        <a href="#dinh-duong-khoang" class="transition hover:text-lime">Dinh dưỡng khoáng</a>
+        <a href="#quy-tac-bon-phan" class="transition hover:text-lime">Bón phân có trách nhiệm</a>
+        <a href="#bien-phap" class="transition hover:text-lime">Kỹ thuật</a>
+        <a href="#van-dung" class="transition hover:text-lime">Vận dụng</a>
+        <a href="#hoi-dap" class="transition hover:text-lime">Hỏi AI</a>
+        <span class="mono ml-2 border-l border-cream/20 pl-5">© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { apiRequest, clearSession, getAccessToken, saveSession } from './src/lib/api.js';
+    import { renderMarkdownHtml } from './src/lib/renderMarkdown.ts';
+    import { StaffController } from './src/staff/staffController.js';
+
+    (() => {
+      'use strict';
+
+      const Model = {
+        concept: {
+          definition: 'Nông nghiệp sạch là nền nông nghiệp tạo ra sản phẩm không chứa dư lượng chất độc hại hoặc sinh vật gây hại cho sức khỏe con người và vật nuôi, đồng thời không ảnh hưởng xấu tới môi trường đất, nước và không khí.',
+          quote: 'Sản xuất an toàn cần được bảo đảm xuyên suốt từ đồng ruộng đến người tiêu dùng.'
+        },
+        nutrients: [
+          { symbol: 'N', name: 'Nitơ', role: 'Thúc đẩy sinh trưởng thân, lá; tham gia cấu tạo protein.', sign: 'Lá già vàng, cây còi cọc và sinh trưởng chậm.' },
+          { symbol: 'P', name: 'Phospho', role: 'Tham gia chuyển hóa năng lượng; hỗ trợ phát triển rễ và sinh sản.', sign: 'Cây chậm lớn; lá có thể xanh đậm, gân hoặc mặt dưới ánh tím.' },
+          { symbol: 'K', name: 'Kali', role: 'Điều hòa nước, hoạt hóa enzyme và tăng khả năng chống chịu.', sign: 'Mép lá già vàng rồi có thể cháy khô.' },
+          { symbol: 'Ca', name: 'Canxi', role: 'Góp phần cấu tạo thành tế bào và duy trì mô phân sinh.', sign: 'Đỉnh sinh trưởng có thể chết đen; lá non vàng hoặc xoăn.' },
+          { symbol: 'Mg', name: 'Magiê', role: 'Là thành phần trung tâm của phân tử diệp lục.', sign: 'Lá già vàng giữa các gân, trong khi gân lá còn xanh.' },
+          { symbol: 'Fe', name: 'Sắt', role: 'Cần cho quá trình hình thành diệp lục và hoạt động enzyme.', sign: 'Lá non vàng hoặc trắng, gân lá thường còn xanh.' }
+        ],
+        principles: [
+          { n: '01', title: 'Đúng loại', body: 'Chọn phân phù hợp với nhu cầu của cây, giai đoạn sinh trưởng và đặc tính đất.', icon: 'fertilizer' },
+          { n: '02', title: 'Đúng liều lượng', body: 'Tuân theo nhu cầu, kết quả kiểm tra đất và hướng dẫn sử dụng; tránh bón thừa gây mất cân đối hoặc thất thoát.', icon: 'measure' },
+          { n: '03', title: 'Đúng thời điểm', body: 'Bón vào giai đoạn cây cần chất dinh dưỡng để cây có thể sử dụng hiệu quả.', icon: 'calendar' },
+          { n: '04', title: 'Phối hợp và cân đối', body: 'Phối hợp các nguyên tố khoáng phù hợp nhu cầu cây trồng và đặc tính đất.', icon: 'balanced' }
+        ],
+        fertilizerSteps: [
+          { title: 'Cây cần gì?', icon: 'sprout' },
+          { title: 'Đất đang có gì?', icon: 'soil' },
+          { title: 'Chọn loại phân', icon: 'fertilizer' },
+          { title: 'Tính liều lượng', icon: 'measure' },
+          { title: 'Chọn thời điểm', icon: 'calendar' },
+          { title: 'Theo dõi phản ứng cây', icon: 'healthy' }
+        ],
+        fertilizerDose: [
+          { title: 'Thiếu', body: 'Cây có thể sinh trưởng kém', icon: 'wilted' },
+          { title: 'Hợp lý', body: 'Cây hấp thụ phù hợp nhu cầu', icon: 'sprout' },
+          { title: 'Dư thừa', body: 'Không được hấp thụ hết', icon: 'excess' },
+          { title: 'Thất thoát', body: 'Rửa trôi → ô nhiễm đất và nước', icon: 'runoff', impact: true }
+        ],
+        fertilizerTimeline: [
+          { title: 'Bón lót', body: 'Chuẩn bị đất, trước gieo trồng', icon: 'soil' },
+          { title: 'Sinh trưởng', body: 'Cân nhắc nhu cầu theo giai đoạn', icon: 'sprout' },
+          { title: 'Ra hoa / đậu quả', body: 'Điều chỉnh theo cây và hướng dẫn', icon: 'flower' },
+          { title: 'Gần thu hoạch', body: 'Tuân thủ hướng dẫn và thời gian cách ly', icon: 'tree' }
+        ],
+        methods: [
+          { n: '01', title: 'Tưới nhỏ giọt', tag: 'Nước đến vùng rễ', how: 'Nước và dinh dưỡng đi trong ống, nhỏ từ từ gần vùng rễ.', benefit: 'Giúp chủ động cấp nước và dinh dưỡng theo nhu cầu.', example: 'Luống rau hoặc cây ăn quả có hàng tưới.' },
+          { n: '02', title: 'Xen canh & luân canh', tag: 'Đa dạng cây trồng', how: 'Xen canh trồng nhiều loài cùng thời điểm; luân canh đổi cây qua các vụ.', benefit: 'Đa dạng hệ canh tác, hỗ trợ sử dụng đất và dinh dưỡng hợp lý.', example: 'Xen ngô với cây họ Đậu; luân phiên lúa với cây trồng phù hợp.' },
+          { n: '03', title: 'Thủy canh', tag: 'Rễ trong dung dịch', how: 'Rễ tiếp xúc dung dịch chứa các nguyên tố khoáng cần thiết.', benefit: 'Dễ theo dõi dung dịch và điều kiện vùng rễ trong hệ thống.', example: 'Rau ăn lá trong máng thủy canh được kiểm soát vệ sinh.' },
+          { n: '04', title: 'Phân hữu cơ & chế phẩm vi sinh', tag: 'Nuôi dưỡng đất', how: 'Bổ sung nguồn hữu cơ đã xử lý và chế phẩm phù hợp.', benefit: 'Có thể cải thiện chất hữu cơ, cấu trúc đất và hoạt động sinh học.', example: 'Ủ phụ phẩm cây trồng đúng cách trước khi bón.' }
+        ],
+        cases: [
+          { q: 'Vì sao khoai lang trồng trên “đất lạ” đôi khi cho năng suất cao?', a: 'Đất chưa từng hoặc ít trồng khoai lang có thể còn nguồn dinh dưỡng phù hợp, chưa bị cây khai thác nhiều qua các vụ liên tiếp. Khi trồng lặp lại, khoai lấy đi khoáng chất theo nông sản nên đất có thể nghèo dinh dưỡng nếu không được bổ sung và cải tạo phù hợp. Bón phân phù hợp và luân canh giúp duy trì độ phì; “đất lạ” không bảo đảm năng suất cao vì kết quả còn tùy cấu trúc đất, nước và giống.' },
+          { q: 'Rễ nấm (nấm rễ cộng sinh) giúp cây như thế nào?', a: 'Sợi nấm cộng sinh với rễ có thể mở rộng vùng đất được khai thác, hỗ trợ cây hấp thu nước và một số ion khoáng khó di động như phosphate. Cây cung cấp chất hữu cơ cho nấm. Mối quan hệ này có lợi trong nhiều điều kiện, nhưng mức độ phụ thuộc loài cây và môi trường.' },
+          { q: 'Cơ sở làm giá đỗ mập và ít rễ là gì?', a: 'Hạt đậu có chất dinh dưỡng dự trữ để phôi nảy mầm nên không cần bón phân. Trong cách làm giá, người trồng thường ủ hạt trong tối, giữ ẩm và nén nhẹ để hạn chế mầm vươn dài, giúp thân giá phát triển ngắn và mập hơn; cần bảo đảm nước sạch, dụng cụ vệ sinh và thoát nước tốt.' }
+        ],
+        conversation: [],
+        assistantInstruction: 'Bạn là trợ lý học tập bằng tiếng Việt cho bài Sinh học 11 về nông nghiệp sạch và dinh dưỡng khoáng. Trả lời ngắn gọn, dễ hiểu, chính xác; giải thích sản phẩm hữu cơ và an toàn, vai trò và dấu hiệu thiếu khoáng, nguyên tắc bón phân, ảnh hưởng của pH đất, kỹ thuật canh tác và các tình huống vận dụng. Không kết luận thiếu chất chỉ từ một triệu chứng; nhắc rằng nhu cầu tùy loài cây và điều kiện đất. Nếu câu hỏi ngoài phạm vi bài, hãy nêu rõ giới hạn.'
+      };
+
+      const fertilizerIcon = (name) => `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/section-three-icons.svg#${name}"></use></svg>`;
+
+      const View = {
+        renderLesson() {
+          document.getElementById('concept-definition').textContent = Model.concept.definition;
+          document.getElementById('concept-quote').textContent = Model.concept.quote;
+          document.getElementById('symptom-rows').innerHTML = Model.nutrients.map((item) => `
+            <div class="table-row grid min-w-0 grid-cols-[.85fr_1.15fr_1fr] gap-4 border-b border-forest/10">
+              <div class="flex items-start gap-3">
+                <span class="serif w-8 text-xl leading-6 text-forest">${item.symbol}</span>
+                <div>
+                  <span class="block pt-1 text-[10px] leading-4 text-stone-500">${item.name}</span>
+                </div>
+              </div>
+              <p class="text-[11px] leading-5 text-stone-600">${item.role}</p>
+              <p class="text-[11px] leading-5 text-stone-600 sm:text-xs">${item.sign}</p>
+            </div>`).join('');
+
+          document.getElementById('principle-list').innerHTML = Model.principles.map((item) => `
+            <article class="fertilizer-principle">
+              <span class="principle-number">${item.n}</span>
+              <span class="principle-art fertilizer-icon">${fertilizerIcon(item.icon)}</span>
+              <div>
+                <h3 class="serif text-2xl text-cream">${item.title}</h3>
+                <p class="mt-2 max-w-lg text-xs leading-6 text-cream/65">${item.body}</p>
+                ${item.n === '01' ? '<p class="principle-example mt-3 text-[10px] leading-5 text-lime/80">Ví dụ: vi khuẩn cộng sinh ở rễ một số cây họ Đậu có khả năng cố định N; với cây lúa, chọn loại và lượng phân theo giai đoạn cùng điều kiện ruộng.</p>' : ''}
+              </div>
+            </article>`).join('');
+
+          document.getElementById('fertilizer-decision-flow').innerHTML = Model.fertilizerSteps.map((item) => `
+            <div>
+              <div class="fertilizer-step-art fertilizer-icon">${fertilizerIcon(item.icon)}</div>
+              <strong>${item.title}</strong>
+            </div>`).join('');
+
+          document.getElementById('fertilizer-dose-flow').innerHTML = Model.fertilizerDose.map((item) => `
+            <div class="${item.impact ? 'dose-flow__impact' : ''}">
+              <div class="fertilizer-card-art fertilizer-icon">${fertilizerIcon(item.icon)}</div>
+              <strong>${item.title}</strong>
+              <span>${item.body}</span>
+            </div>`).join('');
+
+          document.getElementById('fertilizer-timeline').innerHTML = Model.fertilizerTimeline.map((item) => `
+            <div>
+              <div class="fertilizer-card-art fertilizer-icon">${fertilizerIcon(item.icon)}</div>
+              <strong>${item.title}</strong>
+              <small>${item.body}</small>
+            </div>`).join('');
+
+          document.getElementById('method-list').innerHTML = Model.methods.map((item) => `
+            <article class="method-card">
+              <div class="method-card__header">
+                <span class="method-card__number">${item.n}</span>
+                <div class="method-card__title-row">
+                  <h3 class="method-card__title">${item.title}</h3>
+                  <span class="method-card__tag">${item.tag}</span>
+                </div>
+              </div>
+              <div class="method-triad">
+                  <p><span>Cách hoạt động</span>${item.how}</p>
+                  <p><span>Lợi ích</span>${item.benefit}</p>
+                  <p><span>Ví dụ ứng dụng</span>${item.example}</p>
+              </div>
+            </article>`).join('');
+
+          document.getElementById('case-list').innerHTML = Model.cases.map((item, index) => `
+            <details class="case-question" open>
+              <summary class="case-question__summary">
+                <span class="case-question__content">
+                  <span class="case-question__number">0${index + 1}</span>
+                  <span class="case-question__text">${item.q}</span>
+                </span>
+                <span class="case-question__toggle" aria-hidden="true">+</span>
+              </summary>
+              <p class="case-question__answer">${item.a}</p>
+            </details>`).join('');
+        },
+
+        appendMessage(role, text) {
+          const container = document.getElementById('chat-messages');
+          const bubble = document.createElement('div');
+          bubble.className = role === 'user'
+            ? 'chat-bubble chat-user-bubble max-w-[88%] self-end break-words whitespace-pre-wrap rounded-2xl rounded-br-sm px-4 py-3 text-xs leading-6 shadow-sm'
+            : 'chat-bubble chat-assistant-bubble max-w-[88%] min-w-0 self-start break-words rounded-2xl rounded-bl-sm border border-stone-200 px-4 py-3 text-xs leading-6 shadow-sm [&_p+p]:mt-2 [&_ul]:my-2 [&_ol]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_pre]:overflow-x-auto';
+          if (role === 'assistant') {
+            bubble.innerHTML = renderMarkdownHtml(text);
+          } else {
+            bubble.textContent = text;
+          }
+          container.appendChild(bubble);
+          container.scrollTop = container.scrollHeight;
+        },
+
+        renderConversation(messages) {
+          const container = document.getElementById('chat-messages');
+          container.replaceChildren();
+          if (!messages.length) {
+            this.appendMessage('assistant', 'Xin chào! Mình là trợ lý học tập Sinh học 11. Mình có thể giải thích nông nghiệp sạch, dinh dưỡng khoáng, dấu hiệu thiếu chất, pH đất, nguyên tắc bón phân và kỹ thuật canh tác. Bạn muốn hỏi nội dung nào?');
+          } else {
+            messages.forEach((message) => this.appendMessage(message.role, message.content));
+          }
+        },
+
+        renderHistory(sessions, activeSessionId) {
+          Controller.closeHistoryMenu();
+          const list = document.getElementById('history-list');
+          const empty = document.getElementById('history-empty');
+          list.replaceChildren();
+          empty.classList.toggle('hidden', sessions.length > 0);
+          sessions.forEach((session) => {
+            const row = document.createElement('div');
+            row.className = 'history-row group relative flex items-center gap-1';
+            row.dataset.sessionId = session.id;
+
+            const openButton = document.createElement('button');
+            openButton.type = 'button';
+            openButton.dataset.openSession = 'true';
+            openButton.className = `history-session-item min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left text-xs transition ${session.id === activeSessionId ? 'bg-[#e5efe9]' : 'bg-white hover:bg-forest/5'}`;
+            openButton.setAttribute('aria-current', String(session.id === activeSessionId));
+            openButton.textContent = `${session.is_pinned ? '📌 ' : ''}${session.title}`;
+
+            const actions = document.createElement('div');
+            actions.className = 'history-actions relative shrink-0 transition-opacity';
+            const menuButton = document.createElement('button');
+            menuButton.type = 'button';
+            menuButton.dataset.toggleMenu = 'true';
+            menuButton.disabled = Controller.busy;
+            menuButton.className = 'grid h-8 w-8 place-items-center rounded-full text-lg leading-none text-forest hover:bg-forest/10 focus:outline-none focus:ring-2 focus:ring-forest/40';
+            menuButton.setAttribute('aria-label', 'Thao tác với cuộc trò chuyện');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.textContent = '⋮';
+
+            const menu = document.createElement('div');
+            menu.className = 'history-menu hidden';
+            menu.setAttribute('role', 'menu');
+            const pinButton = document.createElement('button');
+            pinButton.type = 'button';
+            pinButton.dataset.pinSession = 'true';
+            pinButton.disabled = Controller.busy;
+            pinButton.className = 'block w-full rounded-md px-3 py-2 text-left text-xs text-slate-800 hover:bg-slate-100';
+            pinButton.setAttribute('role', 'menuitem');
+            pinButton.textContent = session.is_pinned ? 'Bỏ ghim' : 'Ghim';
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.dataset.deleteSession = 'true';
+            deleteButton.disabled = Controller.busy;
+            deleteButton.className = 'block w-full rounded-md px-3 py-2 text-left text-xs text-red-700 hover:bg-red-50';
+            deleteButton.setAttribute('role', 'menuitem');
+            deleteButton.textContent = 'Xóa cuộc trò chuyện';
+            deleteButton.addEventListener('click', (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              const sessionId = row.dataset.sessionId;
+              Controller.closeHistoryMenu();
+              void Controller.deleteChatSession(sessionId);
+            });
+            pinButton.addEventListener('click', (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              const sessionId = row.dataset.sessionId;
+              Controller.closeHistoryMenu();
+              void Controller.togglePinnedSession(sessionId);
+            });
+
+            menu.append(pinButton, deleteButton);
+            actions.append(menuButton, menu);
+            row.append(openButton, actions);
+            list.appendChild(row);
+          });
+          document.getElementById('clear-chat-history').disabled = sessions.length === 0 || Controller.busy;
+        },
+
+        setBusy(busy) {
+          document.getElementById('send-button').disabled = busy;
+          document.getElementById('chat-input').disabled = busy;
+          document.getElementById('chat-status').textContent = busy ? 'Đang suy nghĩ…' : 'Câu trả lời được tạo bởi Gemini.';
+          this.renderHistory(Controller.sessions, Controller.activeSessionId);
+        },
+
+        showError(message) {
+          const status = document.getElementById('chat-status');
+          status.textContent = message;
+          status.classList.add('text-red-700');
+          window.setTimeout(() => status.classList.remove('text-red-700'), 6000);
+        }
+      };
+
+      const Controller = {
+        busy: false,
+        authBusy: false,
+        user: null,
+        authMode: 'login',
+        activeSessionId: null,
+        sessions: [],
+        openHistoryMenuRow: null,
+
+        init() {
+          View.renderLesson();
+          this.bindTheme();
+          this.bindNavigation();
+          this.bindChat();
+          this.bindAuth();
+          this.bindReveal();
+          View.renderConversation([]);
+          this.restoreAuth();
+        },
+
+        bindTheme() {
+          const button = document.getElementById('theme-toggle');
+          let colorTransitionTimeout;
+          let transitionTargets = [];
+          const visibleThemeTargets = new Set();
+          const themeTargetSelector = '.nav-glass, .history-menu, .chat-assistant-bubble, .suggestion, input, textarea, [class*="text-"], [class*="bg-"], [class*="border-"]';
+          const themeTargetObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) visibleThemeTargets.add(entry.target);
+              else visibleThemeTargets.delete(entry.target);
+            });
+          });
+          const observeThemeTargets = (element) => {
+            if (element.matches(themeTargetSelector)) themeTargetObserver.observe(element);
+            element.querySelectorAll(themeTargetSelector).forEach((target) => themeTargetObserver.observe(target));
+          };
+          observeThemeTargets(document.body);
+          const themeTargetMutationObserver = new MutationObserver((records) => {
+            records.forEach((record) => {
+              record.addedNodes.forEach((node) => {
+                if (node instanceof Element) observeThemeTargets(node);
+              });
+            });
+          });
+          themeTargetMutationObserver.observe(document.body, { childList: true, subtree: true });
+          const starfield = document.getElementById('starfield');
+          const starFragment = document.createDocumentFragment();
+          for (let index = 0; index < 45; index += 1) {
+            const star = document.createElement('span');
+            star.className = 'twinkle-star';
+            star.style.setProperty('--star-x', `${Math.random() * 100}%`);
+            star.style.setProperty('--star-y', `${Math.random() * 100}%`);
+            star.style.setProperty('--star-size', `${Math.random() * 1.5 + 1}px`);
+            star.style.setProperty('--star-duration', `${Math.random() * 3 + 2}s`);
+            star.style.setProperty('--star-delay', `${Math.random() * -5}s`);
+            star.style.setProperty('--star-min-opacity', `${Math.random() * .25 + .1}`);
+            star.style.setProperty('--star-max-opacity', `${Math.random() * .5 + .5}`);
+            starFragment.appendChild(star);
+          }
+          starfield.appendChild(starFragment);
+
+          const syncTheme = (isDark, animate = false) => {
+            if (animate) {
+              const root = document.documentElement;
+              transitionTargets.forEach((element) => element.classList.remove('theme-transition-target'));
+              transitionTargets = Array.from(visibleThemeTargets).filter((element) => element.isConnected);
+              transitionTargets.forEach((element) => element.classList.add('theme-transition-target'));
+              window.clearTimeout(colorTransitionTimeout);
+              root.classList.add('theme-color-transition');
+              colorTransitionTimeout = window.setTimeout(() => {
+                root.classList.remove('theme-color-transition');
+                transitionTargets.forEach((element) => element.classList.remove('theme-transition-target'));
+                transitionTargets = [];
+              }, 850);
+            }
+            document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+            button.checked = isDark;
+            button.setAttribute('aria-checked', String(isDark));
+            const label = isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối';
+            button.setAttribute('aria-label', label);
+            button.title = label;
+
+          };
+
+          syncTheme(document.documentElement.dataset.theme === 'dark');
+          button.addEventListener('change', () => {
+            const isDark = button.checked;
+            syncTheme(isDark, true);
+            try {
+              localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            } catch (error) {
+              console.warn('Không thể lưu chế độ giao diện.', error);
+            }
+          });
+        },
+
+        setAuthMessage(kind, message) {
+          const error = document.getElementById('auth-error');
+          const notice = document.getElementById('auth-notice');
+          error.classList.toggle('hidden', kind !== 'error');
+          notice.classList.toggle('hidden', kind !== 'notice');
+          error.textContent = kind === 'error' ? message : '';
+          notice.textContent = kind === 'notice' ? message : '';
+        },
+
+        showAuth(mode = 'login') {
+          this.authMode = mode;
+          this.setAuthMessage('', '');
+          const isRegister = mode === 'register';
+          document.getElementById('auth-title').textContent = isRegister ? 'Tạo tài khoản mới' : 'Chào mừng bạn';
+          document.getElementById('auth-subtitle').textContent = isRegister
+            ? 'Đăng ký để sử dụng AI và lưu lại lịch sử học tập.'
+            : 'Đăng nhập để tiếp tục học và trò chuyện với trợ lý AI.';
+          document.getElementById('auth-submit').textContent = isRegister ? 'Tạo tài khoản' : 'Đăng nhập';
+          document.getElementById('auth-switch-text').textContent = isRegister ? 'Đã có tài khoản?' : 'Chưa có tài khoản?';
+          document.getElementById('auth-switch').textContent = isRegister ? 'Đăng nhập' : 'Tạo tài khoản mới';
+          document.getElementById('register-fields').classList.toggle('hidden', !isRegister);
+          document.getElementById('confirm-password-field').classList.toggle('hidden', !isRegister);
+          document.getElementById('auth-nickname').required = isRegister;
+          document.getElementById('auth-birthdate').required = isRegister;
+          document.getElementById('auth-confirm-password').required = isRegister;
+          document.getElementById('auth-password').autocomplete = isRegister ? 'new-password' : 'current-password';
+          const birthday = document.getElementById('auth-birthdate');
+          birthday.max = new Date().toISOString().slice(0, 10);
+          const modal = document.getElementById('auth-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          window.setTimeout(() => document.getElementById('auth-email').focus(), 0);
+        },
+
+        closeAuth(force = false) {
+          if (this.authBusy && !force) return;
+          const modal = document.getElementById('auth-modal');
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          this.setAuthMessage('', '');
+        },
+
+        bindAuth() {
+          const modal = document.getElementById('auth-modal');
+          const handleAuthAction = async () => {
+            if (!this.user) {
+              this.showAuth('login');
+              return;
+            }
+            if (!window.confirm('Bạn có chắc muốn đăng xuất không? Lịch sử trò chuyện của bạn vẫn được lưu an toàn trong tài khoản.')) return;
+            clearSession();
+            await this.handleSession(null);
+          };
+          document.getElementById('auth-action').addEventListener('click', handleAuthAction);
+          document.getElementById('mobile-auth-action').addEventListener('click', async () => {
+            document.getElementById('mobile-menu').dataset.open = 'false';
+            document.getElementById('mobile-menu-button').setAttribute('aria-expanded', 'false');
+            document.getElementById('mobile-menu-button').setAttribute('aria-label', 'Mở menu');
+            await handleAuthAction();
+          });
+          document.getElementById('gate-login-button').addEventListener('click', () => this.showAuth('login'));
+          document.getElementById('auth-close').addEventListener('click', () => this.closeAuth());
+          document.getElementById('auth-switch').addEventListener('click', () => {
+            this.showAuth(this.authMode === 'login' ? 'register' : 'login');
+          });
+          modal.addEventListener('mousedown', (event) => {
+            if (event.target === modal) this.closeAuth();
+          });
+          window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) this.closeAuth();
+          });
+          document.getElementById('auth-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            if (this.authBusy) return;
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            const isRegister = this.authMode === 'register';
+            if (isRegister && password !== document.getElementById('auth-confirm-password').value) {
+              this.setAuthMessage('error', 'Mật khẩu nhập lại chưa khớp.');
+              return;
+            }
+            this.authBusy = true;
+            this.setAuthMessage('', '');
+            const submit = document.getElementById('auth-submit');
+            submit.disabled = true;
+            submit.textContent = isRegister ? 'Đang tạo tài khoản…' : 'Đang đăng nhập…';
+            try {
+              if (isRegister) {
+                const username = document.getElementById('auth-nickname').value.trim();
+                const birthDate = document.getElementById('auth-birthdate').value;
+                if (!username || !birthDate) throw new Error('Vui lòng nhập biệt danh và ngày sinh.');
+                const result = await apiRequest('/auth/register', {
+                  method: 'POST',
+                  authenticated: false,
+                  body: { username, email, password, birthDate },
+                });
+                saveSession(result);
+                await this.handleSession(result.user);
+                this.closeAuth(true);
+              } else {
+                const result = await apiRequest('/auth/login', {
+                  method: 'POST',
+                  authenticated: false,
+                  body: { email, password },
+                });
+                saveSession(result);
+                await this.handleSession(result.user);
+                this.closeAuth(true);
+              }
+            } catch (error) {
+              this.setAuthMessage('error', error instanceof Error ? error.message : 'Không thể hoàn tất yêu cầu. Vui lòng thử lại.');
+            } finally {
+              this.authBusy = false;
+              submit.disabled = false;
+              submit.textContent = this.authMode === 'register' ? 'Tạo tài khoản' : 'Đăng nhập';
+            }
+          });
+        },
+
+        async restoreAuth() {
+          if (!getAccessToken()) {
+            await this.handleSession(null);
+            return;
+          }
+          try {
+            const { user } = await apiRequest('/auth/me');
+            await this.handleSession(user);
+          } catch (error) {
+            if (error.status === 401) {
+              clearSession();
+              await this.handleSession(null);
+            } else {
+              View.showError(`Không thể kiểm tra phiên đăng nhập: ${error.message}`);
+            }
+          }
+        },
+
+        async handleSession(nextUser) {
+          const previousUserId = this.user?.id ?? null;
+          this.user = nextUser;
+          const loggedIn = Boolean(nextUser);
+          const action = document.getElementById('auth-action');
+          action.textContent = loggedIn ? 'Đăng xuất' : 'Đăng nhập';
+          action.setAttribute('aria-label', loggedIn ? 'Đăng xuất' : 'Đăng nhập');
+          const mobileAction = document.getElementById('mobile-auth-action');
+          mobileAction.textContent = loggedIn ? 'Đăng xuất' : 'Đăng nhập';
+          mobileAction.setAttribute('aria-label', loggedIn ? 'Đăng xuất' : 'Đăng nhập');
+          action.title = loggedIn
+            ? `Đang đăng nhập: ${nextUser.username || nextUser.email}`
+            : 'Đăng nhập';
+          document.getElementById('ai-login-gate').classList.toggle('hidden', loggedIn);
+          document.getElementById('chat-workspace').classList.toggle('hidden', !loggedIn);
+          ['new-chat-button', 'history-toggle'].forEach((id) => {
+            document.getElementById(id).classList.toggle('hidden', !loggedIn);
+          });
+          if (!loggedIn) {
+            window.dispatchEvent(new CustomEvent('auth:changed', { detail: { user: null } }));
+            this.activeSessionId = null;
+            this.sessions = [];
+            Model.conversation = [];
+            document.getElementById('history-panel').classList.add('hidden');
+            document.getElementById('history-toggle').setAttribute('aria-expanded', 'false');
+            View.renderHistory([], null);
+            View.renderConversation([]);
+            return;
+          }
+          window.dispatchEvent(new CustomEvent('auth:changed', { detail: { user: nextUser } }));
+          if (previousUserId !== nextUser.id) {
+            await this.loadHistory(nextUser.id);
+          }
+        },
+
+        async loadHistory(userId) {
+          let data;
+          try {
+            ({ sessions: data } = await apiRequest('/chat/sessions?limit=100'));
+          } catch (error) {
+            View.showError(`Không thể tải lịch sử trò chuyện: ${error.message}`);
+            return;
+          }
+          if (this.user?.id !== userId) return;
+          this.sessions = data.map((session) => ({ ...session, updatedAt: session.updated_at }));
+          this.activeSessionId = this.sessions[0]?.id || null;
+          View.renderHistory(this.sessions, this.activeSessionId);
+          if (this.activeSessionId) {
+            await this.openChatSession(this.activeSessionId);
+          } else {
+            Model.conversation = [];
+            View.renderConversation([]);
+          }
+        },
+
+        async openChatSession(sessionId) {
+          const userId = this.user?.id;
+          if (!userId) return;
+          let result;
+          try {
+            result = await apiRequest(`/chat/history/${encodeURIComponent(sessionId)}`);
+          } catch (error) {
+            const message = error instanceof Error ? error.message : 'Không thể tải cuộc trò chuyện đã lưu.';
+            View.showError(`Không thể mở lịch sử trò chuyện: ${message}`);
+            return;
+          }
+          if (this.user?.id !== userId) return;
+          const session = {
+            ...result.session,
+            updatedAt: result.session.updated_at || result.session.created_at,
+            messages: result.messages,
+          };
+          this.sessions = [session, ...this.sessions.filter((item) => item.id !== session.id)];
+          this.activeSessionId = session.id;
+          Model.conversation = session.messages.map((message) => ({ role: message.role, text: message.content }));
+          View.renderConversation(session.messages);
+          View.renderHistory(this.sessions, this.activeSessionId);
+          document.getElementById('history-panel').classList.add('hidden');
+          document.getElementById('history-toggle').setAttribute('aria-expanded', 'false');
+        },
+
+        async togglePinnedSession(sessionId) {
+          const session = this.sessions.find((item) => item.id === sessionId);
+          if (!session) return;
+          try {
+            const { session: updated } = await apiRequest(`/chat/sessions/${encodeURIComponent(sessionId)}/pin`, {
+              method: 'PATCH',
+              body: { isPinned: !session.is_pinned },
+            });
+            this.sessions = this.sessions.map((item) => item.id === sessionId
+              ? { ...item, is_pinned: updated.is_pinned }
+              : item);
+            this.sortSessions();
+            View.renderHistory(this.sessions, this.activeSessionId);
+          } catch (error) {
+            View.showError(`Không thể cập nhật ghim: ${error.message}`);
+          }
+        },
+
+        async deleteChatSession(sessionId) {
+          const session = this.sessions.find((item) => item.id === sessionId);
+          if (!session || !window.confirm(`Xóa cuộc trò chuyện "${session.title}"?`)) return;
+          try {
+            await apiRequest(`/chat/sessions/${encodeURIComponent(sessionId)}`, { method: 'DELETE' });
+            this.sessions = this.sessions.filter((item) => item.id !== sessionId);
+            if (this.activeSessionId === sessionId) {
+              this.activeSessionId = null;
+              Model.conversation = [];
+              View.renderConversation([]);
+              const next = this.sessions[0];
+              if (next) await this.openChatSession(next.id);
+            }
+            View.renderHistory(this.sessions, this.activeSessionId);
+          } catch (error) {
+            console.error('Failed to delete chat session.', { sessionId, error });
+            View.showError(`Không thể xóa cuộc trò chuyện: ${error.message}`);
+          }
+        },
+
+        async clearChatHistory() {
+          if (!this.sessions.length || !window.confirm('Xóa tất cả cuộc trò chuyện đã lưu? Không thể hoàn tác thao tác này.')) return;
+          const button = document.getElementById('clear-chat-history');
+          button.disabled = true;
+          try {
+            await apiRequest('/chat/sessions', { method: 'DELETE' });
+            this.sessions = [];
+            this.activeSessionId = null;
+            Model.conversation = [];
+            View.renderConversation([]);
+            View.renderHistory([], null);
+          } catch (error) {
+            View.showError(`Không thể xóa lịch sử trò chuyện: ${error.message}`);
+          } finally {
+            button.disabled = false;
+          }
+        },
+
+        sortSessions() {
+          this.sessions.sort((first, second) => Number(second.is_pinned) - Number(first.is_pinned)
+            || new Date(second.updatedAt).getTime() - new Date(first.updatedAt).getTime());
+        },
+
+        closeHistoryMenu() {
+          document.querySelector('.history-menu[data-session-id]')?.remove();
+          this.openHistoryMenuRow?.classList.remove('menu-open');
+          this.openHistoryMenuRow?.querySelector('[data-toggle-menu]')?.setAttribute('aria-expanded', 'false');
+          this.openHistoryMenuRow = null;
+        },
+
+        openHistoryMenu(row, trigger) {
+          this.closeHistoryMenu();
+          const menu = row.querySelector('.history-menu');
+          const rect = trigger.getBoundingClientRect();
+          menu.dataset.sessionId = row.dataset.sessionId;
+          menu.classList.remove('hidden');
+          document.body.appendChild(menu);
+          const menuRect = menu.getBoundingClientRect();
+          const gap = 6;
+          const below = rect.bottom + gap + menuRect.height <= window.innerHeight - 8;
+          const top = below
+            ? rect.bottom + gap
+            : Math.max(8, rect.top - menuRect.height - gap);
+          const left = Math.max(8, Math.min(rect.right - menuRect.width, window.innerWidth - menuRect.width - 8));
+          menu.style.top = `${top}px`;
+          menu.style.left = `${left}px`;
+          row.classList.add('menu-open');
+          trigger.setAttribute('aria-expanded', 'true');
+          this.openHistoryMenuRow = row;
+        },
+
+        addHistoryEntry(chat, sessionData) {
+          const session = {
+            id: chat.session_id,
+            title: sessionData.title,
+            is_pinned: sessionData.is_pinned || false,
+            updatedAt: chat.created_at,
+            messages: Model.conversation.map((message, index) => ({
+              id: `${chat.session_id}-${index}`,
+              role: message.role,
+              content: message.text,
+              created_at: chat.created_at,
+            })),
+          };
+          this.sessions = [session, ...this.sessions.filter((item) => item.id !== session.id)];
+          this.sortSessions();
+          this.activeSessionId = chat.session_id;
+          View.renderHistory(this.sessions, this.activeSessionId);
+        },
+
+        bindNavigation() {
+          const menuButton = document.getElementById('mobile-menu-button');
+          const menu = document.getElementById('mobile-menu');
+          menuButton.addEventListener('click', () => {
+            const isOpen = menu.dataset.open === 'true';
+            menu.dataset.open = String(!isOpen);
+            menuButton.setAttribute('aria-expanded', String(!isOpen));
+            menuButton.setAttribute('aria-label', isOpen ? 'Mở menu' : 'Đóng menu');
+          });
+          menu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => {
+              menu.dataset.open = 'false';
+              menuButton.setAttribute('aria-expanded', 'false');
+              menuButton.setAttribute('aria-label', 'Mở menu');
+            });
+          });
+
+          const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+          const sections = ['tong-quan', 'khai-niem', 'dinh-duong-khoang', 'quy-tac-bon-phan', 'bien-phap', 'van-dung']
+            .map((id) => document.getElementById(id));
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${entry.target.id}`));
+            });
+          }, { rootMargin: '-25% 0px -60% 0px' });
+          sections.forEach((section) => observer.observe(section));
+        },
+
+        bindChat() {
+          const form = document.getElementById('chat-form');
+          const input = document.getElementById('chat-input');
+          const count = document.getElementById('char-count');
+          document.getElementById('new-chat-button').addEventListener('click', () => {
+            if (!this.user) return;
+            this.activeSessionId = null;
+            Model.conversation = [];
+            View.renderConversation([]);
+            View.renderHistory(this.sessions, this.activeSessionId);
+            document.getElementById('history-panel').classList.add('hidden');
+            document.getElementById('history-toggle').setAttribute('aria-expanded', 'false');
+            input.value = '';
+            count.textContent = '0 / 1200';
+            input.focus();
+          });
+          document.getElementById('history-toggle').addEventListener('click', () => {
+            if (!this.user) return;
+            const panel = document.getElementById('history-panel');
+            const opening = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !opening);
+            document.getElementById('history-toggle').setAttribute('aria-expanded', String(opening));
+          });
+          document.getElementById('history-list').addEventListener('click', (event) => {
+            const target = event.target instanceof Element ? event.target : null;
+            const row = target?.closest('.history-row');
+            if (!row) return;
+            const { sessionId } = row.dataset;
+            if (target.closest('[data-toggle-menu]')) {
+              if (this.openHistoryMenuRow === row) this.closeHistoryMenu();
+              else this.openHistoryMenu(row, target.closest('[data-toggle-menu]'));
+              return;
+            }
+            if (target.closest('[data-open-session]')) {
+              void this.openChatSession(sessionId);
+            }
+          });
+          document.getElementById('clear-chat-history').addEventListener('click', () => {
+            void this.clearChatHistory();
+          });
+          document.addEventListener('click', (event) => {
+            if (event.target instanceof Element
+              && (event.target.closest('#history-list') || event.target.closest('.history-menu'))) return;
+            this.closeHistoryMenu();
+          });
+          document.getElementById('history-list').addEventListener('scroll', () => this.closeHistoryMenu());
+          window.addEventListener('resize', () => this.closeHistoryMenu());
+          window.addEventListener('scroll', () => this.closeHistoryMenu(), true);
+          input.addEventListener('input', () => { count.textContent = `${input.value.length} / 1200`; });
+          input.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+              event.preventDefault();
+              form.requestSubmit();
+            }
+          });
+          document.querySelectorAll('.suggestion').forEach((button) => {
+            button.addEventListener('click', () => {
+              input.value = button.textContent.trim();
+              input.dispatchEvent(new Event('input'));
+              form.requestSubmit();
+            });
+          });
+          form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            this.sendMessage(input);
+          });
+        },
+
+        async sendMessage(input) {
+          const question = input.value.trim();
+          if (!question || this.busy) return;
+          if (!this.user) {
+            this.showAuth('login');
+            return;
+          }
+          this.busy = true;
+          View.setBusy(true);
+          View.appendMessage('user', question);
+          input.value = '';
+          document.getElementById('char-count').textContent = '0 / 1200';
+          try {
+            const history = [];
+            for (let index = 0; index + 1 < Model.conversation.length; index += 2) {
+              if (Model.conversation[index].role === 'user' && Model.conversation[index + 1].role === 'assistant') {
+                history.push({
+                  message: Model.conversation[index].text,
+                  response: Model.conversation[index + 1].text,
+                });
+              }
+            }
+            const { chat, session } = await apiRequest('/chat', {
+              method: 'POST',
+              body: { message: question, history, sessionId: this.activeSessionId || undefined },
+            });
+            Model.conversation.push({ role: 'user', text: question }, { role: 'assistant', text: chat.response });
+            View.appendMessage('assistant', chat.response);
+            this.addHistoryEntry(chat, session);
+          } catch (error) {
+            const message = error instanceof Error ? error.message : 'Đã xảy ra lỗi không xác định khi kết nối máy chủ.';
+            View.showError(`Không thể nhận câu trả lời: ${message}`);
+            View.appendMessage('assistant', `Mình chưa thể trả lời lúc này. ${message}`);
+            if (error.status === 401) {
+              clearSession();
+              await this.handleSession(null);
+            }
+          } finally {
+            this.busy = false;
+            View.setBusy(false);
+            input.focus();
+          }
+        },
+
+        bindReveal() {
+          const elements = document.querySelectorAll('.reveal');
+          if (!('IntersectionObserver' in window)) {
+            elements.forEach((element) => element.classList.add('is-visible'));
+            return;
+          }
+          const observer = new IntersectionObserver((entries, currentObserver) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          elements.forEach((element) => observer.observe(element));
+        }
+      };
+
+      Controller.init();
+      if (window.location.pathname === '/staff' || window.location.pathname === '/staff/') {
+        new StaffController().init();
+      }
+    })();
+  </script>
+</body>
+</html>
