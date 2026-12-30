@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183e32">
   <meta name="description" content="Bài học Sinh học 11 về Nông nghiệp sạch và dinh dưỡng khoáng.">
-  <title>Sinh học 11 · Chuyên đề học tập · Bài 1: Nguyên tắc và các biện pháp kĩ thuật sử dụng dinh dưỡng khoáng trong nền nông nghiệp sạch</title>
+  <title>Sinh học 11 - Chuyên đề học tập - Bài 1: Nguyên tắc và các biện pháp kĩ thuật sử dụng dinh dưỡng khoáng trong nền nông nghiệp sạch</title>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
@@ -1863,6 +1863,48 @@
     #van-dung .classroom-prompts {
       margin-top: .75rem;
     }
+    #van-dung .classroom-activity {
+      margin: .75rem 0 .25rem;
+      color: #59685a;
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+    #van-dung .classroom-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .55rem;
+      margin: .8rem 0;
+    }
+    #van-dung .classroom-step {
+      min-width: 0;
+      border: 1px solid rgba(43, 82, 52, .13);
+      border-radius: .75rem;
+      background: #f7f9f2;
+      padding: .7rem .75rem;
+    }
+    #van-dung .classroom-step__number {
+      display: inline-grid;
+      width: 1.45rem;
+      height: 1.45rem;
+      place-items: center;
+      margin-bottom: .4rem;
+      border-radius: 50%;
+      background: #e6efd9;
+      color: #52743e;
+      font: 600 .62rem 'DM Mono', monospace;
+    }
+    #van-dung .classroom-step strong {
+      display: block;
+      color: #314b39;
+      font-size: .76rem;
+      line-height: 1.4;
+    }
+    #van-dung .classroom-step p {
+      margin: .2rem 0 0;
+      color: #657164;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
     #van-dung .classroom-prompt {
       border-color: rgba(43, 82, 52, .13);
       padding: .7rem 0;
@@ -1877,6 +1919,17 @@
       font-size: .75rem !important;
       line-height: 1.5 !important;
     }
+    html[data-theme='dark'] #van-dung .classroom-step {
+      border-color: rgba(193, 214, 178, .2);
+      background: #26382a;
+    }
+    html[data-theme='dark'] #van-dung .classroom-step__number {
+      background: #354a35;
+      color: #d3e2be;
+    }
+    html[data-theme='dark'] #van-dung .classroom-step strong { color: #e1ead9; }
+    html[data-theme='dark'] #van-dung .classroom-step p { color: #c0cdbb; }
+    html[data-theme='dark'] #van-dung .classroom-activity { color: #c0cdbb; }
     #van-dung .practice-guidance {
       padding: 1.1rem;
     }
@@ -2005,6 +2058,8 @@
       #van-dung .practice-guidance {
         padding: 1rem;
       }
+      #van-dung .classroom-steps { gap: .5rem; }
+      #van-dung .classroom-step { padding: .65rem; }
       #van-dung .practice-guidance__header {
         margin: -1rem -1rem .75rem;
       }
@@ -3205,17 +3260,6 @@
       font-size: 1rem;
       line-height: 1.75;
     }
-    .field-challenge__clues { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .field-challenge__clue {
-      padding: .42rem .68rem;
-      border: 1px solid #dce5d2;
-      border-radius: 999px;
-      background: #f5f7f0;
-      color: #536c48;
-      font-size: .78rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
     .field-challenge__question {
       margin: 1.35rem 0 .7rem;
       color: #304b35;
@@ -3447,18 +3491,25 @@
       animation: challenge-breeze 3.2s ease-in-out infinite !important;
       filter: none;
     }
-    .field-challenge__plant-caption { display: flex; align-items: flex-start; gap: .65rem; padding: .1rem .75rem .9rem; color: #597348; }
-    .field-challenge__plant-caption > span { color: #c19b3f; font-size: 1.2rem; }
-    .field-challenge__plant-caption strong { display: block; color: #3a523b; font-size: .88rem; line-height: 1.45; }
-    .field-challenge__plant-caption small { display: block; margin-top: .2rem; color: #768370; font-size: .75rem; line-height: 1.4; }
+    .field-challenge__plant-caption { display: flex; align-items: flex-start; gap: .7rem; padding: .2rem .9rem 1rem; color: #597348; }
+    .field-challenge__plant-caption > span { color: #c19b3f; font-size: 1.5rem; line-height: 1.2; }
+    .field-challenge__plant-caption strong { display: block; color: #315d3d; font-size: 1.2rem; font-weight: 800; line-height: 1.4; }
     .field-challenge__garden-note {
-      margin: 0;
-      padding: .85rem 1.05rem 1rem;
-      border-top: 1px solid #e0e7d9;
-      color: #697664;
-      font-size: .78rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      margin: .15rem .75rem .85rem;
+      padding: .9rem 1rem;
+      border: 1px solid #ecd47b;
+      border-left: 5px solid #d5a72f;
+      border-radius: 12px;
+      background: #fff5cf;
+      color: #594713;
+      font-size: 1rem;
+      font-weight: 700;
       line-height: 1.55;
     }
+    .field-challenge__garden-note-icon { flex: 0 0 auto; font-size: 1.25rem; line-height: 1.4; }
     .field-challenge__next {
       display: flex;
       align-items: center;
@@ -3536,6 +3587,7 @@
       }
     }
     @media (max-width: 480px) {
+      #van-dung .classroom-steps { grid-template-columns: minmax(0, 1fr); }
       .field-challenge__hero { gap: .5rem; }
       .field-challenge__hero h2 { font-size: 2.45rem; }
       .field-challenge__stamp { width: 66px; height: 66px; }
@@ -3562,7 +3614,7 @@
       </span>
       <span class="leading-tight">
         <span class="block text-[11px] font-bold uppercase tracking-[.18em] text-forest">Sinh học 11</span>
-        <span class="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-[.12em] text-stone-500">Bài 1 · Dinh dưỡng khoáng</span>
+        <span class="mt-1 block whitespace-nowrap text-[9px] uppercase tracking-[.12em] text-stone-500">Bài 1 - Dinh dưỡng khoáng</span>
       </span>
     </a>
 
@@ -3671,7 +3723,7 @@
       <div class="mx-auto grid max-w-[1440px] lg:min-h-[700px] lg:grid-cols-[.93fr_1.07fr]">
         <div class="relative z-10 flex flex-col justify-center px-6 pb-12 pt-16 sm:px-10 lg:px-14 lg:py-20">
           <div class="reveal">
-            <p class="section-kicker mono text-[10px] uppercase tracking-[.19em] text-forest/70">CHUYÊN ĐỀ HỌC TẬP SINH HỌC 11 · BÀI 1</p>
+            <p class="section-kicker mono text-[10px] uppercase tracking-[.19em] text-forest/70">CHUYÊN ĐỀ HỌC TẬP SINH HỌC 11 - BÀI 1</p>
             <h1 class="serif mt-7 max-w-[690px] text-[clamp(3.2rem,7vw,6.7rem)] leading-[.99] tracking-[-.055em] text-forest">
               Dinh dưỡng<br>
               <span class="italic text-[#71814c]">khoáng.</span>
@@ -3687,7 +3739,7 @@
           </div>
           <div class="mt-14 flex items-center gap-4 border-t border-forest/15 pt-5 lg:mt-16">
             <span class="grid h-9 w-9 place-items-center rounded-full border border-forest/20 text-forest" aria-hidden="true">✳</span>
-            <p class="max-w-[340px] text-[11px] leading-5 text-stone-500">Quan sát nhu cầu cây · Chọn phân phù hợp · Theo dõi kết quả</p>
+            <p class="max-w-[340px] text-[11px] leading-5 text-stone-500">Quan sát nhu cầu cây - Chọn phân phù hợp - Theo dõi kết quả</p>
           </div>
         </div>
         <div class="hero-photo relative min-h-[440px] overflow-hidden lg:min-h-full">
@@ -4013,8 +4065,7 @@
             <p class="mt-6 max-w-sm text-sm leading-7 text-cream/70">Bón phân cần dựa trên nhu cầu của cây, đặc tính đất và hướng dẫn sử dụng; nhiều phân hơn không đồng nghĩa với sinh trưởng tốt hơn.</p>
             <div class="mt-9 inline-flex items-center gap-3 rounded-full border border-cream/20 px-4 py-2.5">
               <span class="grid h-6 w-6 place-items-center rounded-full bg-lime text-[10px] font-bold text-forest">✓</span>
-              <span class="text-[10px] tracking-wide text-cream/80">Đúng loại · Đúng liều · Đúng lúc · Cân đối · Đúng cách</span>
-            </div>
+       </div>
           </div>
           <div id="principle-list" class="reveal"></div>
         </div>
@@ -4059,7 +4110,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-forest/65 via-transparent to-forest/5"></div>
             <div class="absolute bottom-7 left-7 right-7 flex items-end justify-between text-white sm:bottom-9 sm:left-9 sm:right-9">
               <p class="serif max-w-[250px] text-2xl leading-tight">Cung cấp khoáng<br>đúng nhu cầu cây.</p>
-              <span class="mono text-[9px] uppercase tracking-[.14em] text-white/80">Canh tác · 04</span>
+              <span class="mono text-[9px] uppercase tracking-[.14em] text-white/80">Canh tác - 04</span>
             </div>
           </div>
           <div id="method-list" class="lg:px-8"></div>
@@ -4104,7 +4155,7 @@
                 <p class="section-kicker mono text-[10px] uppercase tracking-[.18em] text-stone-500">05 / VẬN DỤNG</p>
                 <h2 class="serif mt-5 text-3xl leading-tight text-forest sm:text-4xl">Thử giải thích<br><span class="italic text-[#82905d]">tình huống.</span></h2>
                 <p class="mt-5 max-w-xs text-sm leading-6 text-stone-600">Vận dụng nguyên tắc bón phân để giải thích tình huống thực tế.</p>
-                <p class="source-citation mt-4">Nguồn bài tập: Chuyên đề học tập Sinh học 11, Bài 1, tr. 11.</p>
+                <p class="source-citation mt-4">Nguồn bài tập: Chuyên đề học tập Sinh học 11, Bài 1, tr. 7–11. <a href="#nguon-tham-khao">Xem tài liệu</a></p>
               </div>
               <div id="case-list" class="reveal"></div>
             </div>
@@ -4115,8 +4166,15 @@
                   Thảo luận trước lớp
                 </p>
                 <h3 class="serif mt-3">Bón đạm cho lúa: đủ hay thừa?</h3>
+                <p class="classroom-activity">Thảo luận nhóm trong 3 phút: dùng dữ kiện để bảo vệ đề xuất, không đoán theo cảm tính.</p>
+                <div class="classroom-steps">
+                  <div class="classroom-step"><span class="classroom-step__number">01</span><strong>Đọc tình huống</strong><p>Lúa đã bón nhiều đạm nhưng năng suất không tăng.</p></div>
+                  <div class="classroom-step"><span class="classroom-step__number">02</span><strong>Nêu giả thuyết</strong><p>Vì sao bón thêm chưa chắc giúp cây?</p></div>
+                  <div class="classroom-step"><span class="classroom-step__number">03</span><strong>Chọn bằng chứng</strong><p>Cần hỏi thêm về lượng, thời điểm bón, đất và tình trạng ruộng.</p></div>
+                  <div class="classroom-step"><span class="classroom-step__number">04</span><strong>Chốt trong 30 giây</strong><p>Đề xuất bước tiếp theo theo nguyên tắc bón phân hợp lí.</p></div>
+                </div>
                 <div class="classroom-prompts divide-y divide-forest/15">
-                  <details class="classroom-prompt"><summary>Ruộng lúa bón nhiều đạm nhưng năng suất không tăng. Vì sao?</summary><p>Bón thừa có thể làm lúa lốp, dễ đổ và tăng nguy cơ sâu bệnh; cây cũng không hấp thụ hết lượng phân dư.</p></details>
+                  <details class="classroom-prompt"><summary>Gợi ý tổng kết</summary><p>Bón thừa đạm có thể làm lúa lốp, dễ đổ và tăng nguy cơ sâu bệnh; lượng dư không được cây hấp thụ hết. Hãy rà soát lượng và thời điểm bón, điều kiện đất, rồi điều chỉnh theo nhu cầu cây — không kết luận chỉ từ năng suất.</p></details>
                 </div>
               </div>
               <aside class="practice-guidance">
@@ -4154,6 +4212,8 @@
           <ul class="source-list mt-5">
             <li><a href="https://www.sgkvn.com/lop-11-14/ket-noi-tri-thuc-voi-cuoc-song-3/chuyen-de-1-dinh-duong-khoang-tang-nang-suat-cay-trong-va-nong-nghiep-sach-3707/bai-1-nguyen-tac-va-cac-bien-phap-ki-thuat-su-dung-dinh-duong-khoang-trong-nen-nong-nghiep-sach-13580.html" target="_blank" rel="noopener noreferrer">Chuyên đề học tập Sinh học 11 – Kết nối tri thức, Chủ đề 1, Bài 1, tr. 5–11</a><span> Nguồn chính; liên kết tới bản đọc tham khảo trên SGKVN.</span></li>
             <li><a href="https://landresources.montana.edu/soilfertility/html/modules/4449-9/index.html" target="_blank" rel="noopener noreferrer">Montana State University Extension: Module 9, Plant Nutrient Functions and Deficiency and Toxicity Symptoms</a><span> Tài liệu bổ sung tiếng Anh, tham khảo cho S, Zn và Mn.</span></li>
+            <li><a href="https://blog-crop-news.extension.umn.edu/2017/05/4-key-nutrient-deficiencies-to-scout.html" target="_blank" rel="noopener noreferrer">University of Minnesota Extension: 4 key nutrient deficiencies to scout for early in the season</a><span> Giải thích nitrogen di động trong cây và triệu chứng thường xuất hiện ở lá già trước.</span></li>
+            <li><a href="https://extension.umn.edu/agriculture/animals-and-livestock/livestock-operations/pathogen-control-in-manure" target="_blank" rel="noopener noreferrer">University of Minnesota Extension: BMPs for pathogen control in manure</a><span> Tham khảo về xử lí phân chuồng và kiểm soát mầm bệnh trong quá trình ủ.</span></li>
             <li><a href="https://vi.wikipedia.org/wiki/N%C3%B4ng_nghi%E1%BB%87p_h%E1%BB%AFu_c%C6%A1" target="_blank" rel="noopener noreferrer">Wikipedia tiếng Việt: Nông nghiệp hữu cơ</a><span> Tài liệu đọc thêm, không thay thế nội dung sách giáo khoa.</span></li>
             <li><a href="https://vi.wikipedia.org/wiki/Ph%C3%A2n_b%C3%B3n" target="_blank" rel="noopener noreferrer">Wikipedia tiếng Việt: Phân bón</a><span> Tài liệu đọc thêm về khái niệm và nhóm phân bón.</span></li>
           </ul>
@@ -4164,10 +4224,10 @@
         <section class="field-challenge" data-motion="always" aria-labelledby="challenge-heading">
           <header class="field-challenge__hero">
             <div>
-              <p class="field-challenge__eyebrow"><span></span> THỬ THÁCH TẠI NÔNG TRẠI · SINH HỌC 11</p>
-              <h2 id="challenge-heading">Cứu cây,<br><em>chọn đúng cách.</em></h2>
+              <p class="field-challenge__eyebrow"><span></span> THỬ THÁCH TẠI NÔNG TRẠI - SINH HỌC 11</p>
+              <h2 id="challenge-heading">Cứu cây, <em>chọn đúng cách.</em></h2>
               <p>Đọc dấu hiệu, chọn phương án chăm cây rồi để AI phản biện theo kiến thức bài học.</p>
-              <div class="field-challenge__principles">Đúng loại <i>·</i> Đúng liều <i>·</i> Đúng lúc <i>·</i> Cân đối <i>·</i> Đúng cách</div>
+              <div class="field-challenge__principles">Đúng loại <i>-</i> Đúng liều <i>-</i> Đúng lúc <i>-</i> Cân đối <i>-</i> Đúng cách</div>
             </div>
             <div class="field-challenge__stamp" aria-hidden="true">
               <svg viewBox="0 0 48 48" fill="none"><path d="M24 39V19m0 11c-8 0-13-5-13-13 8 0 13 5 13 13Zm0-7c0-8 5-13 13-13 0 8-5 13-13 13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -4179,7 +4239,6 @@
             <div class="field-challenge__section-head">
               <div>
                 <p class="field-challenge__eyebrow">CHỌN MỘT CA ĐỂ BẮT ĐẦU</p>
-                <h3>Vườn đang cần đội mình.</h3>
               </div>
               <span id="challenge-counter" class="field-challenge__counter">CA 01 / 03</span>
             </div>
@@ -4200,7 +4259,6 @@
                   </div>
                 </div>
                 <p id="challenge-story" class="field-challenge__story">Luống cải vừa trải qua nhiều ngày mưa. Lá già ngả vàng, cây nhỏ hơn những luống bên cạnh.</p>
-                <div id="challenge-clues" class="field-challenge__clues" aria-label="Dữ kiện quan sát"></div>
                 <h5 id="challenge-question" class="field-challenge__question">Đội em nên làm gì trước khi quyết định bón?</h5>
                 <div id="challenge-options" class="field-challenge__options" role="group" aria-label="Chọn phương án xử lí"></div>
                 <div class="field-challenge__actions">
@@ -4226,7 +4284,6 @@
               <aside class="field-challenge__garden">
                 <div class="field-challenge__garden-head">
                   <div><p class="field-challenge__eyebrow">GÓC VƯỜN MÔ PHỎNG</p><h4 id="challenge-crop">CẢI XANH</h4></div>
-                  <span class="field-challenge__wind"><i></i> GIÓ NHẸ</span>
                 </div>
                 <div id="challenge-plant" class="field-challenge__plant" data-case="0" data-mood="waiting">
                   <svg viewBox="0 0 420 340" role="img" aria-label="Minh họa vui một cây cải đang chờ bạn chọn cách chăm sóc">
@@ -4354,10 +4411,10 @@
                   </svg>
                   <div class="field-challenge__plant-caption">
                     <span aria-hidden="true">☼</span>
-                    <div><strong id="challenge-plant-status">Cây đang chờ đội mình chọn cách chăm.</strong><small>Minh hoạ vui · Cây đung đưa theo gió</small></div>
+                    <div><strong id="challenge-plant-status">Cây đang chờ đội mình chọn cách chăm.</strong></div>
                   </div>
                 </div>
-                <p id="challenge-garden-note" class="field-challenge__garden-note">Đừng kết luận chỉ từ một dấu hiệu. Hãy xem tuổi lá, đất, nước và lịch sử bón phân.</p>
+                <p id="challenge-garden-note" class="field-challenge__garden-note"><span class="field-challenge__garden-note-icon" aria-hidden="true">💡</span><span id="challenge-garden-note-text">Đừng kết luận chỉ từ một dấu hiệu. Hãy xem tuổi lá, đất, nước và lịch sử bón phân.</span></p>
               </aside>
             </div>
             <button id="challenge-next" type="button" class="field-challenge__next hidden">Sang ca tiếp theo <span aria-hidden="true">→</span></button>
@@ -4485,7 +4542,7 @@
     <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-7 sm:flex-row sm:items-end">
       <div>
         <a href="#tong-quan" class="serif text-2xl tracking-tight">Nông nghiệp <span class="italic text-lime">sạch.</span></a>
-        <p class="mt-2 text-[10px] text-cream/55">Chuyên đề Sinh học 11 · Dinh dưỡng khoáng trong nông nghiệp sạch</p>
+        <p class="mt-2 text-[10px] text-cream/55">Chuyên đề Sinh học 11 - Dinh dưỡng khoáng trong nông nghiệp sạch</p>
       </div>
       <div class="flex items-center gap-5 text-[10px] text-cream/60">
         <a href="#khai-niem" class="transition hover:text-lime">Khái niệm</a>
@@ -4557,7 +4614,10 @@
         cases: [
           { q: 'Vì sao khoai lang trồng trên “đất lạ” đôi khi cho năng suất cao?', a: 'Đất trồng liên tục có thể bị cây lấy đi một phần khoáng chất. Luân canh và bổ sung dinh dưỡng phù hợp giúp duy trì độ phì; “đất lạ” không bảo đảm năng suất cao vì còn phụ thuộc đất, nước và giống.' },
           { q: 'Rễ nấm cộng sinh giúp cây như thế nào?', a: 'Sợi nấm có thể mở rộng vùng đất cây khai thác, hỗ trợ hấp thụ nước và một số ion khoáng như phosphate; cây cung cấp chất hữu cơ cho nấm.' },
-          { q: 'Vì sao giá đỗ có thể mập và ít rễ?', a: 'Hạt đậu dùng chất dự trữ để nảy mầm, không cần bón phân. Cách ủ tối, giữ ẩm và nén nhẹ ảnh hưởng đến hình dạng mầm.' }
+          { q: 'Vì sao thiếu nitrogen thường làm lá già vàng trước?', a: 'Nitrogen là nguyên tố di động trong cây; khi thiếu, cây có thể chuyển nitrogen từ lá già đến phần non đang phát triển. Vì vậy lá già thường vàng trước, nhưng đây chỉ là dấu hiệu gợi ý chứ chưa đủ để chẩn đoán.' },
+          { q: 'Vì sao nên ủ hoai phân chuồng trước khi bón?', a: 'Vi sinh vật phân giải chất hữu cơ, giúp dinh dưỡng được giải phóng từ từ và bổ sung mùn cho đất. Quá trình ủ đúng cách có thể giảm mầm bệnh như E. coli và Salmonella; chỉ để phân lâu không bảo đảm đã an toàn.' },
+          { q: 'Tưới nhỏ giọt kết hợp phân có ưu điểm gì?', a: 'Có thể đưa nước và dinh dưỡng đến vùng rễ, điều chỉnh loại và lượng theo cây, giai đoạn sinh trưởng, đồng thời tiết kiệm nước và phân. Sách nêu Israel và nhiều nước phát triển làm ví dụ; không có một mức hiệu suất 80–90% áp dụng chung cho mọi hệ thống.' },
+          { q: 'Vì sao cần tránh bón phân dư hoặc sát ngày thu hoạch?', a: 'Cây không hấp thụ hết có thể để lại dư lượng trong nông sản; phần thừa cũng có thể tích tụ hoặc rửa trôi gây ô nhiễm đất, nước. Hãy bón đúng thời điểm và theo hướng dẫn cho cây trồng, không kết luận riêng nitrate chắc chắn gây ung thư.' }
         ],
         conversation: [],
         assistantInstruction: 'Bạn là trợ lý học tập bằng tiếng Việt cho bài Sinh học 11 về nông nghiệp sạch và dinh dưỡng khoáng. Trả lời ngắn gọn, dễ hiểu, chính xác; giải thích sản phẩm hữu cơ và an toàn, vai trò và dấu hiệu thiếu khoáng, nguyên tắc bón phân, ảnh hưởng của pH đất, kỹ thuật canh tác và các tình huống vận dụng. Không kết luận thiếu chất chỉ từ một triệu chứng; nhắc rằng nhu cầu tùy loài cây và điều kiện đất. Nếu câu hỏi ngoài phạm vi bài, hãy nêu rõ giới hạn.'
@@ -4583,7 +4643,6 @@
           gardenNote: 'Đừng đoán chất từ màu lá — hãy kiểm tra rễ, đất và thoát nước.',
           label: 'NHẬN DIỆN DINH DƯỠNG',
           story: 'Luống cải vừa trải qua nhiều ngày mưa. Lá già ngả vàng, cây nhỏ hơn những luống bên cạnh.',
-          clues: ['Lá già vàng trước', 'Cây sinh trưởng chậm', 'Mưa kéo dài'],
           question: 'Đội em nên làm gì trước khi quyết định bón?',
           bestOption: 'check-soil',
           options: [
@@ -4611,7 +4670,6 @@
           },
           label: 'BÓN PHÂN CÂN ĐỐI',
           story: 'Cây cà chua xanh um, thân mềm và ít hoa. Nhật kí cho thấy nhóm đã bón phân đạm nhiều lần gần đây.',
-          clues: ['Lá xanh rậm', 'Thân mềm', 'Đã bón đạm nhiều lần'],
           question: 'Cách xử lí nào tránh làm tình trạng nặng hơn?',
           bestOption: 'review-plan',
           options: [
@@ -4639,7 +4697,6 @@
           },
           label: 'KĨ THUẬT CANH TÁC',
           story: 'Một mảnh ruộng trồng ngô liên tục nhiều vụ, đất có dấu hiệu suy giảm độ phì. Nhóm đang lên kế hoạch cho vụ sau.',
-          clues: ['Trồng một cây nhiều vụ', 'Đất giảm độ phì', 'Chuẩn bị vụ mới'],
           question: 'Kế hoạch nào hỗ trợ canh tác bền vững hơn?',
           bestOption: 'rotate',
           options: [
@@ -4917,12 +4974,6 @@
           document.getElementById('challenge-story').textContent = currentCase.story;
           document.getElementById('challenge-question').textContent = currentCase.question;
           document.getElementById('challenge-crop').textContent = currentCase.crop;
-          document.getElementById('challenge-clues').replaceChildren(...currentCase.clues.map((clue) => {
-            const chip = document.createElement('span');
-            chip.className = 'field-challenge__clue';
-            chip.textContent = clue;
-            return chip;
-          }));
           const options = document.getElementById('challenge-options');
           options.replaceChildren(...currentCase.options.map((option) => {
             const button = document.createElement('button');
@@ -4950,7 +5001,7 @@
           delete document.getElementById('challenge-plant').dataset.outcome;
           document.getElementById('challenge-plant-status').textContent = currentCase.waitingStatus;
           document.getElementById('challenge-plant').querySelector('svg').setAttribute('aria-label', `Minh họa vui ${currentCase.plantDescription} đang chờ bạn chọn cách chăm sóc`);
-          document.getElementById('challenge-garden-note').textContent = currentCase.gardenNote
+          document.getElementById('challenge-garden-note-text').textContent = currentCase.gardenNote
             || 'Đừng kết luận chỉ từ một dấu hiệu. Hãy xem tuổi lá, đất, nước và lịch sử bón phân.';
           document.getElementById('challenge-next').textContent = index === ChallengeCases.length - 1 ? 'Làm lại từ đầu' : 'Sang ca tiếp theo';
           const nextArrow = document.createElement('span');
